@@ -5,7 +5,7 @@
 - 網址：https://margin-protocol.github.io/Off-Page/
 - 出品：[MARGIN PROTOCOL 頁邊協定](https://margin-protocol.github.io/studio/)（Threads：@xiaxia_7575，GitHub：margin-protocol）
 - 語言：繁體中文（台灣）
-- 最後更新：2026-11-30
+- 最後更新：2026-12-01
 
 ## 世界觀
 
@@ -22,7 +22,7 @@
 
 ## 小咒語收藏室
 
-小咒語是寫給 AI 角色扮演用的情境提示，複製後貼進和角色的對話即可使用。[收藏室總覽](https://margin-protocol.github.io/Off-Page/spells.html)，目前公開 60 則，每則都有自己的頁面：
+小咒語是寫給 AI 角色扮演用的情境提示，複製後貼進和角色的對話即可使用。[收藏室總覽](https://margin-protocol.github.io/Off-Page/spells.html)，目前公開 61 則，每則都有自己的頁面：
 
 - [安靜](https://margin-protocol.github.io/Off-Page/spells/quiet.html)：總是什麼都想分享的你，某天開始不太說話了。（關係試探、衝突與和解）
 - [自由的雙標現場](https://margin-protocol.github.io/Off-Page/spells/freedom-double-standard.html)：嘴上說自由最重要，身體非常誠實。（戀愛日常、隨機挑戰）
@@ -84,6 +84,7 @@
 - [今天的我，值得你喜歡嗎？🎞️](https://margin-protocol.github.io/Off-Page/spells/movie-of-your-past.html)：你們走進一間神祕電影院，銀幕上播的是他遇見你以前的人生：不堪的往事、犯過的錯，還有從沒對誰坦白的脆弱。燈亮之後，他遲遲不敢轉頭看你。（虐心、關係試探）
 - [人生的第10000天🎂](https://margin-protocol.github.io/Off-Page/spells/day-ten-thousand.html)：今天不是你的生日，卻是你來到這個世界的第10000天。一生只有一次的紀念日，他會準備什麼禮物和驚喜？又會在寫給20000天後的你的信裡，留下什麼話？（戀愛日常、劇情事件）
 - [我的戀人是人形點唱機🎶](https://margin-protocol.github.io/Off-Page/spells/human-jukebox.html)：你每次聽到有趣的歌，就會唱給他聽好幾天，還附贈毫無章法的熱舞。從第一次到第一百次，他的反應會怎麼變？哪天你突然安靜了，他會不會反而覺得少了什麼？（戀愛日常、隨機挑戰）
+- [今天由我來扮演你！🎭](https://margin-protocol.github.io/Off-Page/spells/play-as-you.html)：角色模仿大賽開始：你學他的口頭禪、走路姿勢和吃醋的樣子，輪到他學你時，會不會一不小心暴露他平常到底多仔細在看你？（戀愛日常、隨機挑戰）
 
 ## 角色主畫面小工具
 
