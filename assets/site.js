@@ -16,10 +16,20 @@
   function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('show'),1800); }
   function copyText(text, okMsg){
     const fallback = () => {
+      // iOS Safari 不吃唯讀 textarea 的 select()：先暫時改成可編輯，用 Range＋setSelectionRange 選取
+      const prev=document.activeElement;
       const ta=document.createElement('textarea'); ta.value=text; ta.setAttribute('readonly','');
-      ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select();
+      ta.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px;pointer-events:none';
+      document.body.appendChild(ta);
+      ta.contentEditable='true'; ta.readOnly=false;
+      const range=document.createRange(); range.selectNodeContents(ta);
+      const sel=getSelection(); sel.removeAllRanges(); sel.addRange(range);
+      ta.focus({preventScroll:true}); ta.setSelectionRange(0, text.length);
+      ta.readOnly=true;
       let ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
-      ta.remove(); toast(ok ? okMsg : '複製沒有成功，請手動選取文字');
+      sel.removeAllRanges(); ta.remove();
+      if(prev && prev.focus) prev.focus({preventScroll:true});
+      toast(ok ? okMsg : '複製沒有成功，請手動選取文字');
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(()=>toast(okMsg), fallback);
@@ -61,9 +71,12 @@
       </div>
     </article>`;
   }
-  $('#home-worlds').innerHTML = WORLDS.slice(0,4).map(worldCard).join('');
-  $('#all-worlds').innerHTML = WORLDS.map(worldCard).join('');
-  $('#random-world').addEventListener('click', ()=>{
+  // 小咒語頁只放自己的內容，首頁、收藏室這些元素不在頁面上，用 on() 略過
+  const on = (sel, ev, fn) => { const el=$(sel); if(el) el.addEventListener(ev, fn); return el; };
+  const fill = (sel, html) => { const el=$(sel); if(el) el.innerHTML = html; return el; };
+  fill('#home-worlds', WORLDS.slice(0,4).map(worldCard).join(''));
+  fill('#all-worlds', WORLDS.map(worldCard).join(''));
+  on('#random-world', 'click', ()=>{
     const live = WORLDS.filter(w=>w.url);
     if(!live.length) return;
     const w = live[Math.floor(Math.random()*live.length)];
@@ -72,15 +85,15 @@
   });
 
   /* ---------- recent ---------- */
-  $('#recent').innerHTML = UPDATES.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(u=>{
+  fill('#recent', UPDATES.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(u=>{
     const ext = /^https?:/.test(u.link);
     return `<li><time datetime="${esc(u.date)}">${fmtDate(u.date)}</time><span class="kind">${esc(u.kind)}</span>
       <span class="ttl">${esc(u.title)}<small>${esc(u.note||'')}</small></span>
       ${u.link?`<a href="${esc(u.link)}"${ext?' target="_blank" rel="noopener"':''}>${ext?'前往 ↗':'翻到這頁 →'}</a>`:'<span></span>'}</li>`;
-  }).join('');
+  }).join(''));
   (function(){   // 首頁只先攤開最近 6 筆，其餘收在「展開全部」裡（紀錄不刪）
     const items = [...document.querySelectorAll('#recent > li')], btn = $('#recent-more'), N = 6;
-    if (items.length <= N) return;
+    if (items.length <= N || !btn) return;
     items.slice(N).forEach(li=>li.hidden = true);
     btn.hidden = false;
     btn.addEventListener('click', ()=>{ items.forEach(li=>li.hidden = false); btn.hidden = true; });
@@ -99,7 +112,7 @@
 
     // 橫幅：打叉後記住這一則；發新公告就會再出現
     const box = $('#notice');
-    if (get('offpage-notice-closed') !== uid(top)) {
+    if (box && get('offpage-notice-closed') !== uid(top)) {
       const a = $('#notice-link');
       a.href = top.link || './';
       if (ext(top)) { a.target='_blank'; a.rel='noopener'; }
@@ -107,10 +120,11 @@
       $('#notice-title').textContent = top.title;
       box.hidden = false;
     }
-    $('#notice-close').addEventListener('click', ()=>{ box.hidden = true; set('offpage-notice-closed', uid(top)); });
+    on('#notice-close', 'click', ()=>{ box.hidden = true; set('offpage-notice-closed', uid(top)); });
 
     // 小鈴鐺：有沒看過的新公告就亮小紅點
     const bell = $('#bell'), panel = $('#bell-panel'), dot = $('#bell-dot');
+    if (!bell || !panel) return;
     if (get('offpage-bell-seen') !== uid(top)) dot.hidden = false;
     $('#bell-list').innerHTML = list.slice(0,6).map(u=>`<li><a ${attrs(u)}><time>${fmtDate(u.date)}</time><span class="k">${esc(u.kind)}</span><span class="t">${esc(u.title)}${ext(u)?' ↗':''}</span></a></li>`).join('');
     const place = ()=>{ const r = bell.getBoundingClientRect(); panel.style.top = (r.bottom+8)+'px'; const w = panel.offsetWidth; panel.style.left = Math.min(Math.max(12, r.right - w), innerWidth - w - 12)+'px'; };
@@ -137,7 +151,7 @@
   let current = null;
   function fillCard(s){
     current = s;
-    const c = $('#scard');
+    const c = $('#scard'); if(!c) return;
     c.classList.remove('blank');
     c.innerHTML = `<span class="pg">${no(s)}</span>
       <h3>${esc(s.title)}${sampleHtml(s)}</h3>
@@ -151,42 +165,68 @@
   }
   function draw(){
     const s = pick(); if(!s) return;
-    const c = $('#scard');
+    const c = $('#scard'); if(!c) return;
     if (reduce.matches) { fillCard(s); return; }
     c.classList.remove('turning'); void c.offsetWidth; c.classList.add('turning');
     setTimeout(()=>fillCard(s), 190);
     setTimeout(()=>c.classList.remove('turning'), 440);
   }
-  $('#draw-btn').addEventListener('click', draw);
-  $('#scard').addEventListener('click', e=>{
+  on('#draw-btn', 'click', draw);
+  on('#scard', 'click', e=>{
     if (e.target.closest('[data-copy]') && current) copyFirst(current);
     if (e.target.closest('[data-again]')) draw();
   });
-  $('#draw-count').textContent = `收藏室裡目前有 ${SPELLS.length} 則咒語`;
-  $('#hero-draw').addEventListener('click', ()=>{ setTimeout(draw, 350); });
+  if ($('#draw-count')) $('#draw-count').textContent = `收藏室裡目前有 ${SPELLS.length} 則咒語`;
+  on('#hero-draw', 'click', ()=>{ setTimeout(draw, 350); });
 
   /* ---------- library ---------- */
   const ALL_TAGS = ['戀愛日常','吃醋與曖昧','關係試探','衝突與和解','劇情事件','平行世界','隨機挑戰'];
   SPELLS.forEach(s=>s.tags.forEach(t=>{ if(!ALL_TAGS.includes(t)) ALL_TAGS.push(t); }));
   const chosen = new Set();
-  $('#chips').innerHTML = ALL_TAGS.map(t=>{
+  const HAS_LIB = !!$('#sgrid');
+  fill('#chips', ALL_TAGS.map(t=>{
     const n = SPELLS.filter(s=>s.tags.includes(t)).length;
     return `<button class="chip" type="button" aria-pressed="false" data-tag="${esc(t)}">${esc(t)}<span class="n">${n}</span></button>`;
-  }).join('');
-  $('#chips').addEventListener('click', e=>{
+  }).join(''));
+  on('#chips', 'click', e=>{
     const b = e.target.closest('.chip'); if(!b) return;
     const t = b.dataset.tag;
     chosen.has(t) ? chosen.delete(t) : chosen.add(t);
     b.setAttribute('aria-pressed', chosen.has(t));
-    renderLib();
+    renderLib(); syncFilterUrl();
   });
-  $('#q').addEventListener('input', renderLib);
-  $('#clear').addEventListener('click', ()=>{
+  on('#q', 'input', ()=>{ renderLib(); syncFilterUrl(); });
+  on('#clear', 'click', ()=>{
     chosen.clear(); $('#q').value='';
     document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'));
-    renderLib();
+    renderLib(); syncFilterUrl();
   });
+  /* 篩選條件放進網址：spells.html?tag=戀愛日常&q=雨 —— 可以分享，按上一頁回來也還在 */
+  function filterQuery(){
+    if (!HAS_LIB) return '';
+    const p = new URLSearchParams();
+    ALL_TAGS.forEach(t=>{ if(chosen.has(t)) p.append('tag', t); });
+    const q = $('#q').value.trim(); if (q) p.set('q', q);
+    const s = p.toString(); return s ? '?' + s : '';
+  }
+  function setFilters(tags, q){
+    if (!HAS_LIB) return;
+    chosen.clear(); tags.forEach(t=>{ if(ALL_TAGS.includes(t)) chosen.add(t); });
+    $('#q').value = q || '';
+    document.querySelectorAll('#chips .chip').forEach(c=>c.setAttribute('aria-pressed', chosen.has(c.dataset.tag)));
+    renderLib();
+  }
+  function filtersFromUrl(){
+    const p = new URLSearchParams(location.search);
+    setFilters(p.getAll('tag'), p.get('q') || '');
+  }
+  function syncFilterUrl(){   // 只換掉目前這一筆紀錄，不會讓「上一頁」多按好幾次
+    if ($('#v-spells') && $('#v-spells').hidden) return;
+    const u = new URL(location.href); u.search = filterQuery();
+    if (u.href !== location.href) history.replaceState(history.state, '', u.href);
+  }
   function renderLib(){
+    if (!HAS_LIB) return;
     const q = $('#q').value.trim().toLowerCase();
     const list = SPELLS.filter(s=>{
       const tagOk = !chosen.size || [...chosen].some(t=>s.tags.includes(t));
@@ -207,23 +247,19 @@
   renderLib();
 
   /* ---------- 首頁：收藏室目錄（分類捷徑＋最新收錄） ---------- */
-  function pickTag(t){
-    chosen.clear(); chosen.add(t); $('#q').value='';
-    document.querySelectorAll('#chips .chip').forEach(c=>c.setAttribute('aria-pressed', c.dataset.tag===t));
-    renderLib();
-  }
-  $('#room-chips').innerHTML = ALL_TAGS.map(t=>{
+  function pickTag(t){ setFilters([t], ''); }
+  fill('#room-chips', ALL_TAGS.map(t=>{
     const n = SPELLS.filter(s=>s.tags.includes(t)).length;
-    return n ? `<a class="chip" href="spells.html" data-room-tag="${esc(t)}">${esc(t)}<span class="n">${n}</span></a>` : '';
-  }).join('');
-  $('#room-chips').addEventListener('click', e=>{   // 先選好分類，再由全站路由切到收藏室
+    return n ? `<a class="chip" href="spells.html?tag=${encodeURIComponent(t)}" data-room-tag="${esc(t)}">${esc(t)}<span class="n">${n}</span></a>` : '';
+  }).join(''));
+  on('#room-chips', 'click', e=>{   // 先選好分類，再由全站路由切到收藏室
     const a = e.target.closest('[data-room-tag]'); if(a) pickTag(a.dataset.roomTag);
   });
   const byNew = SPELLS.slice().sort((a,b)=>String(b.created||'').localeCompare(String(a.created||'')));
-  $('#room-new').innerHTML = byNew.slice(0,4).map(s=>`<li><a href="spells/${esc(s.id)}.html"><span class="pg">${no(s)}</span><span class="t">${esc(s.title)}</span><span class="i">${esc(s.intro)}</span></a></li>`).join('');
+  fill('#room-new', byNew.slice(0,4).map(s=>`<li><a href="spells/${esc(s.id)}.html"><span class="pg">${no(s)}</span><span class="t">${esc(s.title)}</span><span class="i">${esc(s.intro)}</span></a></li>`).join(''));
 
   const goRandom = ()=>{ const s=pick(); if(s) location.assign(spellUrl(s.id)); };
-  $('#lib-random').addEventListener('click', goRandom);
+  on('#lib-random', 'click', goRandom);
 
   /* ---------- detail ---------- */
   let detail = null;
@@ -243,10 +279,10 @@
     document.title = s.title + '｜小咒語｜岔頁 OFF PAGE';
   }
   document.addEventListener('click', e=>{ const b=e.target.closest('[data-copy]'); if(b){ const el=document.getElementById(b.dataset.copy); if(el) copyText(el.textContent, '已複製 ♡'); } });
-  $('#d-copy').addEventListener('click', ()=>{ if(detail){ copyText(partsOf(detail)[0].text, '已複製 ♡'); nudge(); } });
-  $('#d-parts').addEventListener('click', e=>{ const b=e.target.closest('[data-part]'); if(b && detail){ copyText(partsOf(detail)[+b.dataset.part].text, `已複製第 ${+b.dataset.part+1} 回 ♡`); nudge(); } });
-  $('#d-next').addEventListener('click', ()=>{ lastId = detail ? detail.id : lastId; goRandom(); });
-  $('#d-share').addEventListener('click', ()=>{
+  on('#d-copy', 'click', ()=>{ if(detail){ copyText(partsOf(detail)[0].text, '已複製 ♡'); nudge(); } });
+  on('#d-parts', 'click', e=>{ const b=e.target.closest('[data-part]'); if(b && detail){ copyText(partsOf(detail)[+b.dataset.part].text, `已複製第 ${+b.dataset.part+1} 回 ♡`); nudge(); } });
+  on('#d-next', 'click', ()=>{ lastId = detail ? detail.id : lastId; goRandom(); });
+  on('#d-share', 'click', ()=>{
     const url = detail ? spellUrl(detail.id) : location.href;
     copyText(url, '分享連結已複製 ♡');
   });
@@ -255,7 +291,8 @@
   /* ---------- tools：小工具試玩 ---------- */
   const WIMG = {normal:'normal',smile:'smile',blush:'blush',closed:'closed',sleepy:'sleepy',photo:'photo',stand:'stand'};
   const LOOKS = [['normal','平常'],['smile','微笑'],['blush','臉紅'],['closed','閉眼'],['sleepy','打哈欠'],['photo','舉相機'],['stand','站著']];
-  $('#sheet').innerHTML = LOOKS.map(([k,n])=>`<figure><div class="fr"><img src="assets/wen/${k}.webp" alt="聞止水・${n}" loading="lazy"></div><figcaption>${n}</figcaption></figure>`).join('');
+  const WDIM = {photo:314, stand:228};   // 立繪寬度（高度都是 420）
+  fill('#sheet', LOOKS.map(([k,n])=>`<figure><div class="fr"><img src="assets/wen/${k}.webp" width="${WDIM[k]||353}" height="420" alt="聞止水・${n}" loading="lazy"></div><figcaption>${n}</figcaption></figure>`).join(''));
   const TOUCH = {
     ear:[['戴很多年了。','normal'],['那個不能拔。','closed'],['……耳朵不要。','blush']],
     hand:[['嗯。','smile'],['手怎麼這麼冰。','normal'],['走吧。','stand'],['……沒要放。','blush'],['握著就好，不用講話。','closed']],
@@ -281,11 +318,12 @@
     $('#w-line').textContent = line;
   }
   function tick(){
+    if (!$('#w-meta')) return;
     const d = new Date();
     $('#w-meta').textContent = `現在 ${pad(d.getHours())}:${pad(d.getMinutes())}`;
     if (Date.now() > holdUntil) { const [l,f] = timeLine(d); setWidget(l,f); }
   }
-  tick(); setInterval(tick, 20000);
+  if ($('#w-meta')) { tick(); setInterval(tick, 20000); }
   let pokes = [];
   document.querySelectorAll('.touches [data-z]').forEach(b=>b.addEventListener('click', ()=>{
     const n = Date.now(); pokes = pokes.filter(t=>n-t<4000); pokes.push(n);
@@ -401,14 +439,22 @@
   }
   const urlOf = r => r.name==='spell' ? spellUrl(r.spell)
     : r.name==='lost' ? location.href
-    : new URL(PAGES[r.name], SITE).href + (r.anchor ? '#'+r.anchor : '');
+    : new URL(PAGES[r.name], SITE).href + (r.name==='spells' ? filterQuery() : '') + (r.anchor ? '#'+r.anchor : '');
   function scrollToAnchor(id, smooth){
     const el = id && document.getElementById(id);
     if (!el) return false;
     requestAnimationFrame(()=>el.scrollIntoView({behavior: smooth && !reduce.matches ? 'smooth' : 'auto'}));
     return true;
   }
-  function show(r, smooth){
+  /* 換頁後把焦點移到新頁面的標題，讀屏軟體才知道內容換了 */
+  function focusView(name, anchor){
+    const v = views.find(x=>x.dataset.view===name); if (!v) return;
+    const target = (anchor && document.getElementById(anchor)) || [...v.querySelectorAll('h1,h2')].find(h=>!h.closest('[hidden]'));
+    if (!target) return;
+    if (!target.hasAttribute('tabindex') && !target.matches('a[href],button,input,select,textarea,summary')) target.setAttribute('tabindex','-1');
+    target.focus({preventScroll:true});
+  }
+  function show(r, smooth, moveFocus){
     let name = r.name;
     if (name === 'spell') {
       const s = SPELLS.find(x=>x.id===r.spell);
@@ -422,9 +468,11 @@
       a.dataset.nav===navKey ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current');
     });
     if (name === 'tools') selectTool(r.anchor);
+    if (name === 'spells') filtersFromUrl();
     // 切換工具時停在小工具架，讓切換的卡片和內容開頭一起出現
     const anchor = name === 'tools' && (r.anchor === 'tool-widget' || r.anchor === 'little-days') ? 'toolbox' : r.anchor;
     if (!scrollToAnchor(anchor, smooth)) window.scrollTo(0,0);
+    if (moveFocus) focusView(name, r.anchor);
   }
   function go(r){
     // 小咒語頁是獨立的檔案，進出都整頁載入；其他頁面之間不重新載入
@@ -435,7 +483,7 @@
     }
     const u = urlOf(r);
     if (u !== location.href) history.pushState(null, '', u);
-    show(r, true);
+    show(r, true, true);
   }
   document.addEventListener('click', e=>{
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -452,16 +500,17 @@
     e.preventDefault();
     go(r);
   });
-  addEventListener('popstate', ()=> show(resolve(location.href) || {name:'lost'}));
+  addEventListener('popstate', ()=> show(resolve(location.href) || {name:'lost'}, false, true));
   addEventListener('hashchange', ()=>{
     const h = location.hash.slice(1);
     if (!isRouteHash(h)) { scrollToAnchor(h, true); return; }
     const r = resolve(location.href);
-    if (r) { if (r.name==='spell' && !ON_SPELL_PAGE) { location.replace(spellUrl(r.spell)); return; } if (r.name!=='lost') history.replaceState(null,'',urlOf(r)); show(r); }
+    if (r) { if (r.name==='spell' && !ON_SPELL_PAGE) { location.replace(spellUrl(r.spell)); return; } if (r.name!=='lost') history.replaceState(null,'',urlOf(r)); show(r, false, true); }
   });
   (function start(){
     const r = resolve(location.href) || {name: document.documentElement.dataset.route || 'home'};
     if (r.name === 'spell' && !ON_SPELL_PAGE && SPELLS.some(x=>x.id===r.spell)) { location.replace(spellUrl(r.spell)); return; }
+    if (r.name === 'spells') filtersFromUrl();
     if (r.name !== 'lost' && r.name !== 'spell' && urlOf(r) !== location.href) history.replaceState(null, '', urlOf(r));
     show(r);
   })();

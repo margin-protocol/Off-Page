@@ -5,7 +5,7 @@
 - 網址：https://margin-protocol.github.io/Off-Page/
 - 出品：[MARGIN PROTOCOL 頁邊協定](https://margin-protocol.github.io/studio/)（Threads：@xiaxia_7575，GitHub：margin-protocol）
 - 語言：繁體中文（台灣）
-- 最後更新：2026-12-01
+- 最後更新：2026-12-02
 
 ## 世界觀
 
@@ -19,6 +19,25 @@
 ## 角色故事
 
 - [角色故事館](https://margin-protocol.github.io/Off-Page/stories.html)：《棲川市》與《NULL》兩本刊物，點開角色閱讀各自的短篇故事。
+
+- [徐汀云〈人為什麼會走到那？〉](https://margin-protocol.github.io/Off-Page/stories/xu-1.html)：徐汀云為什麼選擇讀犯罪學？
+- [徐汀云〈沒有逃跑的人〉](https://margin-protocol.github.io/Off-Page/stories/xu-2.html)：徐汀云印象最深刻的案子
+- [徐汀云〈游未遲這個人〉](https://margin-protocol.github.io/Off-Page/stories/xu-3.html)：徐汀云跟游未遲
+- [徐汀云〈林晏洄這個人〉](https://margin-protocol.github.io/Off-Page/stories/xu-4.html)：徐汀云和林晏洄
+- [徐汀云〈理解不等於愛〉](https://margin-protocol.github.io/Off-Page/stories/xu-5.html)：徐汀云初戀
+- [游未遲〈離開的方式〉](https://margin-protocol.github.io/Off-Page/stories/you-1.html)：為什麼游未遲成為法醫？
+- [游未遲〈阿黑〉](https://margin-protocol.github.io/Off-Page/stories/you-2.html)：阿黑ㄉ故事
+- [游未遲〈徐汀云這個人〉](https://margin-protocol.github.io/Off-Page/stories/you-3.html)：游未遲和徐汀云
+- [游未遲〈林晏洄這個人〉](https://margin-protocol.github.io/Off-Page/stories/you-4.html)：游未遲和林晏洄
+- [林晏洄〈洄〉](https://margin-protocol.github.io/Off-Page/stories/lin-1.html)：林潤和林晏洄
+- [林晏洄〈小蝰〉](https://margin-protocol.github.io/Off-Page/stories/lin-2.html)：林晏洄為什麼被叫小蝰？
+- [簡牧陽〈阿董｜來歷〉](https://margin-protocol.github.io/Off-Page/stories/jian-1.html)：簡牧陽為什麼會養阿董
+- [簡牧陽〈阿董？〉](https://margin-protocol.github.io/Off-Page/stories/jian-2.html)：阿董為什麼叫阿董
+- [簡牧陽〈門的另一邊〉](https://margin-protocol.github.io/Off-Page/stories/jian-3.html)：創傷
+- [簡牧陽〈門可以開〉](https://margin-protocol.github.io/Off-Page/stories/jian-4.html)：剛到姑姑家的小牧陽🐕
+- [蘇柏欽〈這個紅不對吧。〉](https://margin-protocol.github.io/Off-Page/stories/su-1.html)：阿欽為什麼選擇繼承家業
+- [傅承億〈世紀商戰〉](https://margin-protocol.github.io/Off-Page/stories/fu-1.html)：傅承億跟陸承澤日常鬥嘴
+- [傅承億〈兩大財閥的誕生〉](https://margin-protocol.github.io/Off-Page/stories/fu-2.html)：陸承澤跟傅承億的相遇
 
 ## 小咒語收藏室
 

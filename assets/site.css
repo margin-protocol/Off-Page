@@ -153,7 +153,7 @@ main{min-height:60vh}
 .scard .pg{font-family:var(--ui);font-size:12px;letter-spacing:.2em;color:var(--violet)}
 .scard h3{margin:0;font-family:var(--serif-tc);font-weight:700;font-size:clamp(24px,2.6vw,30px);line-height:1.45;text-wrap:balance}
 .scard .intro{margin:0;color:#4a4650}
-.scard.blank h3{color:#B9A7AE;font-weight:500}
+.scard.blank h3{color:#7D6B72;font-weight:500}/* 同色系加深，對比 ≥4.5:1 */
 .scard .tags{display:flex;gap:6px;flex-wrap:wrap}
 .tag{font-size:12px;padding:2px 10px;border-radius:20px;background:var(--cream);color:var(--berry);border:1px solid var(--rule)}
 .sample{font-family:var(--ui);font-size:11px;letter-spacing:.12em;color:var(--violet);border:1px dashed var(--violet);padding:0 6px;border-radius:2px;vertical-align:middle;margin-left:6px}
@@ -559,6 +559,14 @@ main{min-height:60vh}
 .bell-panel .k{font-size:12px;color:var(--berry)}
 .bell-panel .t{display:block;font-size:15px;line-height:1.5;margin-top:2px}
 @media (max-width:560px){.annc .nt-tag time{display:none}.annc .nt-go{display:none}}
+/* 點擊範圍：外觀不變，用透明的 ::before 把可以點的範圍撐到 40px 以上 */
+.bell::before,.annc button::before,.nav a::before,.foot nav a::before,.textlink::before{content:"";position:absolute}
+.bell::before{inset:-7px -5px}
+.annc button{position:relative}.annc button::before{inset:-6px}
+.nav a{position:relative}.nav a::before{inset:-3px 0}
+.foot nav a{position:relative}.foot nav a::before{inset:-9px -8px}
+.textlink{position:relative}.textlink::before{inset:-9px -4px}
+h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none}
 
 /* ---------- FAQ ---------- */
 .faq-list{max-width:880px;margin-left:232px;border-top:1px solid var(--berry)}

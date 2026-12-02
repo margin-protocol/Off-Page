@@ -15,15 +15,17 @@ index.html 仍是唯一的內容原稿（首頁＋所有資料）；樣式和程
   2. 依 assets/site.css、assets/site.js 的內容算出版本號，寫進網址的 ?v=…，
      檔案一改，版本號就跟著變，瀏覽器才會抓新的（不用手動改）
   3. 從 index.html 複製出各分頁：worlds.html、spells.html、tools.html、order.html、about.html
-  4. 每則公開的小咒語產生一頁：spells/<id>.html
+  4. 每則公開的小咒語產生一頁：spells/<id>.html（只放這一則咒語和共用的頁首頁尾，不再複製整個網站）
   4b. stories.html 補上結構化資料和 noscript 故事目錄（故事照舊直接改 stories.html）
+  4c. 每篇角色故事產生一頁：stories/<角色 id>-<第幾篇>.html（舊的 stories.html#/volume/… 連結會自動轉過去）
   5. 產生 sitemap.xml 和 llms.txt
+     日期用「這個檔案最後一次真的有變動」的 git 提交日期：內容沒變就沿用，不會每跑一次就變成今天
 
 改完之後，在 repo 根目錄執行：
     python3 scripts/build_seo.py
 （推到 GitHub 後，GitHub Actions 也會自動幫你跑。）
 """
-import json, re, html, datetime, pathlib, shutil, hashlib
+import json, re, html, datetime, pathlib, shutil, hashlib, subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = "https://margin-protocol.github.io/Off-Page/"
@@ -32,6 +34,33 @@ esc = lambda s: html.escape(str(s), quote=True)
 jsesc = lambda s: esc(s).replace("&#x27;", "&#39;")   # 跟網頁裡 JS 的 esc() 輸出一致
 
 src = (ROOT / "index.html").read_text(encoding="utf-8")
+
+# ---------- 日期：用 git 紀錄，而不是每次都蓋今天 ----------
+def git(*args):
+    try:
+        return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    except Exception:
+        return None
+
+def git_date(rel):
+    """這個檔案最後一次提交的日期（YYYY-MM-DD）；沒有 git 紀錄就回傳 None。"""
+    out = git("log", "-1", "--format=%cs", "--", rel)
+    return out.strip() if out and out.strip() else None
+
+LASTMOD = {}   # 產生出來的檔案 → 內容最後一次變動的日期
+
+def lastmod_for(rel, text, normalize=lambda t: t):
+    """新內容跟上一次提交的一樣，就沿用那次提交的日期；有變（或還沒提交過）才算今天。"""
+    old = git("show", "HEAD:" + rel)
+    if old is not None and normalize(old) == normalize(text):
+        return git_date(rel) or TODAY
+    return TODAY
+
+def write(rel, text, normalize=lambda t: t):
+    LASTMOD[rel] = lastmod_for(rel, text, normalize)
+    path = ROOT / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
 
 def data(i):
     m = re.search(r'<script type="application/json" id="data-%s">(.*?)</script>' % i, src, re.S)
@@ -128,7 +157,7 @@ def page_ld(key):
         return d
     home = ("岔頁 OFF PAGE", BASE)
     if key == "home":
-        return [WEBSITE, PERSON, web("CollectionPage", about=AUTHOR, dateModified=TODAY,
+        return [WEBSITE, PERSON, web("CollectionPage", about=AUTHOR, dateModified=HOME_DATE,
                                      primaryImageOfPage=BASE + "images/og.jpg", hasPart=world_parts())]
     if key == "worlds":
         return [web("CollectionPage", hasPart=world_parts()), crumbs(home, ("世界觀收藏", url))]
@@ -221,6 +250,7 @@ def put(text, name, block, anchor):
     i = text.index(anchor)
     return text[:i] + block + "\n" + text[i:]
 
+HOME_DATE = "@@DATE-MODIFIED@@"   # 先放佔位字，內容比對完再換成真正的日期
 out = put(src, "LD", ld_block(page_ld("home")), "</head>")
 out = put(out, "NOSCRIPT", "\n".join(ns), "</main>")
 out = put(out, "FAQ-ORDER", faq_section("order", "h-faq-order", "委託常見問題", "還有其他想問的，歡迎直接到 Threads 私訊。"),
@@ -238,7 +268,10 @@ for name, attr in (("site.css", "href"), ("site.js", "src")):
     out, n = re.subn(r'%s="assets/%s(?:\?v=[^"]*)?"' % (attr, re.escape(name)),
                      lambda m, name=name, attr=attr: '%s="assets/%s?v=%s"' % (attr, name, asset_version(name)), out)
     assert n == 1, "index.html 裡要有一個連到 assets/%s 的標籤" % name
-(ROOT / "index.html").write_text(out, encoding="utf-8")
+_undate = lambda t: re.sub(r'"dateModified": "[^"]*"', '"dateModified": "@@DATE-MODIFIED@@"', t)
+HOME_DATE = lastmod_for("index.html", out, _undate)
+out = out.replace("@@DATE-MODIFIED@@", HOME_DATE)
+write("index.html", out, _undate)
 
 # ---------- 從 index.html 複製出各分頁 ----------
 def set_meta(page, title, desc, url, og_type="website"):
@@ -282,6 +315,23 @@ def fill_spell(page, s):
         page = page.replace(a, b, 1)
     return page
 
+def slim_spell(page, s):
+    """小咒語頁只留：共用的 <head>、頁首、這一則咒語、頁尾。
+    其他分頁（首頁、收藏室、小工具…）和所有咒語的全文都不放，進出小咒語頁本來就是整頁載入。"""
+    page, k = re.subn(r'<script type="application/json" id="data-worlds">.*?</script>\n?', "", page, count=1, flags=re.S)
+    assert k == 1, "data-worlds"
+    # 「隨機下一則」只需要編號和網址；這一則本身留完整資料（複製按鈕用）
+    mini = [x if x is s else {"id": x["id"], "title": x["title"], "tags": x["tags"]} for x in spells]
+    blob = json.dumps(mini, ensure_ascii=False).replace("</", "<\\/")
+    page, k = re.subn(r'(<script type="application/json" id="data-spells">).*?(</script>)',
+                      lambda m: m.group(1) + "\n" + blob + "\n" + m.group(2), page, count=1, flags=re.S)
+    assert k == 1, "data-spells"
+    start = page.index('<main id="main" tabindex="-1">') + len('<main id="main" tabindex="-1">')
+    end = page.index("</main>")
+    view = re.search(r'\n  <!-- ===== SPELL DETAIL ===== -->\n  <div class="view" id="v-spell".*?\n  </div>\n', page[start:end], re.S)
+    assert view and 'id="d-title"' in view.group(0), "v-spell"
+    return page[:start] + "\n" + view.group(0) + page[end:]
+
 def derive(key=None, spell=None):
     page = out
     if spell:
@@ -294,6 +344,7 @@ def derive(key=None, spell=None):
         page = show_view(page, "spell")
         page = put(page, "LD", ld_block(spell_ld(s)), "</head>")
         page = fill_spell(page, s)
+        page = slim_spell(page, s)
     else:
         path, title, desc = PAGES[key]
         page = set_meta(page, title, desc, BASE + path)
@@ -306,23 +357,44 @@ def derive(key=None, spell=None):
 
 for key in PAGES:
     if key != "home":
-        (ROOT / PAGES[key][0]).write_text(derive(key), encoding="utf-8")
+        write(PAGES[key][0], derive(key))
 sdir = ROOT / "spells"
 if sdir.exists():
     shutil.rmtree(sdir)      # 下架或改名的咒語，舊頁面會一起清掉
 sdir.mkdir()
 for s in spells:
-    (sdir / ("%s.html" % s["id"])).write_text(derive(spell=s), encoding="utf-8")
+    write("spells/%s.html" % s["id"], derive(spell=s))
 
 # ---------- stories.html：補結構化資料和 noscript 目錄（故事內容本身照舊改 stories.html） ----------
-def stories_seo():
-    p = ROOT / "stories.html"
-    page = p.read_text(encoding="utf-8")
+STORY_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSeCM-JC5M2bLHIBaQpkWS6924nHlA_H_S5h4HKzfOp8E_5fxw/viewform"
+story_path = lambda cid, i: "stories/%s-%d.html" % (cid, i + 1)    # 跟 stories.html 裡的 storyUrl() 一致
+
+def safe_image(src):   # 跟 stories.html 裡的 safeImage() 一致
+    v = str(src or "").strip()
+    ok = re.match(r'^(https://|\./|images/|assets/)', v, re.I) and not re.search(r'[<>"\x00-\x1f]', v)
+    return jsesc(v) if ok else ""
+
+def read_stories():
+    page = (ROOT / "stories.html").read_text(encoding="utf-8")
     dec = json.JSONDecoder()
     chars = {}
     for m in re.finditer(r'\{id:"(\w+)",name:"([^"]*)",desc:"([^"]*)"[^\n]*?stories:', page):
         chars[m.group(1)] = (m.group(2), m.group(3), dec.raw_decode(page, m.end())[0])
     vols = json.loads(re.sub(r'([{,])(\w+):', r'\1"\2":', re.search(r'const volumes=(\{.*?\});\n', page).group(1)))
+    return page, chars, vols
+
+def all_stories(chars, vols):
+    """(volume key, volume, character id, name, desc, story index, story)，照刊物和角色的順序。"""
+    for vk, v in vols.items():
+        for cid in v["ids"]:
+            if cid in chars:
+                name, desc, sts = chars[cid]
+                for i, st in enumerate(sts):
+                    yield vk, v, cid, name, desc, i, st
+
+def stories_seo():
+    p = ROOT / "stories.html"
+    page, chars, vols = read_stories()
     url = BASE + "stories.html"
     org = {"@id": BASE + "#margin-protocol"}
     parts, lis = [], []
@@ -332,11 +404,11 @@ def stories_seo():
             if cid not in chars:
                 continue
             name, desc, sts = chars[cid]
-            for st in sts:
-                parts.append({"@type": "CreativeWork", "name": st["title"], "genre": "角色短篇",
+            for i, st in enumerate(sts):
+                parts.append({"@type": "CreativeWork", "name": st["title"], "url": BASE + story_path(cid, i), "genre": "角色短篇",
                               "abstract": st.get("prompt", ""), "character": {"@type": "Person", "name": name},
                               "datePublished": st.get("date"), "inLanguage": "zh-Hant", "author": org})
-            titles = "、".join("《%s》" % esc(st["title"]) for st in sts)
+            titles = "、".join('<a href="%s">《%s》</a>' % (story_path(cid, i), esc(st["title"])) for i, st in enumerate(sts))
             items.append("<li>%s（%s）%s</li>" % (esc(name), esc(desc), "：" + titles if titles else ""))
         lis.append("<h2>%s %s</h2><p>%s</p><ul>%s</ul>" % (esc(v["name"]), esc(v["en"]), esc(v["desc"]), "".join(items)))
     ld = {"@context": "https://schema.org", "@graph": [
@@ -346,26 +418,110 @@ def stories_seo():
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "岔頁 OFF PAGE", "item": BASE},
             {"@type": "ListItem", "position": 2, "name": "角色故事", "item": url}]}]}
+    nos = ('<!-- SEO:NOSCRIPT:START --><noscript><div class="wrap"><h1>角色故事館</h1>%s</div></noscript><!-- SEO:NOSCRIPT:END -->'
+           % "".join(lis))
+    page = set_story_head(page, ld)
+    page = re.sub(r'<!-- SEO:NOSCRIPT:START -->.*?<!-- SEO:NOSCRIPT:END -->', "", page, flags=re.S)
+    page, k2 = re.subn(r'(<main class="wrap" id="app"></main>)', lambda m: m.group(1) + nos, page, count=1)
+    assert k2 == 1, "stories.html 的 <main id=app> 找不到"
+    write("stories.html", page)
+    return page, chars, vols
+
+def set_story_head(page, ld):
     head = ('<!-- SEO:HEAD:START -->\n'
             '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">\n'
             '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
             '<meta property="og:image:alt" content="岔頁 OFF PAGE">\n<meta name="theme-color" content="#F7F3EC">\n'
             '<link rel="alternate" type="text/plain" href="%sllms.txt" title="llms.txt">\n'
-            '<script type="application/ld+json">%s</script>\n<!-- SEO:HEAD:END -->' % (BASE, json.dumps(ld, ensure_ascii=False)))
-    nos = ('<!-- SEO:NOSCRIPT:START --><noscript><div class="wrap"><h1>角色故事館</h1>%s</div></noscript><!-- SEO:NOSCRIPT:END -->'
-           % "".join(lis))
+            '<script type="application/ld+json">%s</script>\n<!-- SEO:HEAD:END -->'
+            % (BASE, json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")))
     page = re.sub(r'\n?<!-- SEO:HEAD:START -->.*?<!-- SEO:HEAD:END -->', "", page, flags=re.S)
-    page = re.sub(r'<!-- SEO:NOSCRIPT:START -->.*?<!-- SEO:NOSCRIPT:END -->', "", page, flags=re.S)
     page, k1 = re.subn(r'(<meta name="twitter:card" content="[^"]*">)', lambda m: m.group(1) + "\n" + head, page, count=1)
-    page, k2 = re.subn(r'(<main class="wrap" id="app"></main>)', lambda m: m.group(1) + nos, page, count=1)
-    assert k1 == 1 and k2 == 1, "stories.html 的 twitter:card 或 <main id=app> 找不到"
-    p.write_text(page, encoding="utf-8")
+    assert k1 == 1, "stories.html 的 twitter:card 找不到"
+    return page
 
-stories_seo()
+# 故事頁上的按鈕：跟 stories.html 一樣是 <button>，點了換到對應的網址
+STORY_NAV_JS = ('<script>document.addEventListener("click",function(e){var b=e.target.closest("[data-href]");'
+                'if(b&&!b.disabled)location.href=new URL(b.dataset.href,document.baseURI).href});</script>')
+
+def story_page(shell, chars, vk, v, cid, name, i, st):
+    """一篇故事一頁：stories.html 的外框（樣式、頁首、頁尾）＋預先寫好的故事內容（跟 stories.html 的 render() 同一套標記）。"""
+    sts = chars[cid][2]
+    path = story_path(cid, i)
+    url = BASE + path
+    title = "%s｜%s｜角色故事｜岔頁 OFF PAGE" % (st["title"], name)
+    body_text = re.sub(r"\s+", "", st.get("content", ""))   # 中文段落之間不需要空格
+    lead = "〈%s〉是%s的角色短篇，收錄於岔頁角色故事館《%s》。" % (st["title"], name, v["name"])
+    if st.get("prompt"):
+        lead += "故事提示語：" + st["prompt"] + ("" if st["prompt"].endswith(("。", "？", "?", "！", "!")) else "。")
+    desc = lead + body_text[:max(0, 150 - len(lead))] + ("…" if len(lead) + len(body_text) > 150 else "")
+    cover = safe_image(st.get("cover"))
+    raw = html.unescape(cover)
+    cover_abs = (raw if raw.lower().startswith("https://") else BASE + re.sub(r"^\./", "", raw)) if raw else BASE + "images/og.jpg"
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "ShortStory", "@id": url + "#story", "url": url, "name": st["title"], "headline": st["title"],
+         "description": desc, "abstract": st.get("prompt", ""), "genre": "角色短篇", "inLanguage": "zh-Hant",
+         "character": {"@type": "Person", "name": name}, "datePublished": st.get("date"),
+         "author": {"@id": BASE + "#margin-protocol"}, "publisher": {"@id": BASE + "#margin-protocol"},
+         "image": cover_abs,
+         "isPartOf": {"@type": "CollectionPage", "@id": BASE + "stories.html#page", "name": "角色故事", "url": BASE + "stories.html"}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "岔頁 OFF PAGE", "item": BASE},
+            {"@type": "ListItem", "position": 2, "name": "角色故事", "item": BASE + "stories.html"},
+            {"@type": "ListItem", "position": 3, "name": st["title"], "item": url}]}]}
+    page = set_meta(shell, title, desc, url, "article")
+    page = set_story_head(page, ld)
+    page = page.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="../">', 1)
+    # 圖片與另一個視角
+    gallery = ""
+    for k, item in enumerate(st.get("images") or []):
+        img = {"src": item} if isinstance(item, str) else (item or {})
+        src = safe_image(img.get("src"))
+        if src:
+            gallery += '<figure class="story-figure"><img src="%s" alt="%s" loading="lazy">%s</figure>' % (
+                src, jsesc(img.get("alt") or "%s 插圖 %d" % (st["title"], k + 1)),
+                '<figcaption>%s</figcaption>' % jsesc(img["caption"]) if img.get("caption") else "")
+    pair = ""
+    if st.get("pair"):
+        pid, _, pi = str(st["pair"]).partition("/")
+        if pid in chars and pi.isdigit() and int(pi) < len(chars[pid][2]):
+            pair = '<a class="pair" href="%s"><span>另一個人的視角 →</span>%s〈%s〉</a>' % (
+                story_path(pid, int(pi)), jsesc(chars[pid][0]), jsesc(chars[pid][2][int(pi)]["title"]))
+    vol_hash = "stories.html#/volume/" + vk
+    content = (
+        '<div class="crumb"><button id="all" data-href="stories.html#/">角色故事</button> / '
+        '<button id="volume" data-href="%s">%s</button> / %s / %s</div>' % (jsesc(vol_hash), jsesc(v["name"]), jsesc(name), jsesc(st["title"]))
+        + '<article class="paper"><div class="eyebrow">%s / STORY %02d</div><h1>%s</h1><p class="eyebrow">%s</p>' % (jsesc(name), i + 1, jsesc(st["title"]), jsesc(st.get("date") or ""))
+        + ('<p class="prompt"><span>故事提示語</span>%s</p>' % jsesc(st["prompt"]) if st.get("prompt") else "")
+        + ('<img class="story-cover" src="%s" alt="%s 封面" loading="lazy">' % (cover, jsesc(st["title"])) if cover else "")
+        + '<div class="prose">%s</div>' % jsesc(st.get("content", ""))
+        + gallery + pair
+        + '<a class="story-note" href="%s" target="_blank" rel="noopener">看完了嗎？有什麼想對%s說的，或想對我說的，都可以留下來。<br><span>留一張紙條 ✉</span></a></article>' % (STORY_FORM, jsesc(name))
+        + '<div class="controls"><button id="prev"%s>← 上一篇</button><button id="catalog" data-href="%s">返回故事目錄</button><button id="next"%s>下一篇 →</button></div>' % (
+            ' disabled' if i == 0 else ' data-href="%s"' % story_path(cid, i - 1),
+            jsesc(vol_hash + "/" + cid),
+            ' disabled' if i == len(sts) - 1 else ' data-href="%s"' % story_path(cid, i + 1)))
+    head, rest = page.split("<body>", 1)
+    header = re.search(r'<header>.*?</header>', rest, re.S).group(0)
+    footer = re.search(r'<footer>.*?</footer>', rest, re.S).group(0)
+    return (head + '<body%s>\n<!-- 這個檔案是 scripts/build_seo.py 從 stories.html 自動產生的：請改 stories.html，不要改這裡。 -->\n' % (' class="null-volume"' if vk == "null" else "")
+            + header + '<main class="wrap" id="app">' + content + '</main>' + footer + STORY_NAV_JS + '</body></html>\n')
+
+stories_shell, story_chars, story_vols = stories_seo()
+tdir = ROOT / "stories"
+if tdir.exists():
+    shutil.rmtree(tdir)      # 刪掉或改順序的故事，舊頁面會一起清掉
+STORY_PAGES = []
+for vk, v, cid, name, desc, i, st in all_stories(story_chars, story_vols):
+    write(story_path(cid, i), story_page(stories_shell, story_chars, vk, v, cid, name, i, st))
+    STORY_PAGES.append((vk, v, cid, name, i, st))
 
 # ---------- sitemap.xml ----------
-urls = [(BASE + PAGES[k][0], TODAY) for k in PAGES] + [(BASE + "stories.html", TODAY)] + \
+urls = [(BASE + PAGES[k][0], LASTMOD.get(PAGES[k][0] or "index.html", TODAY)) for k in PAGES] + \
+       [(BASE + "stories.html", LASTMOD["stories.html"])] + \
+       [(BASE + story_path(cid, i), LASTMOD[story_path(cid, i)]) for vk, v, cid, name, i, st in STORY_PAGES] + \
        [(spell_url(s), s.get("updated") or s.get("created") or TODAY) for s in spells]
+SITE_UPDATED = max(d for u, d in urls)
 (ROOT / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join('  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n' % (esc(u), d) for u, d in urls)
@@ -375,11 +531,12 @@ urls = [(BASE + PAGES[k][0], TODAY) for k in PAGES] + [(BASE + "stories.html", T
 L = ["# 岔頁 OFF PAGE", "",
      "> 岔頁 OFF PAGE 是 MARGIN PROTOCOL 的創作入口網站（繁體中文）：收錄原創互動敘事世界觀、角色故事、可直接複製的 AI 角色扮演「小咒語」，以及 iPhone Scriptable 角色主畫面小工具的教學與客製委託服務「戀人入住申請所」。",
      "", "- 網址：" + BASE, "- 出品：[MARGIN PROTOCOL 頁邊協定](https://margin-protocol.github.io/studio/)（Threads：@xiaxia_7575，GitHub：margin-protocol）",
-     "- 語言：繁體中文（台灣）", "- 最後更新：" + TODAY, "",
+     "- 語言：繁體中文（台灣）", "- 最後更新：" + SITE_UPDATED, "",
      "## 世界觀", "", "總覽：[世界觀收藏](%sworlds.html)" % BASE, ""]
 for w in worlds:
     L.append("- [%s（%s）](%s)：%s" % (w["title"], w["en"], w["url"], WORLD_DESC[w["id"]]))
 L += ["", "## 角色故事", "", "- [角色故事館](%sstories.html)：《棲川市》與《NULL》兩本刊物，點開角色閱讀各自的短篇故事。" % BASE,
+      ""] + ["- [%s〈%s〉](%s%s)：%s" % (name, st["title"], BASE, story_path(cid, i), st.get("prompt") or v["name"]) for vk, v, cid, name, i, st in STORY_PAGES] + [
       "", "## 小咒語收藏室", "",
       "小咒語是寫給 AI 角色扮演用的情境提示，複製後貼進和角色的對話即可使用。[收藏室總覽](%sspells.html)，目前公開 %d 則，每則都有自己的頁面：" % (BASE, len(spells)), ""]
 for s in spells:

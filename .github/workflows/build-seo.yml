@@ -21,6 +21,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # 要完整的 git 紀錄，sitemap 的日期才會是每個檔案真正最後變動的那天
 
       - name: 產生頁面
         run: python3 scripts/build_seo.py
