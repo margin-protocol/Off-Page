@@ -5,7 +5,7 @@
 - 網址：https://margin-protocol.github.io/Off-Page/
 - 出品：[MARGIN PROTOCOL 頁邊協定](https://margin-protocol.github.io/studio/)（Threads：@xiaxia_7575，GitHub：margin-protocol）
 - 語言：繁體中文（台灣）
-- 最後更新：2026-12-03
+- 最後更新：2026-12-04
 
 ## 世界觀
 
@@ -41,7 +41,7 @@
 
 ## 小咒語收藏室
 
-小咒語是寫給 AI 角色扮演用的情境提示，複製後貼進和角色的對話即可使用。[收藏室總覽](https://margin-protocol.github.io/Off-Page/spells.html)，目前公開 63 則，每則都有自己的頁面：
+小咒語是寫給 AI 角色扮演用的情境提示，複製後貼進和角色的對話即可使用。[收藏室總覽](https://margin-protocol.github.io/Off-Page/spells.html)，目前公開 64 則，每則都有自己的頁面：
 
 - [安靜](https://margin-protocol.github.io/Off-Page/spells/quiet.html)：總是什麼都想分享的你，某天開始不太說話了。（關係試探、衝突與和解）
 - [自由的雙標現場](https://margin-protocol.github.io/Off-Page/spells/freedom-double-standard.html)：嘴上說自由最重要，身體非常誠實。（戀愛日常、隨機挑戰）
@@ -106,6 +106,7 @@
 - [今天由我來扮演你！🎭](https://margin-protocol.github.io/Off-Page/spells/play-as-you.html)：角色模仿大賽開始：你學他的口頭禪、走路姿勢和吃醋的樣子，輪到他學你時，會不會一不小心暴露他平常到底多仔細在看你？（戀愛日常、隨機挑戰）
 - [你明明有上線📱](https://margin-protocol.github.io/Off-Page/spells/online-but-silent.html)：被問是不是妻管嚴，他還能嘴硬說不是；可是你忙到一整天沒撒嬌、卻有更新動態，傳給你的是「妳先忙」，小帳上已經在哭你不愛他了。（吃醋與曖昧、戀愛日常）
 - [今天不想當懂事的大人](https://margin-protocol.github.io/Off-Page/spells/not-the-sensible-adult.html)：請個事假還得自己去問主管機關，主管最後同意了，還說自己是「依法行事」。下班後你一邊抱怨一邊笑出來：遵守法律的最低標準，不叫做給員工彈性吧？（戀愛日常、衝突與和解）
+- [這是一場專業採訪，不是伴侶推廣大會！🎙️](https://margin-protocol.github.io/Off-Page/spells/pro-interview.html)：記者做足功課準備了一疊深度問題，可是不管問工作理念還是未來規劃，他都能繞回你身上，甚至掏出手機秀照片。現場工作人員已經發現：這場採訪變質了。（戀愛日常、隨機挑戰）
 
 ## 角色主畫面小工具
 
