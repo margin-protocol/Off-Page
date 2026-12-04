@@ -275,6 +275,9 @@
       ? parts.map((p,i)=>`<section class="part"><div class="part-head"><b><span class="no">PART ${String(i+1).padStart(2,'0')} / ${String(parts.length).padStart(2,'0')}</span>${esc(p.label)}</b><button class="btn quiet sm" type="button" data-part="${i}">複製這一回</button></div><div class="incant">${esc(p.text)}</div></section>`).join('')
       : `<div class="incant">${esc(parts[0].text)}</div>`;
     $('#d-copy').hidden = parts.length > 1;
+    const sib = (k, lab) => { const x = s[k] && SPELLS.find(y=>y.id===s[k]); return x ? `<a class="${k}" href="${esc(spellUrl(x.id))}"><span class="lab">${lab}</span>${esc(x.title)}</a>` : ''; };
+    const series = sib('prev','← 上一篇') + sib('next','續篇 →');
+    $('#d-series').innerHTML = series; $('#d-series').hidden = !series;
     $('#d-dates').innerHTML = `建立　${fmtDate(s.created)}<br>更新　${fmtDate(s.updated)}`;
     document.title = s.title + '｜小咒語｜岔頁 OFF PAGE';
   }

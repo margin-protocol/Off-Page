@@ -207,6 +207,11 @@ main{min-height:60vh}
 .detail .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .note{margin:0 0 22px;font-size:15px;color:#5a5560;border-left:2px solid var(--mist);padding:2px 0 2px 14px;max-width:40em}
 .part{margin-bottom:30px;max-width:44em}
+.series{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;max-width:44em}
+.series a{flex:1 1 240px;display:block;padding:14px 18px;border:1px solid var(--rule);border-left:3px solid var(--berry);background:var(--paper);color:var(--ink);text-decoration:none;font-family:var(--serif-tc);font-size:16px;line-height:1.6;transition:background .2s}
+.series a.next{text-align:right;border-left:1px solid var(--rule);border-right:3px solid var(--berry)}
+.series a:hover,.series a:focus-visible{background:var(--mist)}
+.series .lab{display:block;font-family:var(--ui);font-size:12px;letter-spacing:.16em;color:var(--violet);margin-bottom:2px}
 .part-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
 .part-head b{font-family:var(--serif-tc);font-size:18px;color:var(--berry)}
 .part-head .no{font-family:var(--ui);font-size:12px;letter-spacing:.16em;color:var(--violet);display:block;font-weight:400}

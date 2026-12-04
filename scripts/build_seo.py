@@ -308,6 +308,11 @@ def fill_spell(page, s):
              ('<div class="tags" id="d-tags"></div>', '<div class="tags" id="d-tags">%s</div>' % tags_html(s)),
              ('<p class="note" id="d-note" hidden></p>', '<p class="note" id="d-note"%s>%s</p>' % ("" if s.get("note") else " hidden", jsesc(s.get("note", "")))),
              ('<div id="d-parts"></div>', '<div id="d-parts">%s</div>' % body)]
+    sib = lambda k, lab: next(('<a class="%s" href="%s%s.html"><span class="lab">%s</span>%s</a>' % (k, BASE + "spells/", x["id"], lab, jsesc(x["title"]))
+                               for x in spells if s.get(k) and x["id"] == s[k]), "")
+    series = sib("prev", "← 上一篇") + sib("next", "續篇 →")
+    fills.append(('<nav class="series" id="d-series" aria-label="同系列咒語" hidden></nav>',
+                  '<nav class="series" id="d-series" aria-label="同系列咒語"%s>%s</nav>' % ("" if series else " hidden", series)))
     if len(parts) > 1:
         fills.append(('<button class="btn" type="button" id="d-copy">', '<button class="btn" type="button" id="d-copy" hidden>'))
     for a, b in fills:
