@@ -134,9 +134,26 @@
 
 @media (max-width:900px){.fs-table{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){
-  .fs-table{grid-template-columns:1fr;gap:12px}
-  .fs-card,.fs-face{min-height:150px}
-  .fs-card.sit .name{font-size:26px}
+  .fs-table{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .fs-card,.fs-face{min-height:132px}
+  .fs-face{padding:11px 10px 6px 16px}
+  .fs-face::before{width:5px}
+  .fs-face .cat{font-size:9px;letter-spacing:.12em}
+  .fs-face .cat i{display:none}
+  .fs-face .zh{font-size:12px}
+  .fs-face .name{font-size:18px;margin-top:4px}
+  .fs-face .txt{font-size:15px;line-height:1.5;margin:6px 0 8px}
+  .fs-face .name+.txt{font-size:13px}
+  .fs-face .acts{gap:0}
+  .fs-face .acts button{font-size:12px;padding:3px 6px}
+  .fs-face .given{font-size:11px}
+  .fs-back svg{width:30px}
+  .fs-card.sit,.fs-card.sit .fs-face{min-height:120px}
+  .fs-card.sit .name{font-size:22px}
+  .fs-card.sit .txt{font-size:15px}
+  .fs-card.origin{grid-column:1 / -1}
+  .fs-card.origin .name{font-size:18px}
+  .fs-draw-row .btn{white-space:nowrap;padding-left:14px;padding-right:14px}
   .fs-head-row{align-items:flex-start}
   .fs-draw-row .btn{flex:1;justify-content:center}
   .fs-decks{grid-template-columns:1fr 1fr}
