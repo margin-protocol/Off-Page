@@ -314,11 +314,8 @@
     else if (pi >= 0) body = '<p class="name">' + esc(c.text) + '</p><p class="txt">' + esc(c.prompt || '') + '</p>';
     else if (c.name) body = '<p class="name">' + esc(c.name) + '</p><p class="txt">' + esc(nameSwap(c.text)) + '</p>';
     else body = '<p class="txt">' + esc(nameSwap(c.text)) + '</p>';
-    // 種族、關係可以自己指定：下拉選單只列這一幕能用的卡（守模式和人物禁止事項）
-    const pickable = !e.secret && (pi >= 0 || kind === 'relation');
-    const picker = pickable ? '<label class="pick"><span>指定' + (pi >= 0 ? '種族' : '關係') + '</span>' + pickSelect(cat, c && e.picked ? c.id : '') + '</label>' : '';
     const acts = e.fixed ? '<p class="given">由情境〈' + esc((BYID[e.fixed] || {}).name || '') + '〉提供</p>'
-      : '<div class="acts">' + picker + '<button type="button" data-redraw="' + cat + '"' + (e.locked ? ' disabled' : '') + '>↻ 重抽</button>' +
+      : '<div class="acts"><button type="button" data-redraw="' + cat + '"' + (e.locked ? ' disabled' : '') + '>↻ 重抽</button>' +
         (c ? '<button type="button" data-lock="' + cat + '" aria-pressed="' + !!e.locked + '">' + (e.locked ? '已鎖定' : '鎖定') + '</button>' : '') + '</div>';
     const idTag = c && !c.fixedBy && !e.secret ? '<i>' + esc(c.id) + '</i>' : '';
     return '<article class="' + cls + '" data-cat="' + cat + '" style="--deck:' + esc(color) + ';animation-delay:' + (i * 90) + 'ms">' +
@@ -333,8 +330,8 @@
     return poolFor(kind).filter(o => (!o.modes.length || o.modes.includes(m)) && !o.tags.some(t => forbid.has(t)))
       .filter(o => { const k = nameSwap(o.text); if (seen.has(k)) return false; seen.add(k); return true; });
   }
-  function pickSelect(slot, value, attr){
-    return '<select ' + (attr || 'data-pick') + '="' + slot + '"><option value="">隨機抽</option>' +
+  function pickSelect(slot, value){
+    return '<select data-pin="' + slot + '"><option value="">隨機抽</option>' +
       pickOptions(catOf(slot)).map(o => '<option value="' + esc(o.id) + '"' + (o.id === value ? ' selected' : '') + '>' + esc(nameSwap(o.text)) + '</option>').join('') + '</select>';
   }
   // 牌桌上方「先指定」：抽之前就能選好關係和種族
@@ -350,7 +347,7 @@
     box.innerHTML = ready.length ? '<span class="fs-pins-t">先指定<small>選填</small></span>' + ready.map(slot => {
       const i = catOf(slot) === 'origin' ? +slot.slice(6) : -1;
       const lab = i >= 0 ? '種族｜' + (((S.people[i] || {}).name || '').trim() || '角色 ' + LETTERS[i]) : '關係';
-      return '<label>' + esc(lab) + pickSelect(slot, S.pins[slot] || '', 'data-pin') + '</label>';
+      return '<label>' + esc(lab) + pickSelect(slot, S.pins[slot] || '') + '</label>';
     }).join('') : '';
   }
   function setPick(slot, id){
@@ -439,10 +436,6 @@
     $('#fs-draw').addEventListener('click', () => draw().catch(e => { console.error(e); toast('牌組載入失敗，請重新整理'); }));
     $('#fs-reveal').addEventListener('click', revealAll);
     $('#fs-copy').addEventListener('click', () => copyText($('#fs-prompt').textContent, '指令已複製，去生圖吧 ✦'));
-    $('#fs-table').addEventListener('change', e => {
-      const sel = e.target.closest('[data-pick]'); if (!sel) return;
-      setPick(sel.dataset.pick, sel.value);
-    });
     $('#fs-pins').addEventListener('change', e => { const sel = e.target.closest('[data-pin]'); if (sel) setPick(sel.dataset.pin, sel.value); });
     $('#fs-table').addEventListener('click', e => {
       const f = e.target.closest('[data-flip]'); if (f){ flip(f.dataset.flip); return; }

@@ -69,8 +69,6 @@
 .fs-origin b{font-size:17px;margin-right:10px}
 .fs-origin span{font-size:14px;color:#57525d}
 .fs-card.origin .name{font-size:22px}
-.fs-face .acts .pick{display:inline-flex;align-items:center;gap:6px;margin-right:auto;font-size:12px;color:var(--violet)}
-.fs-face .acts .pick select{font:inherit;font-size:13px;color:var(--ink);background:var(--cream);border:1px solid var(--rule);border-radius:2px;padding:3px 6px;max-width:9em}
 
 /* 牌桌與卡片 */
 .fs-draw-row{display:flex;flex-wrap:wrap;gap:10px}
@@ -80,11 +78,9 @@
 .fs-pins-t small{margin-left:6px;font-size:11px;color:var(--violet);letter-spacing:.06em}
 .fs-pins label{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--violet)}
 .fs-pins select{font:inherit;font-size:14px;color:var(--ink);background:var(--cream);border:1px solid var(--rule);border-radius:2px;padding:4px 8px;max-width:16em}
-.fs-pins select,.fs-face .acts .pick select,.fs-ratio select{-webkit-appearance:none;appearance:none;font:inherit;font-size:14px;line-height:1.4;color:var(--berry);letter-spacing:.04em;background-color:#FBF4F6;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23772F49' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:10px 6px;border:1px solid var(--mist);border-radius:999px;padding:6px 32px 6px 14px;cursor:pointer;text-overflow:ellipsis;transition:border-color .2s,background-color .2s,box-shadow .2s}
-.fs-pins select:hover,.fs-face .acts .pick select:hover,.fs-ratio select:hover{border-color:#D9A9B7;background-color:#F8EDF1}
-.fs-pins select:focus-visible,.fs-face .acts .pick select:focus-visible,.fs-ratio select:focus-visible{outline:none;border-color:var(--berry);box-shadow:0 0 0 3px rgba(235,203,211,.7)}
-.fs-face .acts .pick select{font-size:13px;padding:4px 28px 4px 12px;background-position:right 10px center}
-.fs-card.secret .acts .pick select{background-color:#3d2b35;border-color:#5a4450;color:#F7F3EC}
+.fs-pins select,.fs-ratio select{-webkit-appearance:none;appearance:none;font:inherit;font-size:14px;line-height:1.4;color:var(--berry);letter-spacing:.04em;background-color:#FBF4F6;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23772F49' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:10px 6px;border:1px solid var(--mist);border-radius:999px;padding:6px 32px 6px 14px;cursor:pointer;text-overflow:ellipsis;transition:border-color .2s,background-color .2s,box-shadow .2s}
+.fs-pins select:hover,.fs-ratio select:hover{border-color:#D9A9B7;background-color:#F8EDF1}
+.fs-pins select:focus-visible,.fs-ratio select:focus-visible{outline:none;border-color:var(--berry);box-shadow:0 0 0 3px rgba(235,203,211,.7)}
 .fs-table{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;perspective:1600px}
 .fs-table.empty{display:block}
 .fs-empty{border:1px dashed var(--gold);background:var(--paper);padding:38px 24px;text-align:center;color:var(--violet)}
@@ -167,9 +163,6 @@
   .fs-pins{padding:10px 12px}
   .fs-pins label{width:100%;display:grid;grid-template-columns:6.6em minmax(0,1fr)}
   .fs-pins select{flex:1;min-width:0;max-width:none;font-size:16px}
-  .fs-face .acts .pick{flex:1 1 100%;min-width:0;margin:0 0 4px}
-  .fs-card:not(.origin) .fs-face .acts .pick span{display:none}
-  .fs-face .acts .pick select{flex:1;width:100%;max-width:none;min-width:0;font-size:16px;padding:3px 26px 3px 10px}
   .fs-draw-row .btn{white-space:nowrap;padding-left:14px;padding-right:14px}
   .fs-head-row{align-items:flex-start}
   .fs-draw-row .btn{flex:1;justify-content:center}
