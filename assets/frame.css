@@ -69,6 +69,8 @@
 .fs-origin b{font-size:17px;margin-right:10px}
 .fs-origin span{font-size:14px;color:#57525d}
 .fs-card.origin .name{font-size:22px}
+.fs-face .acts .pick{display:inline-flex;align-items:center;gap:6px;margin-right:auto;font-size:12px;color:var(--violet)}
+.fs-face .acts .pick select{font:inherit;font-size:13px;color:var(--ink);background:var(--cream);border:1px solid var(--rule);border-radius:2px;padding:3px 6px;max-width:9em}
 
 /* 牌桌與卡片 */
 .fs-draw-row{display:flex;flex-wrap:wrap;gap:10px}
