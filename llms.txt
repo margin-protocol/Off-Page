@@ -41,7 +41,7 @@
 
 ## 小咒語收藏室
 
-小咒語是寫給 AI 角色扮演用的情境提示，複製後貼進和角色的對話即可使用。[收藏室總覽](https://margin-protocol.github.io/Off-Page/spells.html)，目前公開 65 則，每則都有自己的頁面：
+小咒語是寫給 AI 角色扮演用的情境提示，複製後貼進和角色的對話即可使用。[收藏室總覽](https://margin-protocol.github.io/Off-Page/spells.html)，目前公開 66 則，每則都有自己的頁面：
 
 - [安靜](https://margin-protocol.github.io/Off-Page/spells/quiet.html)：總是什麼都想分享的你，某天開始不太說話了。（關係試探、衝突與和解）
 - [自由的雙標現場](https://margin-protocol.github.io/Off-Page/spells/freedom-double-standard.html)：嘴上說自由最重要，身體非常誠實。（戀愛日常、隨機挑戰）
@@ -108,6 +108,7 @@
 - [今天不想當懂事的大人](https://margin-protocol.github.io/Off-Page/spells/not-the-sensible-adult.html)：請個事假還得自己去問主管機關，主管最後同意了，還說自己是「依法行事」。下班後你一邊抱怨一邊笑出來：遵守法律的最低標準，不叫做給員工彈性吧？（戀愛日常、衝突與和解）
 - [這是一場專業採訪，不是伴侶推廣大會！🎙️](https://margin-protocol.github.io/Off-Page/spells/pro-interview.html)：記者做足功課準備了一疊深度問題，可是不管問工作理念還是未來規劃，他都能繞回你身上，甚至掏出手機秀照片。現場工作人員已經發現：這場採訪變質了。（戀愛日常、隨機挑戰）
 - [雙向奔赴，雙向失控！🎙️](https://margin-protocol.github.io/Off-Page/spells/duo-interview.html)：上次個人專訪他一直炫耀你，這次媒體乾脆請你們一起上。記者以為有你在能踩煞車，結果發現你們兩個根本都是戀愛腦，還會互相加碼。（戀愛日常、隨機挑戰）
+- [到底是誰在想我的戀人？💌](https://margin-protocol.github.io/Off-Page/spells/who-misses-my-lover.html)：一封從海外寄來的信，開頭叫你「寶寶♡♡♡」，署名的英文縮寫還跟他一模一樣，可是他很確定那不是他寫的。他是直接問、旁敲側擊，還是假裝不在意、腦內已經演完八十種可能？（戀愛日常、吃醋與曖昧）
 
 ## 角色主畫面小工具
 
