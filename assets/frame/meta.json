@@ -224,7 +224,7 @@
    "en": "INK / FRAME",
    "line": "古風、武俠與宮廷。",
    "color": "#A64B43",
-   "count": 0
+   "count": 62
   },
   {
    "code": "NEON",
@@ -268,6 +268,7 @@
   "DAILY",
   "DOM",
   "DREAM",
+  "INK",
   "LOVE",
   "MYTH",
   "NOIR",
