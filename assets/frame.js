@@ -38,6 +38,7 @@
   const S = {   // 會存進 localStorage 的狀態
     people: [{name:'',height:'',look:'',forbid:[]},{name:'',height:'',look:'',forbid:[]}],
     deck: '', level: 'simple', quick: false, lang: 'zh', ratio: '3:4', origin: false,
+    pins: {},     // 抽之前先指定的卡 {relation:id, origin0:id…}
     hand: null    // {slots:[cat…], cards:{cat:{id, locked, fixed, open}}}
   };
   let META = null, CARDS = [], SECRETS = [], BYID = {};
@@ -57,6 +58,7 @@
       if (Array.isArray(d.people) && d.people.length) S.people = d.people.slice(0, MAX_PEOPLE).map(p => ({name:String(p.name||''), height:String(p.height||''), look:String(p.look||''), forbid:Array.isArray(p.forbid)?p.forbid.map(String):[]}));
       ['deck','level','lang','ratio'].forEach(k => { if (typeof d[k] === 'string') S[k] = d[k]; });
       S.quick = !!d.quick; S.origin = !!d.origin;
+      if (d.pins && typeof d.pins === 'object') Object.keys(d.pins).forEach(k => { if (typeof d.pins[k] === 'string') S.pins[k] = d.pins[k]; });
       if (d.hand && Array.isArray(d.hand.slots)) S.hand = d.hand;
     }catch(e){}
   }
@@ -70,10 +72,14 @@
 
   /* ---------- 資料 ---------- */
   async function getJSON(name){ const r = await fetch(DATA + name, {cache:'no-cache'}); if (!r.ok) throw new Error(name); return r.json(); }
+  function deckFiles(code){
+    const d = deckOf(code), addons = addonDecks().map(x => x.code);
+    return ['ALL'].concat(d && d.mix ? META.files.filter(f => f !== 'ALL' && !addons.includes(f)) : [code]).concat(S.origin ? addons : []).filter(f => META.files.includes(f));
+  }
   async function ensureDeck(code){
     const d = deckOf(code);
     const addons = addonDecks().map(x => x.code);
-    const files = ['ALL'].concat(d && d.mix ? META.files.filter(f => f !== 'ALL' && !addons.includes(f)) : [code]).concat(S.origin ? addons : []).filter(f => META.files.includes(f));
+    const files = deckFiles(code);
     await Promise.all(files.filter(f => !loaded.has(f)).map(async f => {
       const list = await getJSON('cards-' + f + '.json');
       loaded.add(f);
@@ -135,6 +141,8 @@
     const kept = cat => { const e = old.cards[cat]; return e && (only ? cat !== only : e.locked) && resolveCard(e) ? e : null; };
     // 先放留著的卡
     slots.forEach(cat => { const e = kept(cat); if (e) cards[cat] = Object.assign({}, e); });
+    // 先指定的卡：直接放上去並鎖定
+    slots.forEach(cat => { const id = S.pins[cat]; if (id && BYID[id] && cat !== only) cards[cat] = {id, locked: true, picked: true, open: true}; });
     // 情境卡換掉了，原本由它提供的固定卡也要一起拿掉
     const sitEntry = cards.situation;
     Object.keys(cards).forEach(cat => { const e = cards[cat]; if (e.fixed && (!sitEntry || sitEntry.id !== e.fixed)) delete cards[cat]; });
@@ -171,7 +179,7 @@
       cards[cat] = c ? {id:c.id} : {id:null};
     }
     // 沿用舊牌的翻面狀態
-    Object.keys(cards).forEach(cat => { const e = cards[cat], o = old.cards[cat]; e.open = !!(o && o.open && kept(cat)); if (e.locked == null) e.locked = false; });
+    Object.keys(cards).forEach(cat => { const e = cards[cat], o = old.cards[cat]; e.open = !!(o && o.open && kept(cat)) || !!e.picked; if (e.locked == null) e.locked = false; });
     S.hand = {slots, cards};
     return Object.keys(cards).filter(cat => !(old.cards[cat] && kept(cat)));
   }
@@ -306,8 +314,9 @@
     else if (pi >= 0) body = '<p class="name">' + esc(c.text) + '</p><p class="txt">' + esc(c.prompt || '') + '</p>';
     else if (c.name) body = '<p class="name">' + esc(c.name) + '</p><p class="txt">' + esc(nameSwap(c.text)) + '</p>';
     else body = '<p class="txt">' + esc(nameSwap(c.text)) + '</p>';
-    const picker = pi >= 0 ? '<label class="pick">指定種族<select data-pick="' + cat + '"><option value="">隨機抽</option>' +
-      poolFor('origin').map(o => '<option value="' + esc(o.id) + '"' + (c && c.id === o.id && e.picked ? ' selected' : '') + '>' + esc(o.text) + '</option>').join('') + '</select></label>' : '';
+    // 種族、關係可以自己指定：下拉選單只列這一幕能用的卡（守模式和人物禁止事項）
+    const pickable = !e.secret && (pi >= 0 || kind === 'relation');
+    const picker = pickable ? '<label class="pick"><span>指定' + (pi >= 0 ? '種族' : '關係') + '</span>' + pickSelect(cat, c && e.picked ? c.id : '') + '</label>' : '';
     const acts = e.fixed ? '<p class="given">由情境〈' + esc((BYID[e.fixed] || {}).name || '') + '〉提供</p>'
       : '<div class="acts">' + picker + '<button type="button" data-redraw="' + cat + '"' + (e.locked ? ' disabled' : '') + '>↻ 重抽</button>' +
         (c ? '<button type="button" data-lock="' + cat + '" aria-pressed="' + !!e.locked + '">' + (e.locked ? '已鎖定' : '鎖定') + '</button>' : '') + '</div>';
@@ -317,8 +326,42 @@
       '<button class="fs-back" type="button" data-flip="' + cat + '" aria-label="翻開' + CAT[kind].zh + '卡"' + (e.open ? ' tabindex="-1" aria-hidden="true"' : '') + '>' +
       '<span class="top">FRAME / SHUFFLE</span>' + DOOR + '<span class="code">' + esc(e.secret ? '？？？' : (d.en || 'FRAME')) + '</span></button></article>';
   }
+  // 可以自己指定的格子：關係、每位角色的種族
+  const PICKABLE = slot => slot === 'relation' || catOf(slot) === 'origin';
+  function pickOptions(kind){
+    const forbid = forbidden(), m = mode(), seen = new Set();
+    return poolFor(kind).filter(o => (!o.modes.length || o.modes.includes(m)) && !o.tags.some(t => forbid.has(t)))
+      .filter(o => { const k = nameSwap(o.text); if (seen.has(k)) return false; seen.add(k); return true; });
+  }
+  function pickSelect(slot, value, attr){
+    return '<select ' + (attr || 'data-pick') + '="' + slot + '"><option value="">隨機抽</option>' +
+      pickOptions(catOf(slot)).map(o => '<option value="' + esc(o.id) + '"' + (o.id === value ? ' selected' : '') + '>' + esc(nameSwap(o.text)) + '</option>').join('') + '</select>';
+  }
+  // 牌桌上方「先指定」：抽之前就能選好關係和種族
+  function renderPins(){
+    const box = $('#fs-pins'); if (!box) return;
+    if (!S.deck || !META || !deckFiles(S.deck).every(f => loaded.has(f))) return;   // 牌組還沒載完，等一下再畫
+    const slots = slotsFor(S.level, mode()).filter(PICKABLE);
+    const ready = slots.filter(slot => poolFor(catOf(slot)).length);
+    let gone = false;
+    Object.keys(S.pins).forEach(k => { if (!ready.includes(k) || !pickOptions(catOf(k)).some(o => o.id === S.pins[k])){ delete S.pins[k]; gone = true; } });
+    if (gone) save();
+    box.hidden = !ready.length;
+    box.innerHTML = ready.length ? '<span class="fs-pins-t">先指定<small>選填</small></span>' + ready.map(slot => {
+      const i = catOf(slot) === 'origin' ? +slot.slice(6) : -1;
+      const lab = i >= 0 ? '種族｜' + (((S.people[i] || {}).name || '').trim() || '角色 ' + LETTERS[i]) : '關係';
+      return '<label>' + esc(lab) + pickSelect(slot, S.pins[slot] || '', 'data-pin') + '</label>';
+    }).join('') : '';
+  }
+  function setPick(slot, id){
+    if (id) S.pins[slot] = id; else delete S.pins[slot];
+    if (!S.hand || !S.hand.slots.includes(slot)){ save(); renderPins(); return; }
+    if (id){ S.hand.cards[slot] = {id, locked: true, open: true, picked: true}; save(); renderTable(); }
+    else { const cur = S.hand.cards[slot] || {}, k = catOf(slot); if (cur.id) recent[k] = [cur.id].concat((recent[k] || []).filter(x => x !== cur.id)); cur.locked = false; cur.picked = false; draw(slot); }
+  }
   function renderTable(dealt){
     const t = $('#fs-table'), H = S.hand;
+    renderPins();
     if (!H){
       t.classList.add('empty');
       t.innerHTML = '<div class="fs-empty"><b>THE NEXT FRAME IS WAITING.</b>選好人物和牌組，按「抽取我的下一幕」。</div>';
@@ -348,7 +391,7 @@
     await ensureDeck(S.deck);
     const dealt = deal(only);
     const open = S.quick || reduce.matches || !!only;   // 單張重抽直接翻開
-    dealt.forEach(cat => { if (S.hand.cards[cat]) S.hand.cards[cat].open = open; });
+    dealt.forEach(cat => { const e = S.hand.cards[cat]; if (e) e.open = open || !!e.picked; });
     save(); renderTable(open ? null : dealt);
     if (S.hand.cards.situation && S.hand.cards.situation.secret && S.hand.cards.situation.open) toast('你抽到了一張隱藏卡 ✦');
   }
@@ -360,7 +403,7 @@
       const box = e.target.closest('.fs-person'); const f = e.target.dataset.f; if (!box || !f) return;
       let v = e.target.value; if (f === 'height'){ v = v.replace(/[^\d.]/g, ''); if (v !== e.target.value) e.target.value = v; }
       S.people[+box.dataset.i][f] = v; save(); renderMode(); if (S.hand) renderPrompt();
-      if (f === 'name' && S.hand) renderTable();
+      if (f === 'name'){ if (S.hand) renderTable(); else renderPins(); }
     });
     cast.addEventListener('click', e => {
       const box = e.target.closest('.fs-person'); if (!box) return;
@@ -371,7 +414,7 @@
         const t = chip.dataset.forbid, list = S.people[i].forbid || (S.people[i].forbid = []);
         const k = list.indexOf(t); if (k < 0) list.push(t); else list.splice(k, 1);
         chip.setAttribute('aria-pressed', k < 0); box.querySelector('summary small').textContent = list.length ? '已勾 ' + list.length + ' 項' : '抽卡時會避開';
-        save(); if (S.hand) renderPrompt();
+        save(); renderPins(); if (S.hand) renderPrompt();
       }
     });
     $('#fs-add').addEventListener('click', () => { if (S.people.length < MAX_PEOPLE){ S.people.push({name:'',height:'',look:'',forbid:[]}); afterCastChange(); const last = cast.querySelector('.fs-person:last-child input'); if (last) last.focus(); } });
@@ -380,7 +423,7 @@
       const b = e.target.closest('[data-deck]'); if (!b || b.disabled) return;
       if (S.deck === b.dataset.deck) return;
       S.deck = b.dataset.deck; S.hand = null; save(); renderDecks(); renderTable();
-      ensureDeck(S.deck).catch(() => toast('牌組載入失敗，請重新整理'));
+      ensureDeck(S.deck).then(renderPins, () => toast('牌組載入失敗，請重新整理'));
     });
     document.querySelectorAll('[data-level]').forEach(b => b.addEventListener('click', () => { if (S.level === b.dataset.level) return; S.level = b.dataset.level; S.hand = null; save(); renderDecks(); renderTable(); }));
     document.querySelectorAll('[data-quick]').forEach(b => b.addEventListener('click', () => { S.quick = b.dataset.quick === '1'; save(); renderDecks(); }));
@@ -389,6 +432,7 @@
       S.origin = on; save(); renderDecks();
       if (S.deck) await ensureDeck(S.deck).catch(() => {});
       if (S.hand) draw('*keep');   // 只補上或拿掉種族卡，其他卡都不動
+      else renderPins();
     }));
     document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => { S.lang = b.dataset.lang; save(); renderDecks(); renderPrompt(); }));
     $('#fs-ratio').addEventListener('change', e => { S.ratio = e.target.value; save(); renderPrompt(); });
@@ -397,20 +441,19 @@
     $('#fs-copy').addEventListener('click', () => copyText($('#fs-prompt').textContent, '指令已複製，去生圖吧 ✦'));
     $('#fs-table').addEventListener('change', e => {
       const sel = e.target.closest('[data-pick]'); if (!sel) return;
-      const slot = sel.dataset.pick;
-      if (sel.value){ S.hand.cards[slot] = {id: sel.value, locked: true, open: true, picked: true}; save(); renderTable(); }
-      else { S.hand.cards[slot].locked = false; S.hand.cards[slot].picked = false; draw(slot); }
+      setPick(sel.dataset.pick, sel.value);
     });
+    $('#fs-pins').addEventListener('change', e => { const sel = e.target.closest('[data-pin]'); if (sel) setPick(sel.dataset.pin, sel.value); });
     $('#fs-table').addEventListener('click', e => {
       const f = e.target.closest('[data-flip]'); if (f){ flip(f.dataset.flip); return; }
       const r = e.target.closest('[data-redraw]'); if (r){ draw(r.dataset.redraw); return; }
       const l = e.target.closest('[data-lock]');
-      if (l){ const e2 = S.hand.cards[l.dataset.lock]; e2.locked = !e2.locked; if (!e2.locked) e2.picked = false; save(); renderTable(); const again = $('#fs-table [data-lock="' + l.dataset.lock + '"]'); if (again) again.focus(); }
+      if (l){ const e2 = S.hand.cards[l.dataset.lock]; e2.locked = !e2.locked; if (!e2.locked){ e2.picked = false; delete S.pins[l.dataset.lock]; } save(); renderTable(); const again = $('#fs-table [data-lock="' + l.dataset.lock + '"]'); if (again) again.focus(); }
     });
   }
   // 人數變了，模式就變了：牌面重來（鎖定的卡如果不適合新模式，抽的時候會被換掉）
   function afterCastChange(){
-    save(); renderCast();
+    save(); renderCast(); renderPins();
     if (S.hand){
       const want = slotsFor(S.level, mode());
       if (want.filter(k => catOf(k) !== 'origin').join() !== S.hand.slots.filter(k => catOf(k) !== 'origin').join()) { S.hand = null; save(); renderTable(); }

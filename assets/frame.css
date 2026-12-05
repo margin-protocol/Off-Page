@@ -74,6 +74,12 @@
 
 /* 牌桌與卡片 */
 .fs-draw-row{display:flex;flex-wrap:wrap;gap:10px}
+.fs-pins{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:0 0 14px;padding:12px 16px;background:var(--paper);border:1px dashed var(--rule);border-radius:6px}
+.fs-pins[hidden]{display:none}
+.fs-pins-t{font-size:13px;letter-spacing:.12em;color:var(--berry)}
+.fs-pins-t small{margin-left:6px;font-size:11px;color:var(--violet);letter-spacing:.06em}
+.fs-pins label{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--violet)}
+.fs-pins select{font:inherit;font-size:14px;color:var(--ink);background:var(--cream);border:1px solid var(--rule);border-radius:2px;padding:4px 8px;max-width:16em}
 .fs-table{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;perspective:1600px}
 .fs-table.empty{display:block}
 .fs-empty{border:1px dashed var(--gold);background:var(--paper);padding:38px 24px;text-align:center;color:var(--violet)}
@@ -153,6 +159,12 @@
   .fs-card.sit .txt{font-size:15px}
   .fs-card.origin{grid-column:1 / -1}
   .fs-card.origin .name{font-size:18px}
+  .fs-pins{padding:10px 12px}
+  .fs-pins label{width:100%}
+  .fs-pins select{flex:1;min-width:0;max-width:none}
+  .fs-face .acts .pick{flex:1 1 100%;min-width:0;margin:0 0 4px}
+  .fs-card:not(.origin) .fs-face .acts .pick span{display:none}
+  .fs-face .acts .pick select{flex:1;width:100%;max-width:none;min-width:0}
   .fs-draw-row .btn{white-space:nowrap;padding-left:14px;padding-right:14px}
   .fs-head-row{align-items:flex-start}
   .fs-draw-row .btn{flex:1;justify-content:center}
