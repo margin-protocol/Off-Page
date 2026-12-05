@@ -35,6 +35,11 @@ ALIASES = {"行走": "走", "走路": "走", "站姿": "站", "站立": "站", "
 ALIASED = []
 # 字典還沒正式收錄、但已經在用的標籤（等設計部確認後寫進試算表的標籤字典，就可以從這裡拿掉）
 EXTRA_TAGS = {"動作": ["舞蹈"], "人物接觸": ["物件交換"]}
+# 種族卡的時代限制：試算表的排除條件沒填時補上（例如古代、武俠、宮廷的場景不會抽到仿生人）
+ORIGIN_EX = {"仿生人": ["古代", "近代", "武俠", "宮廷"]}
+# 牌組本身的時代：情境卡沒標時代時補上，讓上面的時代限制也管得到
+DECK_ERA = {"INK": "古代"}
+ERAS = ["古代", "近代", "現代", "未來"]
 
 def split(v):
     """「室內、雨、窗」→ ['室內','雨','窗']（頓號、逗號、空白都可以當分隔）"""
@@ -101,12 +106,15 @@ def import_books(paths):
             c.update(name=text(r.get("名稱")), text=text(r.get("文學描述（中）")), prompt=text(r.get("製圖指令（中）")),
                      nameEn=text(r.get("名稱（英）")), textEn=text(r.get("文學描述（英）")), promptEn=text(r.get("製圖指令（英）")),
                      fix={k: text(r.get(col)) for col, k in FIXED.items() if text(r.get(col))})
+            era = DECK_ERA.get(c["deck"])
+            if era and not set(c["tags"]) & set(ERAS) and era not in c["ex"]: c["tags"].append(era)
             if c["id"]: cards[c["id"]] = c
         for r in b["一般卡"]:
             cat = CATS.get(text(r.get("類別")), "?" + text(r.get("類別")))
             c = common(r, cat)
             c.update(text=text(r.get("卡片文字（中）")), prompt=text(r.get("製圖指令（中）")),
                      textEn=text(r.get("卡片文字（英）")), promptEn=text(r.get("製圖指令（英）")))
+            if cat == "origin" and not c["ex"]: c["ex"] = list(ORIGIN_EX.get(c["text"], []))
             if c["id"]: cards[c["id"]] = c
         for r in b["隱藏卡"]:
             c = {"id": text(r.get("編號")), "cat": "secret", "name": text(r.get("名稱")),
