@@ -1,6 +1,6 @@
 /* 偶然成像 FRAME / SHUFFLE：只給 frame.html 用。顏色沿用岔頁（site.css 的變數），
    牌組自己的顏色只用在卡背和卡片左側色條（--deck，由 frame.js 依牌組資料設定）。 */
-.fs-hero{padding:46px 0 14px}
+.fs-hero{padding-top:46px;padding-bottom:14px}
 .fs-crumb{display:table;margin-bottom:22px;font-size:14px;color:var(--violet);text-decoration:none;letter-spacing:.06em}
 .fs-crumb:hover{color:var(--berry)}
 .fs-hero h1{margin:8px 0 6px;font-family:var(--serif-tc);font-weight:700;font-size:clamp(40px,7vw,76px);line-height:1.05;color:var(--berry);letter-spacing:.03em}
@@ -8,7 +8,7 @@
 .fs-lede{margin:18px 0 6px;font-size:clamp(18px,2vw,21px);font-family:var(--serif-tc)}
 .fs-note{margin:0;color:#57525d;font-size:15px;max-width:40em}
 
-.fs-sec{padding:34px 0 10px}
+.fs-sec{padding-top:34px;padding-bottom:10px}
 .fs-head{margin-bottom:16px}
 .fs-head h2{margin:4px 0 4px;font-family:var(--serif-tc);font-weight:700;font-size:clamp(24px,2.8vw,30px)}
 .fs-head p{margin:0;color:#57525d;font-size:15px}

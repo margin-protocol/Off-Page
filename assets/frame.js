@@ -232,8 +232,11 @@
       L.push((en ? EN_LABEL[cat] + ': ' : CAT[cat].zh + '：') + txt);
     });
     L.push('');
-    L.push(en ? 'Aspect ratio ' + S.ratio + '. Natural human proportions; follow the specified pose and composition closely; no text or watermarks in the image.'
-              : '畫面比例：' + S.ratio + '。自然人體比例，嚴格遵循指定姿勢與構圖，畫面中不加入文字或浮水印。');
+    L.push(en ? 'Aspect ratio ' + S.ratio + '. Natural human proportions; follow the specified pose and composition closely.'
+              : '畫面比例：' + S.ratio + '。自然人體比例，嚴格遵循指定姿勢與構圖。');
+    // 固定禁止事項：每次都附上，避免常見的生圖崩壞
+    L.push(en ? 'Avoid: extra or missing limbs, extra or fused fingers, deformed hands, distorted faces or bodies, extra people beyond the ' + S.people.length + ' listed, duplicated characters, text, watermarks or signatures.'
+              : '禁止：多餘或缺少的肢體、多指或手指黏連、手部變形、臉部或身體扭曲、多出設定以外的人物、同一角色重複出現、文字、浮水印或簽名。');
     return L.join('\n');
   }
   function renderPrompt(){
