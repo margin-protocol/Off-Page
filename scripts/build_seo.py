@@ -90,6 +90,8 @@ FAQ = [
   "<a href=\"tools.html#little-days\">《上次什麼時候？》</a>是一個<b>免費</b>的生活提醒手帳 APP，不用註冊。記下上次換貓砂、洗床單、換牙刷是什麼時候，它會自動算好下一次；也可以上傳自己的角色或 OC，讓角色提醒你、留便條紙給你。打開網址後加到手機主畫面就能使用，台詞可以自己寫，也能複製 APP 準備好的指令，請 AI 用角色的口吻幫你寫。"),
  ("site", "《上次什麼時候？》的資料存在哪裡？",
   "全部只存在你自己的手機裡，不會上傳你的紀錄和角色圖片，也不需要帳號。也因為這樣，換手機或清除瀏覽器資料前，請先在 APP 的「設定與備份」匯出備份。"),
+ ("site", "偶然成像 FRAME / SHUFFLE 是什麼？",
+  "<a href=\"frame.html\">偶然成像</a>是一個<b>免費</b>的視覺敘事抽卡工具。填好角色、選一套主題牌組，就會抽出情境、關係、姿態、場景、鏡頭與光影，組成一段可以直接複製到生圖平台的中英文指令；可以鎖定喜歡的卡、單張重抽，也能先指定關係和種族 AU。角色資料只存在你自己的瀏覽器。"),
  ("order", "委託費用是多少？",
   "基本入住費 <b>NT$300</b>：固定模板客製化，含角色名稱、對你的稱呼、重要日期、配色，以及完整 Scriptable JS 檔與圖文安裝教學。另外可以加購完整台詞包（+NT$400–600）、進階互動功能包（+NT$300）、Q 版角色素材（6 張 +NT$300、12 張 +NT$500）等項目。"),
  ("order", "多久可以拿到？怎麼付款？",
@@ -522,8 +524,79 @@ for vk, v, cid, name, desc, i, st in all_stories(story_chars, story_vols):
     STORY_PAGES.append((vk, v, cid, name, i, st))
 
 # ---------- frame.html（偶然成像）：獨立的一頁，只更新樣式／程式的版本號 ----------
+def frame_seo(page):
+    """偶然成像的 title、描述、分享卡、結構化資料、noscript 說明：從 assets/frame/meta.json 自動產生"""
+    meta = json.loads((ROOT / "assets/frame/meta.json").read_text(encoding="utf-8"))
+    decks = [d for d in meta["decks"] if d.get("count") and d["code"] not in ("FREE",)]
+    themes = [d for d in decks if d["code"] != "ORIGIN"]
+    origin = next((d for d in decks if d["code"] == "ORIGIN"), None)
+    total = sum(d["count"] for d in decks) + int(meta.get("shared") or 0)
+    url, img = BASE + "frame.html", BASE + "images/og-frame.jpg"
+    title = "FRAME / SHUFFLE｜偶然成像：視覺敘事抽卡、生圖指令產生器｜岔頁 OFF PAGE"
+    desc = ("偶然成像 FRAME / SHUFFLE 是免費的視覺敘事抽卡工具：從 %d 套主題牌組、超過 %d 張卡裡抽出情境、關係、姿態、場景、鏡頭與光影，"
+            "組成可以直接複製到生圖平台的中英文指令。支援獨幕、雙幕、群像與種族 AU，可以先指定關係和種族、鎖定卡片、單張重抽。不用註冊。"
+            % (len(themes), total // 100 * 100))
+    og_desc = "讓偶然決定下一個畫面，讓你決定它的故事。視覺敘事抽卡，抽出一個值得被拍下來的瞬間，一鍵複製生圖指令。"
+    org = {"@type": "Organization", "@id": BASE + "#margin-protocol", "name": "MARGIN PROTOCOL", "alternateName": "頁邊協定",
+           "url": "https://margin-protocol.github.io/studio/"}
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebApplication", "@id": url + "#app", "name": "FRAME / SHUFFLE｜偶然成像", "alternateName": ["偶然成像", "FRAME / SHUFFLE"],
+         "url": url, "image": img, "screenshot": img, "applicationCategory": "DesignApplication", "operatingSystem": "Web",
+         "browserRequirements": "需要開啟 JavaScript", "inLanguage": ["zh-Hant", "en"], "isAccessibleForFree": True,
+         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": desc,
+         "featureList": ["%d 套主題牌組與共用卡池" % len(themes), "獨幕、雙幕、群像三種模式（最多 6 人）",
+                         "情境卡固定場景與姿態，故事不會散掉", "鎖定卡片、單張重抽、約 3%% 機率出現隱藏卡",
+                         "種族 AU 附加卡，可以抽也可以先指定", "人物檔案與禁止事項只存在自己的瀏覽器", "中英文生圖指令一鍵複製"],
+         "keywords": "抽卡, 生圖指令, AI 繪圖提示詞, prompt 產生器, 視覺敘事, 角色構圖, CP 圖, 種族 AU",
+         "author": org, "publisher": org, "isPartOf": {"@id": BASE + "#website"}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "岔頁 OFF PAGE", "item": BASE},
+            {"@type": "ListItem", "position": 2, "name": "小工具", "item": BASE + "tools.html"},
+            {"@type": "ListItem", "position": 3, "name": "偶然成像", "item": url}]}]}
+    head = "\n".join([
+        "<!-- SEO:HEAD:START -->",
+        "<title>%s</title>" % esc(title),
+        '<meta name="description" content="%s">' % esc(desc),
+        '<meta name="author" content="MARGIN PROTOCOL">',
+        '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">',
+        '<link rel="canonical" href="%s">' % url,
+        '<link rel="alternate" type="text/plain" href="%sllms.txt" title="llms.txt">' % BASE,
+        '<link rel="icon" href="images/favicon.svg" type="image/svg+xml">',
+        '<link rel="apple-touch-icon" href="images/apple-touch-icon.png">',
+        '<meta name="theme-color" content="#F7F3EC">',
+        '<meta property="og:type" content="website">',
+        '<meta property="og:site_name" content="岔頁 OFF PAGE">',
+        '<meta property="og:locale" content="zh_TW">',
+        '<meta property="og:url" content="%s">' % url,
+        '<meta property="og:title" content="FRAME / SHUFFLE｜偶然成像｜岔頁 OFF PAGE">',
+        '<meta property="og:description" content="%s">' % esc(og_desc),
+        '<meta property="og:image" content="%s">' % img,
+        '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">',
+        '<meta property="og:image:alt" content="FRAME / SHUFFLE 偶然成像：視覺敘事抽卡，MARGIN PROTOCOL 出品">',
+        '<meta name="twitter:card" content="summary_large_image">',
+        '<meta name="twitter:title" content="FRAME / SHUFFLE｜偶然成像｜岔頁 OFF PAGE">',
+        '<meta name="twitter:description" content="%s">' % esc(og_desc),
+        '<meta name="twitter:image" content="%s">' % img,
+        '<script type="application/ld+json">%s</script>' % json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
+        "<!-- SEO:HEAD:END -->"])
+    lis = "".join("<li><b>%s %s</b>：%s（%d 張）</li>" % (esc(d["name"]), esc(d["en"]), esc(d["line"]), d["count"]) for d in themes)
+    nos = ('<!-- SEO:NOSCRIPT:START --><noscript><div class="wrap fs-sec"><h2>偶然成像需要開啟 JavaScript 才能抽卡</h2>'
+           '<p>FRAME / SHUFFLE｜偶然成像是岔頁的視覺敘事抽卡工具，MARGIN PROTOCOL 出品。抽的不是形容詞，而是一個值得被拍下來的瞬間。</p>'
+           '<ol><li>在人物檔案填入角色的名字、身高、外貌與禁止事項：一位是獨幕、兩位是雙幕、三位以上是群像。</li>'
+           '<li>選一套主題牌組，簡易模式抽 6 張、進階模式抽 12 張；想要的話可以先指定關係和種族。</li>'
+           '<li>按「抽取我的下一幕」翻牌，喜歡的卡鎖定，其他的單張重抽。</li>'
+           '<li>複製生成的中文或英文指令，貼到你習慣的生圖平台。</li></ol>'
+           '<p>目前的主題牌組：</p><ul>%s</ul>%s<p>共用卡池 %s 張，另有少量隱藏卡。人物檔案只存在你自己的瀏覽器，不會上傳。'
+           '<a href="tools.html">回到小工具架</a>・<a href="./">岔頁首頁</a></p></div></noscript><!-- SEO:NOSCRIPT:END -->'
+           % (lis, ("<p>附加牌組〈%s〉：%s（%d 張種族卡）。</p>" % (esc(origin["name"]), esc(origin["line"]), origin["count"])) if origin else "",
+              meta.get("shared")))
+    page, k1 = re.subn(r"<!-- SEO:HEAD:START -->.*?<!-- SEO:HEAD:END -->", lambda m: head, page, count=1, flags=re.S)
+    page, k2 = re.subn(r"<!-- SEO:NOSCRIPT:START -->.*?<!-- SEO:NOSCRIPT:END -->", lambda m: nos, page, count=1, flags=re.S)
+    assert k1 == 1 and k2 == 1, "frame.html 的 SEO:HEAD／SEO:NOSCRIPT 標記不見了"
+    return page
+
 def frame_page():
-    page = (ROOT / "frame.html").read_text(encoding="utf-8")
+    page = frame_seo((ROOT / "frame.html").read_text(encoding="utf-8"))
     for name, attr in (("site.css", "href"), ("frame.css", "href"), ("frame.js", "src")):
         page, n = re.subn(r'%s="assets/%s(?:\?v=[^"]*)?"' % (attr, re.escape(name)),
                           lambda m, name=name, attr=attr: '%s="assets/%s?v=%s"' % (attr, name, asset_version(name)), page)
