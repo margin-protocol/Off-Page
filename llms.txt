@@ -41,7 +41,7 @@
 
 ## 小咒語收藏室
 
-小咒語是寫給 AI 角色扮演用的情境提示，複製後貼進和角色的對話即可使用。[收藏室總覽](https://margin-protocol.github.io/Off-Page/spells.html)，目前公開 66 則，每則都有自己的頁面：
+小咒語是寫給 AI 角色扮演用的情境提示，複製後貼進和角色的對話即可使用。[收藏室總覽](https://margin-protocol.github.io/Off-Page/spells.html)，目前公開 67 則，每則都有自己的頁面：
 
 - [安靜](https://margin-protocol.github.io/Off-Page/spells/quiet.html)：總是什麼都想分享的你，某天開始不太說話了。（關係試探、衝突與和解）
 - [自由的雙標現場](https://margin-protocol.github.io/Off-Page/spells/freedom-double-standard.html)：嘴上說自由最重要，身體非常誠實。（戀愛日常、隨機挑戰）
@@ -109,6 +109,7 @@
 - [這是一場專業採訪，不是伴侶推廣大會！🎙️](https://margin-protocol.github.io/Off-Page/spells/pro-interview.html)：記者做足功課準備了一疊深度問題，可是不管問工作理念還是未來規劃，他都能繞回你身上，甚至掏出手機秀照片。現場工作人員已經發現：這場採訪變質了。（戀愛日常、隨機挑戰）
 - [雙向奔赴，雙向失控！🎙️](https://margin-protocol.github.io/Off-Page/spells/duo-interview.html)：上次個人專訪他一直炫耀你，這次媒體乾脆請你們一起上。記者以為有你在能踩煞車，結果發現你們兩個根本都是戀愛腦，還會互相加碼。（戀愛日常、隨機挑戰）
 - [到底是誰在想我的戀人？💌](https://margin-protocol.github.io/Off-Page/spells/who-misses-my-lover.html)：一封從海外寄來的信，開頭叫你「寶寶♡♡♡」，署名的英文縮寫還跟他一模一樣，可是他很確定那不是他寫的。他是直接問、旁敲側擊，還是假裝不在意、腦內已經演完八十種可能？（戀愛日常、吃醋與曖昧）
+- [我的戀人只有12公分🐾](https://margin-protocol.github.io/Off-Page/spells/pocket-lover.html)：一覺醒來，他縮成12公分高的圓滾滾桌寵，還多了會出賣心情的耳朵和尾巴。你忙著幫他買小床、小衣服、透明隨身包，他還在努力維持威嚴。（戀愛日常、隨機挑戰）
 
 ## 角色主畫面小工具
 
