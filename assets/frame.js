@@ -259,9 +259,9 @@
       return '<div class="fs-person" data-i="' + i + '">' +
         '<div class="who"><span class="tag">' + LETTERS[i] + '</span><b>角色 ' + LETTERS[i] + '</b>' +
         (S.people.length > 1 ? '<button class="del" type="button" data-del>移除</button>' : '') + '</div>' +
-        '<div class="row2"><div><label for="fs-n' + i + '">姓名</label><input id="fs-n' + i + '" data-f="name" maxlength="40" value="' + esc(p.name) + '" placeholder="例：' + (i ? '夏湘' : '聞止水') + '"></div>' +
-        '<div><label for="fs-h' + i + '">身高 cm</label><input id="fs-h' + i + '" data-f="height" inputmode="numeric" maxlength="5" value="' + esc(p.height) + '" placeholder="' + (i ? '158' : '172') + '"></div></div>' +
-        '<label for="fs-l' + i + '">固定外貌與人物限制</label><textarea id="fs-l' + i + '" data-f="look" maxlength="400" placeholder="例：成年女性，黑色長髮，纖細身材，不微笑、不露齒。">' + esc(p.look) + '</textarea>' +
+        '<div class="row2"><div><label for="fs-n' + i + '">姓名</label><input id="fs-n' + i + '" data-f="name" maxlength="40" value="' + esc(p.name) + '" placeholder="例：角色的名字"></div>' +
+        '<div><label for="fs-h' + i + '">身高 cm</label><input id="fs-h' + i + '" data-f="height" inputmode="numeric" maxlength="5" value="' + esc(p.height) + '" placeholder="' + (i ? '160' : '175') + '"></div></div>' +
+        '<label for="fs-l' + i + '">固定外貌與人物限制</label><textarea id="fs-l' + i + '" data-f="look" maxlength="400" placeholder="例：成年，黑色長髮，灰色眼睛，左耳一枚銀耳環，不露齒笑。">' + esc(p.look) + '</textarea>' +
         '<details' + (n ? ' open' : '') + '><summary>禁止事項<small>' + (n ? '已勾 ' + n + ' 項' : '抽卡時會避開') + '</small></summary><div class="fs-forbid">' +
         groups.map(g => '<h4>' + esc(g) + '</h4><div class="fs-chips">' + META.tags[g].map(t => '<button type="button" data-forbid="' + esc(t) + '" aria-pressed="' + ((p.forbid||[]).includes(t) ? 'true' : 'false') + '">' + esc(t) + '</button>').join('') + '</div>').join('') +
         '</div></details></div>';
@@ -303,8 +303,10 @@
     else if (pi >= 0) body = '<p class="name">' + esc(c.text) + '</p><p class="txt">' + esc(c.prompt || '') + '</p>';
     else if (c.name) body = '<p class="name">' + esc(c.name) + '</p><p class="txt">' + esc(nameSwap(c.text)) + '</p>';
     else body = '<p class="txt">' + esc(nameSwap(c.text)) + '</p>';
+    const picker = pi >= 0 ? '<label class="pick">指定種族<select data-pick="' + cat + '"><option value="">隨機抽</option>' +
+      poolFor('origin').map(o => '<option value="' + esc(o.id) + '"' + (c && c.id === o.id && e.picked ? ' selected' : '') + '>' + esc(o.text) + '</option>').join('') + '</select></label>' : '';
     const acts = e.fixed ? '<p class="given">由情境〈' + esc((BYID[e.fixed] || {}).name || '') + '〉提供</p>'
-      : '<div class="acts"><button type="button" data-redraw="' + cat + '"' + (e.locked ? ' disabled' : '') + '>↻ 重抽</button>' +
+      : '<div class="acts">' + picker + '<button type="button" data-redraw="' + cat + '"' + (e.locked ? ' disabled' : '') + '>↻ 重抽</button>' +
         (c ? '<button type="button" data-lock="' + cat + '" aria-pressed="' + !!e.locked + '">' + (e.locked ? '已鎖定' : '鎖定') + '</button>' : '') + '</div>';
     const idTag = c && !c.fixedBy && !e.secret ? '<i>' + esc(c.id) + '</i>' : '';
     return '<article class="' + cls + '" data-cat="' + cat + '" style="--deck:' + esc(color) + ';animation-delay:' + (i * 90) + 'ms">' +
@@ -390,11 +392,17 @@
     $('#fs-draw').addEventListener('click', () => draw().catch(e => { console.error(e); toast('牌組載入失敗，請重新整理'); }));
     $('#fs-reveal').addEventListener('click', revealAll);
     $('#fs-copy').addEventListener('click', () => copyText($('#fs-prompt').textContent, '指令已複製，去生圖吧 ✦'));
+    $('#fs-table').addEventListener('change', e => {
+      const sel = e.target.closest('[data-pick]'); if (!sel) return;
+      const slot = sel.dataset.pick;
+      if (sel.value){ S.hand.cards[slot] = {id: sel.value, locked: true, open: true, picked: true}; save(); renderTable(); }
+      else { S.hand.cards[slot].locked = false; S.hand.cards[slot].picked = false; draw(slot); }
+    });
     $('#fs-table').addEventListener('click', e => {
       const f = e.target.closest('[data-flip]'); if (f){ flip(f.dataset.flip); return; }
       const r = e.target.closest('[data-redraw]'); if (r){ draw(r.dataset.redraw); return; }
       const l = e.target.closest('[data-lock]');
-      if (l){ const e2 = S.hand.cards[l.dataset.lock]; e2.locked = !e2.locked; save(); renderTable(); const again = $('#fs-table [data-lock="' + l.dataset.lock + '"]'); if (again) again.focus(); }
+      if (l){ const e2 = S.hand.cards[l.dataset.lock]; e2.locked = !e2.locked; if (!e2.locked) e2.picked = false; save(); renderTable(); const again = $('#fs-table [data-lock="' + l.dataset.lock + '"]'); if (again) again.focus(); }
     });
   }
   // 人數變了，模式就變了：牌面重來（鎖定的卡如果不適合新模式，抽的時候會被換掉）
