@@ -248,7 +248,8 @@ main{min-height:60vh}
 
 
 /* ---------- TOOLS：小工具架與《上次什麼時候？》 ---------- */
-.shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 28px}
+.shelf a.ext{opacity:1}
 .shelf a{display:grid;grid-template-columns:72px minmax(0,1fr);gap:18px;align-items:center;background:var(--paper);border:1px solid var(--rule);padding:22px 24px;text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
 .shelf a:hover{border-color:var(--berry);transform:translateY(-2px)}
 .shelf a[aria-selected="true"]{border-color:var(--berry);box-shadow:inset 0 -3px 0 var(--berry);background:var(--paper)}

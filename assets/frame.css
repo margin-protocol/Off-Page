@@ -1,0 +1,143 @@
+/* 偶然成像 FRAME / SHUFFLE：只給 frame.html 用。顏色沿用岔頁（site.css 的變數），
+   牌組自己的顏色只用在卡背和卡片左側色條（--deck，由 frame.js 依牌組資料設定）。 */
+.fs-hero{padding:46px 0 14px}
+.fs-crumb{display:inline-block;margin-bottom:22px;font-size:14px;color:var(--violet);text-decoration:none;letter-spacing:.06em}
+.fs-crumb:hover{color:var(--berry)}
+.fs-hero h1{margin:8px 0 6px;font-family:var(--serif-tc);font-weight:700;font-size:clamp(40px,7vw,76px);line-height:1.05;color:var(--berry);letter-spacing:.03em}
+.fs-hero h1 span{display:block;margin-top:12px;font-size:clamp(20px,2.6vw,28px);letter-spacing:.5em;color:var(--ink)}
+.fs-lede{margin:18px 0 6px;font-size:clamp(18px,2vw,21px);font-family:var(--serif-tc)}
+.fs-note{margin:0;color:#57525d;font-size:15px;max-width:40em}
+
+.fs-sec{padding:34px 0 10px}
+.fs-head{margin-bottom:16px}
+.fs-head h2{margin:4px 0 4px;font-family:var(--serif-tc);font-weight:700;font-size:clamp(24px,2.8vw,30px)}
+.fs-head p{margin:0;color:#57525d;font-size:15px}
+.fs-head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.fs-fine{margin:12px 0 0;font-size:13px;color:var(--violet)}
+.fs-hint{margin:-4px 0 14px;font-size:14px;color:var(--violet)}
+
+/* 人物檔案 */
+.fs-mode{display:inline-flex;gap:10px;align-items:baseline;margin-bottom:14px;padding:6px 14px;background:var(--mist);color:var(--berry-deep);font-size:15px;border-radius:2px}
+.fs-mode b{letter-spacing:.12em}
+.fs-cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.fs-person{background:var(--paper);border:1px solid var(--rule);padding:16px 18px 14px;position:relative}
+.fs-person .who{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.fs-person .tag{display:grid;place-items:center;width:30px;height:30px;background:var(--berry);color:var(--paper);font-weight:700;border-radius:50%;flex:none}
+.fs-person .who b{font-size:17px}
+.fs-person .del{margin-left:auto;background:none;border:0;color:var(--violet);font:inherit;font-size:13px;cursor:pointer;padding:4px}
+.fs-person .del:hover{color:var(--berry)}
+.fs-person label{display:block;font-size:12px;letter-spacing:.1em;color:var(--violet);margin:8px 0 3px}
+.fs-person input,.fs-person textarea,.fs-ratio select{width:100%;font:inherit;font-size:15px;color:var(--ink);background:var(--cream);border:1px solid var(--rule);border-radius:2px;padding:7px 10px}
+.fs-person textarea{min-height:66px;resize:vertical;line-height:1.6}
+.fs-person input:focus,.fs-person textarea:focus,.fs-ratio select:focus{outline:2px solid var(--mist);border-color:var(--berry)}
+.fs-person .row2{display:grid;grid-template-columns:1fr 92px;gap:10px}
+.fs-person details{margin-top:10px;border-top:1px dashed var(--rule);padding-top:8px}
+.fs-person summary{cursor:pointer;font-size:14px;color:var(--berry)}
+.fs-person summary small{color:var(--violet);margin-left:6px}
+.fs-forbid{margin-top:6px}
+.fs-forbid h4{margin:8px 0 4px;font-size:12px;font-weight:400;letter-spacing:.1em;color:var(--violet)}
+.fs-chips{display:flex;flex-wrap:wrap;gap:6px}
+.fs-chips button{font:inherit;font-size:13px;padding:3px 10px;border:1px solid var(--rule);background:var(--cream);color:var(--ink);border-radius:999px;cursor:pointer}
+.fs-chips button[aria-pressed="true"]{background:var(--berry);border-color:var(--berry);color:var(--paper)}
+.fs-chips button[aria-pressed="true"]::before{content:"不要 "}
+.fs-cast-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.fs-diff{font-size:15px;color:var(--berry)}
+
+/* 牌組 */
+.fs-decks{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
+.fs-deck{position:relative;text-align:left;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--rule);padding:12px 14px 12px 20px;cursor:pointer;border-radius:2px;transition:border-color .2s,transform .2s}
+.fs-deck::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--deck,#ccc)}
+.fs-deck b{display:block;font-size:17px}
+.fs-deck small{display:block;font-size:11px;letter-spacing:.16em;color:var(--violet)}
+.fs-deck span{display:block;font-size:13px;color:#57525d;margin-top:2px}
+.fs-deck:hover{border-color:var(--berry);transform:translateY(-2px)}
+.fs-deck[aria-checked="true"]{border-color:var(--berry);box-shadow:inset 0 -3px 0 var(--berry)}
+.fs-deck:disabled{cursor:default;opacity:.5;transform:none;border-color:var(--rule)}
+.fs-deck .soon{position:absolute;right:10px;top:10px;font-size:11px;color:var(--violet);letter-spacing:.1em}
+.fs-opts{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}
+.fs-head-row .fs-opts{margin-top:0}
+.fs-seg{display:inline-flex;border:1px solid var(--rule);background:var(--paper);border-radius:2px}
+.fs-seg button{font:inherit;font-size:14px;padding:7px 14px;border:0;background:none;color:var(--ink);cursor:pointer}
+.fs-seg button+button{border-left:1px solid var(--rule)}
+.fs-seg button[aria-checked="true"]{background:var(--berry);color:var(--paper)}
+.fs-ratio{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--violet)}
+.fs-ratio select{width:auto;padding:6px 8px;background:var(--paper)}
+
+/* 種族 AU 開關 */
+.fs-origin{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding:12px 16px;background:var(--paper);border:1px dashed var(--gold)}
+.fs-origin small{display:block;font-size:11px;letter-spacing:.16em;color:var(--violet)}
+.fs-origin b{font-size:17px;margin-right:10px}
+.fs-origin span{font-size:14px;color:#57525d}
+.fs-card.origin .name{font-size:22px}
+
+/* 牌桌與卡片 */
+.fs-draw-row{display:flex;flex-wrap:wrap;gap:10px}
+.fs-table{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;perspective:1600px}
+.fs-table.empty{display:block}
+.fs-empty{border:1px dashed var(--gold);background:var(--paper);padding:38px 24px;text-align:center;color:var(--violet)}
+.fs-empty b{display:block;font-family:var(--serif-tc);font-size:22px;color:var(--berry);letter-spacing:.12em;margin-bottom:4px}
+.fs-card{position:relative;min-height:200px;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.fs-card.back{transform:rotateY(180deg)}
+.fs-card.deal{animation:fs-deal .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes fs-deal{from{transform:translateY(-40px) rotateY(180deg) rotateZ(-5deg) scale(.96)}to{transform:rotateY(180deg)}}
+.fs-face,.fs-back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:8px}
+.fs-face{position:relative;min-height:200px;height:100%;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--rule);padding:16px 18px 12px 24px;box-shadow:0 16px 30px -28px rgba(119,47,73,.6)}
+.fs-face::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;border-radius:8px 0 0 8px;background:var(--deck,var(--mist))}
+.fs-face .cat{display:flex;justify-content:space-between;gap:8px;font-size:11px;letter-spacing:.18em;color:var(--violet)}
+.fs-face .cat i{font-style:normal;letter-spacing:.06em}
+.fs-face .zh{font-size:13px;color:var(--violet);margin-top:1px}
+.fs-face .name{margin:8px 0 2px;font-family:var(--serif-tc);font-size:24px;font-weight:700;color:var(--berry);line-height:1.3}
+.fs-face .txt{margin:8px 0 10px;font-size:19px;line-height:1.55;font-weight:700}
+.fs-face .name+.txt{font-size:15px;font-weight:400;color:#4a4550;margin-top:2px}
+.fs-face .acts{margin-top:auto;display:flex;gap:4px;justify-content:flex-end;flex-wrap:wrap}
+.fs-face .acts button{font:inherit;font-size:13px;padding:4px 10px;border:1px solid transparent;background:none;color:var(--violet);cursor:pointer;border-radius:2px}
+.fs-face .acts button:hover{color:var(--berry);border-color:var(--rule)}
+.fs-face .acts button[aria-pressed="true"]{color:var(--berry);border-color:var(--berry);background:var(--cream)}
+.fs-face .given{margin-top:auto;font-size:12px;color:var(--violet);text-align:right;letter-spacing:.06em}
+.fs-card.locked .fs-face{border-color:var(--berry);box-shadow:inset 0 0 0 1px var(--berry)}
+.fs-card.fixed .fs-face{background:var(--cream);border-style:dashed}
+.fs-card.none .fs-face{background:var(--cream);color:var(--violet)}
+.fs-card.none .txt{font-weight:400;font-size:15px;color:var(--violet)}
+.fs-card.sit{grid-column:1 / -1}
+.fs-card.sit,.fs-card.sit .fs-face{min-height:170px}
+.fs-card.sit .name{font-size:30px}
+.fs-card.sit .txt{font-size:17px}
+
+/* 卡背：牌組色＋岔頁的門 */
+.fs-back{transform:rotateY(180deg);background:var(--deck,var(--berry));display:grid;place-items:center;cursor:pointer;overflow:hidden;box-shadow:0 16px 30px -24px rgba(41,39,43,.7)}
+.fs-back::before{content:"";position:absolute;inset:9px;border:1px solid rgba(255,253,249,.55);border-radius:5px}
+.fs-back::after{content:"";position:absolute;inset:15px;border:1px solid rgba(255,253,249,.25);border-radius:3px;background:repeating-linear-gradient(135deg,transparent 0 9px,rgba(255,253,249,.07) 9px 10px)}
+.fs-back svg{position:relative;z-index:1;width:42px;height:auto;opacity:.92}
+.fs-back .code{position:absolute;z-index:1;left:0;right:0;bottom:22px;text-align:center;font-size:11px;letter-spacing:.3em;color:rgba(255,253,249,.92)}
+.fs-back .top{position:absolute;z-index:1;left:0;right:0;top:22px;text-align:center;font-size:10px;letter-spacing:.34em;color:rgba(255,253,249,.75)}
+.fs-back:hover svg{transform:translateY(-2px)}
+.fs-back:focus-visible{outline:3px solid var(--berry);outline-offset:3px}
+
+/* 隱藏卡 */
+.fs-card.secret .fs-face{background:#2E2028;border-color:#2E2028;color:#F7F3EC}
+.fs-card.secret .fs-face::before{background:linear-gradient(#EBCBD3,#772F49)}
+.fs-card.secret .cat,.fs-card.secret .zh{color:#EBCBD3}
+.fs-card.secret .name{color:#F7F3EC;letter-spacing:.06em}
+.fs-card.secret .name+.txt{color:#E3D6DA}
+.fs-card.secret .acts button{color:#EBCBD3}
+.fs-card.secret .acts button:hover{border-color:#5a4450;color:#fff}
+.fs-card.secret .acts button[aria-pressed="true"]{background:#3d2b35;border-color:#EBCBD3;color:#fff}
+.fs-card.secret.revealed .fs-face{animation:fs-glint 1.2s ease-out 1}
+@keyframes fs-glint{0%{box-shadow:0 0 0 0 rgba(235,203,211,.8)}100%{box-shadow:0 0 0 14px rgba(235,203,211,0)}}
+
+/* 指令 */
+.fs-prompt{margin:0 0 14px;white-space:pre-wrap;word-break:break-word;font-family:var(--sans-tc);font-size:15px;line-height:1.85;background:var(--paper);border:1px solid var(--rule);border-left:4px solid var(--mist);padding:18px 20px;color:var(--ink);min-height:120px}
+.fs-prompt.wait{color:var(--violet)}
+.fs-sec:last-of-type{padding-bottom:56px}
+
+@media (max-width:900px){.fs-table{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){
+  .fs-table{grid-template-columns:1fr;gap:12px}
+  .fs-card,.fs-face{min-height:150px}
+  .fs-card.sit .name{font-size:26px}
+  .fs-head-row{align-items:flex-start}
+  .fs-draw-row .btn{flex:1;justify-content:center}
+  .fs-decks{grid-template-columns:1fr 1fr}
+  .fs-hero h1 span{letter-spacing:.3em}
+}
+@media (prefers-reduced-motion:reduce){.fs-card{transition:none}.fs-card.deal{animation:none}.fs-card.secret.revealed .fs-face{animation:none}.fs-deck:hover{transform:none}}

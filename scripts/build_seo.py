@@ -521,9 +521,19 @@ for vk, v, cid, name, desc, i, st in all_stories(story_chars, story_vols):
     write(story_path(cid, i), story_page(stories_shell, story_chars, vk, v, cid, name, i, st))
     STORY_PAGES.append((vk, v, cid, name, i, st))
 
+# ---------- frame.html（偶然成像）：獨立的一頁，只更新樣式／程式的版本號 ----------
+def frame_page():
+    page = (ROOT / "frame.html").read_text(encoding="utf-8")
+    for name, attr in (("site.css", "href"), ("frame.css", "href"), ("frame.js", "src")):
+        page, n = re.subn(r'%s="assets/%s(?:\?v=[^"]*)?"' % (attr, re.escape(name)),
+                          lambda m, name=name, attr=attr: '%s="assets/%s?v=%s"' % (attr, name, asset_version(name)), page)
+        assert n == 1, "frame.html 裡要有一個連到 assets/%s 的標籤" % name
+    write("frame.html", page)
+frame_page()
+
 # ---------- sitemap.xml ----------
 urls = [(BASE + PAGES[k][0], LASTMOD.get(PAGES[k][0] or "index.html", TODAY)) for k in PAGES] + \
-       [(BASE + "stories.html", LASTMOD["stories.html"])] + \
+       [(BASE + "stories.html", LASTMOD["stories.html"]), (BASE + "frame.html", LASTMOD["frame.html"])] + \
        [(BASE + story_path(cid, i), LASTMOD[story_path(cid, i)]) for vk, v, cid, name, i, st in STORY_PAGES] + \
        [(spell_url(s), s.get("updated") or s.get("created") or TODAY) for s in spells]
 SITE_UPDATED = max(d for u, d in urls)
@@ -549,6 +559,7 @@ for s in spells:
 L += ["", "## 角色主畫面小工具", "",
       "- [小工具介紹與自製教學](%stools.html)：用 Scriptable 讓角色住進 iPhone 主畫面，範例角色為聞止水。附可直接複製給 Claude、ChatGPT 或 Gemini 的指令；只支援 iPhone。" % BASE,
       "- [上次什麼時候？](%stools.html#little-days)：免費的生活提醒手帳 APP（PWA），記錄上次完成某件事的日期並自動算出下一次；可上傳自己的角色當陪伴者、收到便條紙、有小房間與月度回顧；資料只存在使用者的手機。直接使用：https://little-days-793.pages.dev/" % BASE,
+      "- [FRAME / SHUFFLE｜偶然成像](%sframe.html)：免費的視覺敘事抽卡工具。選一套主題牌組（戀人絮語、權力美學、未寄出的信、異世旅人、荒謬日常、生活切片等），抽出情境、關係、姿態、場景、鏡頭與光影，組成可直接複製到生圖平台的中英文指令；支援獨幕、雙幕、群像與種族 AU，可鎖定卡片、單張重抽，角色檔案只存在使用者的瀏覽器。" % BASE,
       "- [戀人入住申請所（客製委託）](%sorder.html)：基本入住費 NT$300，可加購台詞包、進階互動與 Q 版素材；LINE Pay 或銀行轉帳；每月限 10 位；只接角色、不接真人。" % BASE,
       "", "## 常見問題", ""]
 for _, q, a in FAQ:

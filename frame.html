@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-Hant" data-route="frame">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FRAME / SHUFFLE｜偶然成像：隨機視覺敘事抽卡｜岔頁 OFF PAGE</title>
+<meta name="description" content="偶然成像 FRAME / SHUFFLE 是岔頁的視覺敘事抽卡工具：選一套主題牌組，抽出情境、關係、姿態、場景、鏡頭與光影，組成一段可以直接複製到生圖平台的完整指令。支援獨幕、雙幕、群像，可以鎖定卡片、單張重抽、儲存角色檔案。免費、不用註冊。">
+<meta name="author" content="MARGIN PROTOCOL">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://margin-protocol.github.io/Off-Page/frame.html">
+<link rel="alternate" type="text/plain" href="https://margin-protocol.github.io/Off-Page/llms.txt" title="llms.txt">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta name="theme-color" content="#F7F3EC">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="岔頁 OFF PAGE">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:url" content="https://margin-protocol.github.io/Off-Page/frame.html">
+<meta property="og:title" content="FRAME / SHUFFLE｜偶然成像｜岔頁 OFF PAGE">
+<meta property="og:description" content="讓偶然決定下一個畫面，讓你決定它的故事。視覺敘事抽卡，抽出一個值得被拍下來的瞬間。">
+<meta property="og:image" content="https://margin-protocol.github.io/Off-Page/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="岔頁 OFF PAGE">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","@id":"https://margin-protocol.github.io/Off-Page/frame.html#app","name":"FRAME / SHUFFLE｜偶然成像","url":"https://margin-protocol.github.io/Off-Page/frame.html","applicationCategory":"DesignApplication","operatingSystem":"Web","inLanguage":"zh-Hant","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"},"description":"視覺敘事抽卡工具：抽出情境、關係、姿態、場景、鏡頭與光影，組成可以直接複製到生圖平台的指令。","publisher":{"@type":"Organization","name":"MARGIN PROTOCOL","url":"https://margin-protocol.github.io/studio/"},"isPartOf":{"@id":"https://margin-protocol.github.io/Off-Page/#website"}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap">
+<!-- 共用樣式 assets/site.css＋這一頁專用的 assets/frame.css；?v= 由 scripts/build_seo.py 自動更新 -->
+<link rel="stylesheet" href="assets/site.css?v=e639181cc2">
+<link rel="stylesheet" href="assets/frame.css?v=a91236e942">
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="岔頁 OFF PAGE 首頁"><b>岔頁</b><span>Off Page</span></a>
+    <nav class="nav" aria-label="主要導覽">
+      <a href="./">HOME <small>首頁</small></a>
+      <a href="worlds.html">WORLDS <small>世界觀</small></a>
+      <a href="spells.html">SPELLS <small>小咒語</small></a>
+      <a href="./stories.html#/">STORIES <small>角色故事</small></a>
+      <a href="tools.html" aria-current="page" class="on">TOOLS <small>小工具</small></a>
+      <a href="about.html">ABOUT <small>關於</small></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="wrap fs-hero" aria-labelledby="fs-title">
+    <a class="fs-crumb" href="tools.html">← 小工具架</a>
+    <span class="label">TOOL 03 / OFF-PAGE LAB</span>
+    <h1 id="fs-title">FRAME / SHUFFLE<span>偶 然 成 像</span></h1>
+    <p class="fs-lede">讓偶然決定下一個畫面，讓你決定它的故事。</p>
+    <p class="fs-note">抽的不是形容詞，而是一個值得被拍下來的瞬間。抽完複製指令，貼到你習慣的生圖平台就能用。</p>
+  </section>
+
+  <section class="wrap fs-sec" aria-labelledby="fs-h-cast">
+    <div class="fs-head">
+      <span class="label">01 / CHARACTER PROFILE</span>
+      <h2 id="fs-h-cast">人物檔案</h2>
+      <p>一位是獨幕，兩位是雙幕，三位以上是群像。設定只存在這台裝置的瀏覽器裡，下次打開還在。</p>
+    </div>
+    <div class="fs-mode" id="fs-mode" aria-live="polite"></div>
+    <div class="fs-cast" id="fs-cast"></div>
+    <div class="fs-cast-tools">
+      <button class="btn quiet" type="button" id="fs-add">＋ 新增人物</button>
+      <button class="btn quiet" type="button" id="fs-copy-cast">複製人物設定</button>
+      <span class="fs-diff" id="fs-diff"></span>
+    </div>
+    <p class="fs-fine">請使用你自己的角色或 OC；別人家的角色，請先取得原作者同意。不要使用真人的照片或身分。</p>
+  </section>
+
+  <section class="wrap fs-sec" aria-labelledby="fs-h-deck">
+    <div class="fs-head">
+      <span class="label">02 / CHOOSE A DECK</span>
+      <h2 id="fs-h-deck">選一套牌組</h2>
+    </div>
+    <div class="fs-decks" id="fs-decks" role="radiogroup" aria-label="主題牌組"></div>
+    <div class="fs-opts">
+      <div class="fs-seg" role="radiogroup" aria-label="抽卡張數">
+        <button type="button" data-level="simple">簡易・6 張</button>
+        <button type="button" data-level="advanced">進階・12 張</button>
+      </div>
+      <div class="fs-seg" role="radiogroup" aria-label="翻牌方式">
+        <button type="button" data-quick="0">翻牌儀式</button>
+        <button type="button" data-quick="1">快速抽卡</button>
+      </div>
+    </div>
+    <div class="fs-origin" id="fs-origin" hidden>
+      <div><small>ORIGIN / 種族 AU</small><b></b><span></span></div>
+      <div class="fs-seg" role="radiogroup" aria-label="種族 AU">
+        <button type="button" data-origin="0">不使用</button>
+        <button type="button" data-origin="1">每位角色抽一張</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap fs-sec" aria-labelledby="fs-h-table">
+    <div class="fs-head fs-head-row">
+      <div>
+        <span class="label">03 / THE NEXT FRAME IS WAITING</span>
+        <h2 id="fs-h-table">牌桌</h2>
+      </div>
+      <div class="fs-draw-row">
+        <button class="btn" type="button" id="fs-draw">抽取我的下一幕</button>
+        <button class="btn quiet" type="button" id="fs-reveal" hidden>全部揭曉</button>
+      </div>
+    </div>
+    <p class="fs-hint" id="fs-hint">鎖定喜歡的卡片，讓剩下的交給偶然。</p>
+    <div class="fs-table" id="fs-table" aria-live="polite"></div>
+  </section>
+
+  <section class="wrap fs-sec" aria-labelledby="fs-h-prompt">
+    <div class="fs-head fs-head-row">
+      <div>
+        <span class="label">04 / GENERATED PROMPT</span>
+        <h2 id="fs-h-prompt">生成指令</h2>
+      </div>
+      <div class="fs-opts">
+        <label class="fs-ratio">畫面比例
+          <select id="fs-ratio">
+            <option>9:16</option><option selected>3:4</option><option>1:1</option><option>4:3</option><option>16:9</option>
+          </select>
+        </label>
+        <div class="fs-seg" role="radiogroup" aria-label="指令語言">
+          <button type="button" data-lang="zh">中文</button>
+          <button type="button" data-lang="en">English</button>
+        </div>
+      </div>
+    </div>
+    <pre class="fs-prompt" id="fs-prompt" tabindex="0">翻開所有卡片後，完整指令會出現在這裡。</pre>
+    <div class="fs-draw-row">
+      <button class="btn" type="button" id="fs-copy" disabled>複製完整指令</button>
+    </div>
+  </section>
+
+  <noscript><div class="wrap fs-sec"><p>偶然成像需要開啟 JavaScript 才能抽卡。</p></div></noscript>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <div class="brand">岔頁<span>OFF PAGE</span></div>
+      <p>An independent creative archive.</p>
+    </div>
+    <nav aria-label="頁尾連結">
+      <a href="worlds.html">WORLDS</a>
+      <a href="spells.html">SPELLS</a>
+      <a href="./stories.html#/">STORIES</a>
+      <a href="tools.html">TOOLS</a>
+      <a href="about.html">ABOUT</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSeCM-JC5M2bLHIBaQpkWS6924nHlA_H_S5h4HKzfOp8E_5fxw/viewform" target="_blank" rel="noopener">留紙條 ✉</a>
+      <a href="https://github.com/margin-protocol" target="_blank" rel="noopener">GITHUB ↗</a>
+    </nav>
+    <a class="parent" href="https://margin-protocol.github.io/studio/" target="_blank" rel="noopener"><svg class="mp-mark" viewBox="70 30 420 765" aria-hidden="true"><polygon points="262,320 335,282 335,730 262,705" fill="#A99AB8" fill-opacity=".35"/><polygon points="335,276 472,200 472,780 335,730" fill="#A99AB8" fill-opacity=".85"/><polygon points="85,175 335,45 335,282 262,320 262,705 85,770" fill="#19191F"/></svg><span>A project of</span> <b>MARGIN PROTOCOL</b> <i>頁邊協定 ↗</i></a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 抽卡程式 assets/frame.js；卡片資料在 assets/frame/*.json（由 scripts/frame_decks.py 從試算表產生） -->
+<script src="assets/frame.js?v=fcf632df11" defer></script>
+
+<!-- Cloudflare Web Analytics -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"9ad11b4dc9bb4b59812cd5f4b4985067"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>
