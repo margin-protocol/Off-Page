@@ -160,7 +160,7 @@
    "en": "LOVE / FRAME",
    "line": "戀愛、曖昧、約會、生活。",
    "color": "#DDA6B6",
-   "count": 62
+   "count": 72
   },
   {
    "code": "DOM",
@@ -168,7 +168,7 @@
    "en": "DOM / FRAME",
    "line": "主導、信任與心理交鋒。",
    "color": "#702D40",
-   "count": 62
+   "count": 72
   },
   {
    "code": "ACHE",
@@ -176,7 +176,7 @@
    "en": "ACHE / FRAME",
    "line": "遺憾、離別與重逢。",
    "color": "#738AA5",
-   "count": 62
+   "count": 72
   },
   {
    "code": "MYTH",
@@ -184,7 +184,7 @@
    "en": "MYTH / FRAME",
    "line": "魔法、冒險與宿命。",
    "color": "#567D68",
-   "count": 62
+   "count": 72
   },
   {
    "code": "CHAOS",
@@ -192,7 +192,7 @@
    "en": "CHAOS / FRAME",
    "line": "搞笑、意外與社死。",
    "color": "#E6BE58",
-   "count": 62
+   "count": 72
   },
   {
    "code": "DAILY",
@@ -200,7 +200,7 @@
    "en": "DAILY / FRAME",
    "line": "居家、工作與紀實。",
    "color": "#B7A48D",
-   "count": 62
+   "count": 72
   },
   {
    "code": "NOIR",
@@ -208,7 +208,7 @@
    "en": "NOIR / FRAME",
    "line": "懸疑、秘密與特務。",
    "color": "#65656E",
-   "count": 62
+   "count": 72
   },
   {
    "code": "DREAM",
@@ -216,7 +216,7 @@
    "en": "DREAM / FRAME",
    "line": "夢核、超現實與怪誕。",
    "color": "#BBA5ED",
-   "count": 62
+   "count": 72
   },
   {
    "code": "INK",
@@ -224,7 +224,7 @@
    "en": "INK / FRAME",
    "line": "古風、武俠與宮廷。",
    "color": "#A64B43",
-   "count": 62
+   "count": 72
   },
   {
    "code": "NEON",
@@ -232,7 +232,7 @@
    "en": "NEON / FRAME",
    "line": "科幻、末日與未來。",
    "color": "#49BFC7",
-   "count": 62
+   "count": 72
   },
   {
    "code": "VOGUE",
@@ -240,7 +240,7 @@
    "en": "VOGUE / FRAME",
    "line": "時尚、藝術與展演。",
    "color": "#A4A4AF",
-   "count": 62
+   "count": 72
   },
   {
    "code": "FREE",
