@@ -232,7 +232,7 @@
    "en": "NEON / FRAME",
    "line": "科幻、末日與未來。",
    "color": "#49BFC7",
-   "count": 0
+   "count": 62
   },
   {
    "code": "VOGUE",
@@ -271,6 +271,7 @@
   "INK",
   "LOVE",
   "MYTH",
+  "NEON",
   "NOIR",
   "ORIGIN"
  ],
