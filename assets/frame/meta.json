@@ -240,7 +240,7 @@
    "en": "VOGUE / FRAME",
    "line": "時尚、藝術與展演。",
    "color": "#A4A4AF",
-   "count": 0
+   "count": 62
   },
   {
    "code": "FREE",
@@ -273,7 +273,8 @@
   "MYTH",
   "NEON",
   "NOIR",
-  "ORIGIN"
+  "ORIGIN",
+  "VOGUE"
  ],
  "shared": 210
 }
