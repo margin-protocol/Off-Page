@@ -413,7 +413,7 @@
     load();
     try{
       META = await getJSON('meta.json');
-      SECRETS = (await getJSON('secret.json')).map(s => Object.assign({modes:[], tags:[]}, s, {secret:true, all:[], any:[], ex:[]}));
+      SECRETS = (await getJSON('hidden.json')).map(s => Object.assign({modes:[], tags:[]}, s, {secret:true, all:[], any:[], ex:[]}));
     }catch(e){ $('#fs-table').innerHTML = '<div class="fs-empty"><b>牌組載入失敗</b>請重新整理頁面再試一次。</div>'; return; }
     const usable = META.decks.filter(d => deckLive(d) && deckReady(d));
     if (!usable.some(d => d.code === S.deck)) { S.deck = usable.length ? usable[0].code : ''; S.hand = null; }

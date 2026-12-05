@@ -176,7 +176,7 @@ def write_json(tags, decks, cards, secrets):
         if old.stem[6:] not in groups: old.unlink()
     for code, lst in groups.items():
         (OUT / ("cards-%s.json" % code)).write_text(json.dumps(lst, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-    (OUT / "secret.json").write_text(json.dumps([clean(s) for s in secrets], ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    (OUT / "hidden.json").write_text(json.dumps([clean(s) for s in secrets], ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     (OUT / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 def load_json():
@@ -186,7 +186,7 @@ def load_json():
     for code in meta["files"]:
         for c in json.loads((OUT / ("cards-%s.json" % code)).read_text(encoding="utf-8")):
             cards.append({**{"modes": [], "tags": [], "all": [], "any": [], "ex": [], "text": ""}, **c})
-    secrets = [{**{"modes": [], "tags": [], "text": ""}, **s} for s in json.loads((OUT / "secret.json").read_text(encoding="utf-8"))]
+    secrets = [{**{"modes": [], "tags": [], "text": ""}, **s} for s in json.loads((OUT / "hidden.json").read_text(encoding="utf-8"))]
     return meta["tags"], decks, cards, secrets
 
 def summary(decks, cards, secrets):
