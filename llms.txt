@@ -5,7 +5,7 @@
 - 網址：https://margin-protocol.github.io/Off-Page/
 - 出品：[MARGIN PROTOCOL 頁邊協定](https://margin-protocol.github.io/studio/)（Threads：@xiaxia_7575，GitHub：margin-protocol）
 - 語言：繁體中文（台灣）
-- 最後更新：2026-12-08
+- 最後更新：2026-12-10
 
 ## 世界觀
 
@@ -41,7 +41,7 @@
 
 ## 小咒語收藏室
 
-小咒語是寫給 AI 角色扮演用的情境提示，複製後貼進和角色的對話即可使用。[收藏室總覽](https://margin-protocol.github.io/Off-Page/spells.html)，目前公開 71 則，每則都有自己的頁面：
+小咒語是寫給 AI 角色扮演用的情境提示，複製後貼進和角色的對話即可使用。[收藏室總覽](https://margin-protocol.github.io/Off-Page/spells.html)，目前公開 72 則，每則都有自己的頁面：
 
 - [安靜](https://margin-protocol.github.io/Off-Page/spells/quiet.html)：總是什麼都想分享的你，某天開始不太說話了。（關係試探、衝突與和解）
 - [自由的雙標現場](https://margin-protocol.github.io/Off-Page/spells/freedom-double-standard.html)：嘴上說自由最重要，身體非常誠實。（戀愛日常、隨機挑戰）
@@ -114,6 +114,7 @@
 - [拜託，不要再幫我配音了！🎙️](https://margin-protocol.github.io/Off-Page/spells/stop-dubbing-me.html)：你突然迷上替他配音，他喝水、工作、面無表情看你，都被你配上戀愛腦內心獨白。他會忍多久？是出言反駁、故意擺出難配的動作，還是乾脆加入，反過來替你配音？（戀愛日常、隨機挑戰）
 - [今日親親暫停營業💋](https://margin-protocol.github.io/Off-Page/spells/kiss-closed-today.html)：他的舌頭破了一個洞，吃飯喝水都痛，更慘的是不能好好親親了。看你委屈巴巴，他會用額頭吻、鼻尖吻來補償，還是冒著疼痛偷親一下？到底誰會先撐不住？（戀愛日常、隨機挑戰）
 - [耿鬼使用了舌舔👅](https://margin-protocol.github.io/Off-Page/spells/gengar-lick.html)：你買了一雙耿鬼拖鞋，穿上粉紅襪把腳趾伸出去，就變成耿鬼吐舌頭，還自己配音「效果絕佳！」。他是被快樂感染掏出手機錄影，還是無奈思考自己到底愛上了什麼人？你又拿出第二雙要穿情侶款⋯⋯（戀愛日常、隨機挑戰）
+- [遺失物招領處沒有你的名字🌙](https://margin-protocol.github.io/Off-Page/spells/lost-and-found.html)：他誤入一間只在深夜營業的遺失物招領處，標著他名字的櫃子裡放著曾經的天真、沒說出口的道歉、熄掉的熱情，和回不去的某段時光。只能領回一樣，還得承擔它帶來的改變。他會帶走什麼？回到你身邊時，又會不會說起這段奇遇？（劇情事件、關係試探）
 
 ## 角色主畫面小工具
 
