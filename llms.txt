@@ -5,7 +5,7 @@
 - 網址：https://margin-protocol.github.io/Off-Page/
 - 出品：[MARGIN PROTOCOL 頁邊協定](https://margin-protocol.github.io/studio/)（Threads：@xiaxia_7575，GitHub：margin-protocol）
 - 語言：繁體中文（台灣）
-- 最後更新：2026-12-14
+- 最後更新：2026-12-15
 
 ## 世界觀
 
@@ -41,7 +41,7 @@
 
 ## 小咒語收藏室
 
-小咒語是寫給 AI 角色扮演用的情境提示，複製後貼進和角色的對話即可使用。[收藏室總覽](https://margin-protocol.github.io/Off-Page/spells.html)，目前公開 75 則，每則都有自己的頁面：
+小咒語是寫給 AI 角色扮演用的情境提示，複製後貼進和角色的對話即可使用。[收藏室總覽](https://margin-protocol.github.io/Off-Page/spells.html)，目前公開 76 則，每則都有自己的頁面：
 
 - [安靜](https://margin-protocol.github.io/Off-Page/spells/quiet.html)：總是什麼都想分享的你，某天開始不太說話了。（關係試探、衝突與和解）
 - [自由的雙標現場](https://margin-protocol.github.io/Off-Page/spells/freedom-double-standard.html)：嘴上說自由最重要，身體非常誠實。（戀愛日常、隨機挑戰）
@@ -118,6 +118,7 @@
 - [是我養胖的耶♡](https://margin-protocol.github.io/Off-Page/spells/fed-by-me.html)：你每樣都想吃、每樣只吃兩口，剩下的全由他默默善後。幾個月後他站上體重計，褲子也緊了，你卻抱著他軟軟的肚子歡呼「變得更好抱了！」他會開始管你點餐、認真運動，還是乾脆接受這份幸福的重量？（戀愛日常、隨機挑戰）
 - [戀人是我的磨牙玩具](https://margin-protocol.github.io/Off-Page/spells/teething-toy.html)：你一喜歡到不知道怎麼辦就想咬他一口，他的肩膀、手臂、頸側全是你的淺淺牙印。這天你帶下午茶去探班，當著他同事的面照樣抱著他啊嗚一口。他會害羞制止、無奈縱容，還是乾脆把手臂遞過來？同事問起牙印時他怎麼說？回家後，他又會不會對你這隻毫無悔意的小動物反擊？（戀愛日常、隨機挑戰）
 - [魔王：千萬不要綁架此人👑](https://margin-protocol.github.io/Off-Page/spells/do-not-kidnap.html)：你被異世界魔王綁架，他卻在救援出發前親自把你送回來：一臉憔悴、捧著三公尺長的客訴清單，願意付精神賠償，只求別再讓你靠近城堡。偏偏你超愛魔王城的伙食，還跟魔物約好下次聚餐。你在城裡到底做了什麼？魔王和部下怎麼作證？他聽完又是什麼反應？（隨機挑戰、劇情事件）
+- [手段了得💘](https://margin-protocol.github.io/Off-Page/spells/master-seducer.html)：他對你有超嚴重的戀愛濾鏡：你只是呼吸，他就覺得「手段了得」。喝水、打哈欠、蹲下撿東西，在他眼裡全是精心設計的勾引。你的真實想法和他的戀愛腦解讀差了十萬八千里，最後他還要認真分析自己是怎麼一步步淪陷的。（戀愛日常、隨機挑戰）
 
 ## 角色主畫面小工具
 
