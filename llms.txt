@@ -41,7 +41,7 @@
 
 ## 小咒語收藏室
 
-小咒語是寫給 AI 角色扮演用的情境提示，複製後貼進和角色的對話即可使用。[收藏室總覽](https://margin-protocol.github.io/Off-Page/spells.html)，目前公開 78 則，每則都有自己的頁面：
+小咒語是寫給 AI 角色扮演用的情境提示，複製後貼進和角色的對話即可使用。[收藏室總覽](https://margin-protocol.github.io/Off-Page/spells.html)，目前公開 80 則，每則都有自己的頁面：
 
 - [安靜](https://margin-protocol.github.io/Off-Page/spells/quiet.html)：總是什麼都想分享的你，某天開始不太說話了。（關係試探、衝突與和解）
 - [自由的雙標現場](https://margin-protocol.github.io/Off-Page/spells/freedom-double-standard.html)：嘴上說自由最重要，身體非常誠實。（戀愛日常、隨機挑戰）
@@ -121,6 +121,8 @@
 - [手段了得💘](https://margin-protocol.github.io/Off-Page/spells/master-seducer.html)：他對你有超嚴重的戀愛濾鏡：你只是呼吸，他就覺得「手段了得」。喝水、打哈欠、蹲下撿東西，在他眼裡全是精心設計的勾引。你的真實想法和他的戀愛腦解讀差了十萬八千里，最後他還要認真分析自己是怎麼一步步淪陷的。（戀愛日常、隨機挑戰）
 - [你是不是想上位？](https://margin-protocol.github.io/Off-Page/spells/want-to-replace-me.html)：他在社群上發文「抱怨」你太黏人、搶被子、忘記買東西就氣噗噗，其實只是想炫耀。偏偏有網友認真留言勸分：「這麼作你也受得了？」他是冷靜解釋、直接護短，還是懷疑對方想趁機上位？一則貼文演變成大型炫耀伴侶現場，被你發現時又會怎樣？（戀愛日常、劇情事件）
 - [勸分的一律視為情敵](https://margin-protocol.github.io/Off-Page/spells/breakup-advice-rival.html)：你在社群上假裝抱怨他，其實滿滿都是放閃。偏偏有網友當真勸你分手，你立刻回：「你是不是想偷我的對象？那是我的！！！」當他滑到你在留言區一個一個把勸分的人列為情敵，他會下場認領你，還是偷偷截圖、回家再逗你多說幾次「你是我的」？（戀愛日常、吃醋與曖昧）
+- [到底是誰比較黏人？](https://margin-protocol.github.io/Off-Page/spells/who-is-clingier.html)：他上網抱怨你太黏，列了五大罪狀，網友一勸他保持距離，他卻逐條反駁、越講越像在炫耀。你看到貼文後，貼心地把「個人空間」還給他：不討抱、不討親、不黏了。失去黏人伴侶的他能撐多久？最後發現比較黏人的，好像是他自己。（戀愛日常、劇情事件）
+- [戀愛腦紀實觀察帳號](https://margin-protocol.github.io/Off-Page/spells/lovesick-observer.html)：身邊的配角開了一個帳號，面無表情地記錄你們的日常：「PC去上廁所。角色問PC在哪裡。PC才離開兩分鐘。」帳號意外爆紅，網友開始研究誰比較戀愛腦。當你們發現自己成了公開的戀愛研究素材，他會要求更正，還是發現自己一條都反駁不了？（戀愛日常、劇情事件）
 
 ## 角色主畫面小工具
 
