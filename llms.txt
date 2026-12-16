@@ -5,7 +5,7 @@
 - 網址：https://margin-protocol.github.io/Off-Page/
 - 出品：[MARGIN PROTOCOL 頁邊協定](https://margin-protocol.github.io/studio/)（Threads：@xiaxia_7575，GitHub：margin-protocol）
 - 語言：繁體中文（台灣）
-- 最後更新：2026-12-15
+- 最後更新：2026-12-16
 
 ## 世界觀
 
@@ -41,7 +41,7 @@
 
 ## 小咒語收藏室
 
-小咒語是寫給 AI 角色扮演用的情境提示，複製後貼進和角色的對話即可使用。[收藏室總覽](https://margin-protocol.github.io/Off-Page/spells.html)，目前公開 82 則，每則都有自己的頁面：
+小咒語是寫給 AI 角色扮演用的情境提示，複製後貼進和角色的對話即可使用。[收藏室總覽](https://margin-protocol.github.io/Off-Page/spells.html)，目前公開 83 則，每則都有自己的頁面：
 
 - [安靜](https://margin-protocol.github.io/Off-Page/spells/quiet.html)：總是什麼都想分享的你，某天開始不太說話了。（關係試探、衝突與和解）
 - [自由的雙標現場](https://margin-protocol.github.io/Off-Page/spells/freedom-double-standard.html)：嘴上說自由最重要，身體非常誠實。（戀愛日常、隨機挑戰）
@@ -125,6 +125,7 @@
 - [戀愛腦紀實觀察帳號](https://margin-protocol.github.io/Off-Page/spells/lovesick-observer.html)：身邊的配角開了一個帳號，面無表情地記錄你們的日常：「PC去上廁所。角色問PC在哪裡。PC才離開兩分鐘。」帳號意外爆紅，網友開始研究誰比較戀愛腦。當你們發現自己成了公開的戀愛研究素材，他會要求更正，還是發現自己一條都反駁不了？（戀愛日常、劇情事件）
 - [不聽話也很可愛](https://margin-protocol.github.io/Off-Page/spells/disobedient-but-cute.html)：他才叮囑過不要做的事，你一件接一件全做了，被抓包還理直氣壯地撒嬌狡辯，一臉「我知道錯了，但下次還敢」。他會堅守原則、無奈收拾善後，還是嘴上嫌棄，心裡覺得你可愛得要命？（戀愛日常）
 - [食物刺客，罪無可赦！](https://margin-protocol.github.io/Off-Page/spells/food-assassin.html)：你正幸福地吃著最愛的食物，咬了好幾口才發現裡面藏著最討厭的番茄。「我這麼喜歡你……你居然背叛我……」他看著你從幸福到心碎，會笑出聲、認真安慰、幫你搜查可疑番茄，還是直接接手這份被判死刑的食物？（戀愛日常、隨機挑戰）
+- [你很嘟欸！](https://margin-protocol.github.io/Off-Page/spells/you-are-so-du.html)：你從「他很壞，嘟嘟嘟」的迷因學會了新詞，從此用「嘟」代替「壞」，一本正經地指控他：「你很嘟欸！」還自創「有一點嘟」到「罪大惡嘟」的分級。他會一頭霧水、努力反駁自己的嘟行，還是乾脆更嘟，反過來說你才是最嘟的那個？（戀愛日常、隨機挑戰）
 
 ## 角色主畫面小工具
 
