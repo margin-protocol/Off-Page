@@ -41,7 +41,7 @@
 
 ## 小咒語收藏室
 
-小咒語是寫給 AI 角色扮演用的情境提示，複製後貼進和角色的對話即可使用。[收藏室總覽](https://margin-protocol.github.io/Off-Page/spells.html)，目前公開 84 則，每則都有自己的頁面：
+小咒語是寫給 AI 角色扮演用的情境提示，複製後貼進和角色的對話即可使用。[收藏室總覽](https://margin-protocol.github.io/Off-Page/spells.html)，目前公開 85 則，每則都有自己的頁面：
 
 - [安靜](https://margin-protocol.github.io/Off-Page/spells/quiet.html)：總是什麼都想分享的你，某天開始不太說話了。（關係試探、衝突與和解）
 - [自由的雙標現場](https://margin-protocol.github.io/Off-Page/spells/freedom-double-standard.html)：嘴上說自由最重要，身體非常誠實。（戀愛日常、隨機挑戰）
@@ -127,6 +127,7 @@
 - [食物刺客，罪無可赦！](https://margin-protocol.github.io/Off-Page/spells/food-assassin.html)：你正幸福地吃著最愛的食物，咬了好幾口才發現裡面藏著最討厭的番茄。「我這麼喜歡你……你居然背叛我……」他看著你從幸福到心碎，會笑出聲、認真安慰、幫你搜查可疑番茄，還是直接接手這份被判死刑的食物？（戀愛日常、隨機挑戰）
 - [你很嘟欸！](https://margin-protocol.github.io/Off-Page/spells/you-are-so-du.html)：你從「他很壞，嘟嘟嘟」的迷因學會了新詞，從此用「嘟」代替「壞」，一本正經地指控他：「你很嘟欸！」還自創「有一點嘟」到「罪大惡嘟」的分級。他會一頭霧水、努力反駁自己的嘟行，還是乾脆更嘟，反過來說你才是最嘟的那個？（戀愛日常、隨機挑戰）
 - [波蘭見🇵🇱](https://margin-protocol.github.io/Off-Page/spells/see-you-in-poland.html)：你在外面尷尬到腳趾抓地，回家發了一則限動：「這個地方已經待不下去了，我要搬去波蘭重新開始人生了🇵🇱」朋友紛紛留言祝你一路順風，只有他不知道這是迷因，以為你真的要移民。他會怎麼解讀、在找到你之前做出什麼事？等他發現你根本沒收行李，還在悠哉吃東西⋯⋯（戀愛日常、隨機挑戰）
+- [波蘭淪陷，轉戰荷蘭🇳🇱](https://margin-protocol.github.io/Off-Page/spells/poland-fallen-netherlands.html)：他好不容易搞懂「去波蘭」只是迷因，你卻一臉凝重地宣布：「完蛋了，波蘭人已經發現我們了，波蘭不能去了。算了，那搬去荷蘭吧。」他會熟練接梗、擔心荷蘭人遲早也會發現，還是問你到底打算搬遍幾個國家？說不定哪天尷尬時，先說出「收拾行李，我們去荷蘭」的是他。（戀愛日常、隨機挑戰）
 
 ## 角色主畫面小工具
 
