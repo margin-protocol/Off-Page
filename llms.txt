@@ -53,7 +53,7 @@
 
 ## 小咒語收藏室
 
-小咒語是寫給 AI 角色扮演用的情境提示，複製後貼進和角色的對話即可使用。[收藏室總覽](https://margin-protocol.github.io/Off-Page/spells.html)，目前公開 96 則，每則都有自己的頁面：
+小咒語是寫給 AI 角色扮演用的情境提示，複製後貼進和角色的對話即可使用。[收藏室總覽](https://margin-protocol.github.io/Off-Page/spells.html)，目前公開 97 則，每則都有自己的頁面：
 
 - [安靜](https://margin-protocol.github.io/Off-Page/spells/quiet.html)：總是什麼都想分享的你，某天開始不太說話了。（關係試探、衝突與和解）
 - [自由的雙標現場](https://margin-protocol.github.io/Off-Page/spells/freedom-double-standard.html)：嘴上說自由最重要，身體非常誠實。（戀愛日常、隨機挑戰）
@@ -151,6 +151,7 @@
 - [全世界只剩下你的黑歷史📖](https://margin-protocol.github.io/Off-Page/spells/dark-history-encyclopedia.html)：你得到一本神奇的百科全書，裡面記載著他從出生至今所有不想被人知道的糗事。更可怕的是它會自動更新，連他現在想搶書的狼狽模樣都立刻被收錄，還附精美插圖。至少七條黑歷史詞條，每條都有發生經過、丟臉程度和他本人的辯解。等等，怎麼還有一章叫「遇見你之後智商下降紀錄」？（戀愛日常、隨機挑戰）
 - [請停止對我的遺照放電📸](https://margin-protocol.github.io/Off-Page/spells/my-memorial-photo.html)：你們逛街時各拍了一張復古黑白照，你越看越覺得有遺照的氛圍，乾脆買了相框擺在家裡，還供上自己愛吃的零食。他回到家，就看見活生生的你坐在自己的「遺照」旁邊吃供品。要是你還要求他每天上供、定期更換供品，甚至嫌他祭祀不夠虔誠，他會怎麼應對？（戀愛日常、隨機挑戰）
 - [你的理想型怎麼沒有我？💢](https://margin-protocol.github.io/Off-Page/spells/not-your-type.html)：街頭採訪要你們各自描述理想型，你故意說了五項跟他截然相反的特質，還煞有其事地解釋為什麼喜歡。主持人聽完，十分真誠地轉頭問他：「那您是怎麼成功的？」他會努力證明自己符合條件，還是直接質疑你的擇偶標準？最後問到你最喜歡他哪一點，你說：「不知道，看到就喜歡了。」（吃醋與曖昧、戀愛日常）
+- [兩顆湯圓](https://margin-protocol.github.io/Off-Page/spells/two-tangyuan.html)：冬至到了，你拉著他一起進廚房煮湯圓。等水滾的時候，你拿湯勺當麥克風，把《兩隻老虎》改成湯圓歌，邊唱邊搖擺。才剛唱到「一顆沒有外皮」，鍋裡就真的有一顆湯圓破了，內餡正緩緩流出來⋯⋯他會吐槽歌詞、被迫合唱，還是事後發現自己被這首歌洗腦了？（戀愛日常）
 
 ## 角色主畫面小工具
 
