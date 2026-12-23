@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap">
 <!-- 樣式在 assets/site.css；?v= 後面的版本號由 scripts/build_seo.py 自動更新 -->
-<link rel="stylesheet" href="assets/site.css?v=e639181cc2">
+<link rel="stylesheet" href="assets/site.css?v=18bd4bd5aa">
 <!-- SEO:LD:START -->
 <script type="application/ld+json">
 {
@@ -2612,7 +2612,7 @@
       <section class="wrap sec" aria-labelledby="h-machine">
         <div class="sec-head">
           <span class="label">PAGE 002 / SPELLS</span>
-          <div><h2 id="h-machine">今天想讓故事發生什麼事？<em>The Little Spell Book</em></h2></div>
+          <div><h2 id="h-machine">今天想讓故事<wbr>發生什麼事？<em>The Little Spell Book</em></h2></div>
         </div>
         <div class="machine">
           <div class="machine-copy">
@@ -2624,7 +2624,7 @@
             <article class="scard blank" id="scard" aria-live="polite">
               <span class="pg">NO. ???</span>
               <h3>尚未揭曉的故事</h3>
-              <p class="intro">按下左邊的按鈕，翻開一頁。</p>
+              <p class="intro">按下「抽一個小咒語」，翻開一頁。</p>
             </article>
           </div>
         </div>
@@ -2673,12 +2673,13 @@
         <span class="label">PAGE 001 / WORLDS</span>
         <div class="side">
           <div>
-            <h2 id="h-worlds">世界觀收藏<em>All Worlds</em></h2>
+            <h1 id="h-worlds">世界觀收藏<em>All Worlds</em></h1>
             <p>這裡是索引。每個作品都保有自己的網站與節奏，點擊後會另開新分頁前往。</p>
           </div>
           <button class="textlink" type="button" id="random-world">隨機翻開一個世界 ↗</button>
         </div>
       </div>
+      <h2 class="sr-only">全部作品</h2>
       <div class="worlds wide" id="all-worlds"></div>
     </section>
   </div>
@@ -2690,7 +2691,7 @@
         <span class="label">PAGE 002 / SPELLS</span>
         <div class="side">
           <div>
-            <h2 id="h-spells">小咒語收藏室<em>Spell Library</em></h2>
+            <h1 id="h-spells">小咒語收藏室<em>Spell Library</em></h1>
             <p>依照今天的心情、想玩的關係張力或劇情類型，挑一則帶走。</p>
           </div>
           <button class="textlink" type="button" id="lib-random">隨機抽一則 ✳</button>
@@ -2704,6 +2705,7 @@
         <div class="chips" id="chips" role="group" aria-label="依分類篩選"></div>
         <div class="result-meta"><span id="result-n"></span><button class="textlink" type="button" id="clear" hidden>清除篩選</button></div>
       </div>
+      <h2 class="sr-only">咒語列表</h2>
       <div class="sgrid" id="sgrid">
       <a class="sitem" href="spells/quiet.html">
         <span class="pg">NO. 001</span>
@@ -3335,7 +3337,7 @@
         <span class="label">PAGE 003 / TOOLS</span>
         <div><h2 id="h-shelf">小工具架<em>Toolbox</em></h2><p>讓角色多陪你一點的小東西。點一下，切換要看哪一個。</p></div>
       </div>
-      <div class="shelf" role="tablist" aria-label="選擇小工具">
+      <div class="shelf" role="group" aria-label="選擇小工具">
         <a href="tools.html#tool-widget" data-tool="widget"><img width="353" height="420" src="assets/wen/normal.webp" alt="" loading="lazy"><span><span class="no">TOOL 01</span><b>角色主畫面小工具</b><span class="d">讓角色住進 iPhone 主畫面，看時間跟你說話。</span></span></a>
         <a href="tools.html#little-days" data-tool="little-days"><img width="160" height="160" src="assets/little-days/icon.webp" alt="" loading="lazy"><span><span class="no">TOOL 02・NEW</span><b>上次什麼時候？</b><span class="d">生活提醒手帳 APP，讓角色陪你記住生活小事。</span></span></a>
         <a href="frame.html" class="ext"><img width="160" height="160" src="assets/frame/shelf.svg" alt="" loading="lazy"><span><span class="no">TOOL 03・NEW</span><b>偶然成像</b><span class="d">FRAME / SHUFFLE：視覺敘事抽卡，抽出下一幕的生圖指令。</span></span></a>
@@ -3468,7 +3470,7 @@
       </div>
       <div class="wen">
         <div class="film">
-          <div class="sheet-wrap">
+          <div class="sheet-wrap" tabindex="0" role="region" aria-label="七種樣子，可以左右滑動">
             <div class="sheet" id="sheet"></div>
           </div>
           <p class="sheet-note">立繪和台詞都能換成你自己的角色。</p>
@@ -3479,7 +3481,7 @@
     <section class="wrap sec" aria-labelledby="h-install">
       <div class="sec-head">
         <span class="label">MAKE YOUR OWN</span>
-        <div><h2 id="h-install">做一個你自己的角色<em>Make Your Own</em></h2><p>不用寫程式，也不用申請 API 金鑰。用你自己的 Claude 帳號，請 Claude 幫你做。</p></div>
+        <div><h2 id="h-install">做一個<wbr>你自己的角色<em>Make Your Own</em></h2><p>不用寫程式，也不用申請 API 金鑰。用你自己的 Claude 帳號，請 Claude 幫你做。</p></div>
       </div>
 
       <div class="prep">
@@ -3725,40 +3727,40 @@
     <section class="wrap sec" aria-labelledby="h-pal">
       <div class="sec-head"><span class="label">COLOURS</span><div><h2 id="h-pal">戀人專屬配色目錄<em>Palettes</em></h2><p>讓每位戀人，都擁有屬於自己的顏色。12 組預設配色可以直接選，也歡迎指定色號或描述喜歡的色系。</p></div></div>
       <div class="pals"><article class="pal" style="--pb:#20171B;--pm:#A65E70;--ps:#E9C9D0;--pt:#F5EBED">
-  <div class="pal-demo"><span class="pal-no">01</span><div class="pal-bub">早。今天也在。</div><div class="pal-btns"><i>摸頭</i><i>牽手</i></div></div>
+  <div class="pal-demo" aria-hidden="true"><span class="pal-no">01</span><div class="pal-bub">早。今天也在。</div><div class="pal-btns"><i>摸頭</i><i>牽手</i></div></div>
   <div class="pal-info"><b>01｜暗紅酒館</b><span>成熟・曖昧・復古</span><code>#20171B · #A65E70 · #E9C9D0 · #F5EBED</code></div>
 </article><article class="pal" style="--pb:#14232C;--pm:#5E9CB1;--ps:#C1DFE7;--pt:#EDF5F7">
-  <div class="pal-demo"><span class="pal-no">02</span><div class="pal-bub">早。今天也在。</div><div class="pal-btns"><i>摸頭</i><i>牽手</i></div></div>
+  <div class="pal-demo" aria-hidden="true"><span class="pal-no">02</span><div class="pal-bub">早。今天也在。</div><div class="pal-btns"><i>摸頭</i><i>牽手</i></div></div>
   <div class="pal-info"><b>02｜深海來信</b><span>冷靜・神秘・沉穩</span><code>#14232C · #5E9CB1 · #C1DFE7 · #EDF5F7</code></div>
 </article><article class="pal" style="--pb:#F6EFE3;--pm:#C38B62;--ps:#E6CCAC;--pt:#684E3B">
-  <div class="pal-demo"><span class="pal-no">03</span><div class="pal-bub">早。今天也在。</div><div class="pal-btns"><i>摸頭</i><i>牽手</i></div></div>
+  <div class="pal-demo" aria-hidden="true"><span class="pal-no">03</span><div class="pal-bub">早。今天也在。</div><div class="pal-btns"><i>摸頭</i><i>牽手</i></div></div>
   <div class="pal-info"><b>03｜奶油日光</b><span>溫柔・日常・治癒</span><code>#F6EFE3 · #C38B62 · #E6CCAC · #684E3B</code></div>
 </article><article class="pal" style="--pb:#211B30;--pm:#9982C4;--ps:#E1D5F2;--pt:#F3EDFA">
-  <div class="pal-demo"><span class="pal-no">04</span><div class="pal-bub">早。今天也在。</div><div class="pal-btns"><i>摸頭</i><i>牽手</i></div></div>
+  <div class="pal-demo" aria-hidden="true"><span class="pal-no">04</span><div class="pal-bub">早。今天也在。</div><div class="pal-btns"><i>摸頭</i><i>牽手</i></div></div>
   <div class="pal-info"><b>04｜午夜紫藤</b><span>浪漫・夢幻・優雅</span><code>#211B30 · #9982C4 · #E1D5F2 · #F3EDFA</code></div>
 </article><article class="pal" style="--pb:#182821;--pm:#79A88A;--ps:#D0E5D5;--pt:#F0F5EF">
-  <div class="pal-demo"><span class="pal-no">05</span><div class="pal-bub">早。今天也在。</div><div class="pal-btns"><i>摸頭</i><i>牽手</i></div></div>
+  <div class="pal-demo" aria-hidden="true"><span class="pal-no">05</span><div class="pal-bub">早。今天也在。</div><div class="pal-btns"><i>摸頭</i><i>牽手</i></div></div>
   <div class="pal-info"><b>05｜森林來客</b><span>自然・安靜・療癒</span><code>#182821 · #79A88A · #D0E5D5 · #F0F5EF</code></div>
 </article><article class="pal" style="--pb:#171614;--pm:#B59A63;--ps:#E4D5AF;--pt:#F5F0E5">
-  <div class="pal-demo"><span class="pal-no">06</span><div class="pal-bub">早。今天也在。</div><div class="pal-btns"><i>摸頭</i><i>牽手</i></div></div>
+  <div class="pal-demo" aria-hidden="true"><span class="pal-no">06</span><div class="pal-bub">早。今天也在。</div><div class="pal-btns"><i>摸頭</i><i>牽手</i></div></div>
   <div class="pal-info"><b>06｜黑金密語</b><span>奢華・神秘・禁慾</span><code>#171614 · #B59A63 · #E4D5AF · #F5F0E5</code></div>
 </article><article class="pal" style="--pb:#FFF0F1;--pm:#D87991;--ps:#F5B8C8;--pt:#6C3B4B">
-  <div class="pal-demo"><span class="pal-no">07</span><div class="pal-bub">早。今天也在。</div><div class="pal-btns"><i>摸頭</i><i>牽手</i></div></div>
+  <div class="pal-demo" aria-hidden="true"><span class="pal-no">07</span><div class="pal-bub">早。今天也在。</div><div class="pal-btns"><i>摸頭</i><i>牽手</i></div></div>
   <div class="pal-info"><b>07｜櫻桃奶霜</b><span>甜美・戀愛・可愛</span><code>#FFF0F1 · #D87991 · #F5B8C8 · #6C3B4B</code></div>
 </article><article class="pal" style="--pb:#252B32;--pm:#8D9EAD;--ps:#D5DEE5;--pt:#F0F3F6">
-  <div class="pal-demo"><span class="pal-no">08</span><div class="pal-bub">早。今天也在。</div><div class="pal-btns"><i>摸頭</i><i>牽手</i></div></div>
+  <div class="pal-demo" aria-hidden="true"><span class="pal-no">08</span><div class="pal-bub">早。今天也在。</div><div class="pal-btns"><i>摸頭</i><i>牽手</i></div></div>
   <div class="pal-info"><b>08｜霧灰藍調</b><span>極簡・知性・清冷</span><code>#252B32 · #8D9EAD · #D5DEE5 · #F0F3F6</code></div>
 </article><article class="pal" style="--pb:#35251F;--pm:#C88D56;--ps:#E8C59B;--pt:#FAEEDD">
-  <div class="pal-demo"><span class="pal-no">09</span><div class="pal-bub">早。今天也在。</div><div class="pal-btns"><i>摸頭</i><i>牽手</i></div></div>
+  <div class="pal-demo" aria-hidden="true"><span class="pal-no">09</span><div class="pal-bub">早。今天也在。</div><div class="pal-btns"><i>摸頭</i><i>牽手</i></div></div>
   <div class="pal-info"><b>09｜琥珀午後</b><span>懷舊・暖陽・文藝</span><code>#35251F · #C88D56 · #E8C59B · #FAEEDD</code></div>
 </article><article class="pal" style="--pb:#F4F2ED;--pm:#9A9B8C;--ps:#D9D6C9;--pt:#4C4E45">
-  <div class="pal-demo"><span class="pal-no">10</span><div class="pal-bub">早。今天也在。</div><div class="pal-btns"><i>摸頭</i><i>牽手</i></div></div>
+  <div class="pal-demo" aria-hidden="true"><span class="pal-no">10</span><div class="pal-bub">早。今天也在。</div><div class="pal-btns"><i>摸頭</i><i>牽手</i></div></div>
   <div class="pal-info"><b>10｜月光白茶</b><span>清新・柔和・乾淨</span><code>#F4F2ED · #9A9B8C · #D9D6C9 · #4C4E45</code></div>
 </article><article class="pal" style="--pb:#291923;--pm:#B55B8D;--ps:#E5B3CF;--pt:#FAEDF4">
-  <div class="pal-demo"><span class="pal-no">11</span><div class="pal-bub">早。今天也在。</div><div class="pal-btns"><i>摸頭</i><i>牽手</i></div></div>
+  <div class="pal-demo" aria-hidden="true"><span class="pal-no">11</span><div class="pal-bub">早。今天也在。</div><div class="pal-btns"><i>摸頭</i><i>牽手</i></div></div>
   <div class="pal-info"><b>11｜莓果夜曲</b><span>魅惑・濃烈・華麗</span><code>#291923 · #B55B8D · #E5B3CF · #FAEDF4</code></div>
 </article><article class="pal" style="--pb:#E9F6F2;--pm:#54A996;--ps:#B7DDD2;--pt:#28574F">
-  <div class="pal-demo"><span class="pal-no">12</span><div class="pal-bub">早。今天也在。</div><div class="pal-btns"><i>摸頭</i><i>牽手</i></div></div>
+  <div class="pal-demo" aria-hidden="true"><span class="pal-no">12</span><div class="pal-bub">早。今天也在。</div><div class="pal-btns"><i>摸頭</i><i>牽手</i></div></div>
   <div class="pal-info"><b>12｜薄荷汽水</b><span>清爽・俏皮・青春</span><code>#E9F6F2 · #54A996 · #B7DDD2 · #28574F</code></div>
 </article></div>
       <p class="fine">免費調整：背景色、主要按鈕色、輔助裝飾色、文字色。不包含版面重設、按鈕位置修改或全新 UI 設計。色號順序：背景 · 主色 · 輔色 · 文字。</p>
@@ -4138,7 +4140,7 @@
 
         <div class="of-out">
           <div class="of-head"><span class="label">PREVIEW</span><b>你的入住申請單</b></div>
-          <pre id="o-preview"></pre>
+          <pre id="o-preview" tabindex="0" role="region" aria-label="申請單預覽"></pre>
           <p class="of-err" id="o-err" hidden></p>
           <div class="of-btns">
             <button class="btn" type="submit">複製申請單</button>
@@ -4215,7 +4217,7 @@
   <div class="view" id="v-lost" data-view="lost" hidden>
     <section class="wrap lost">
       <span class="label">PAGE ??? / NOT FOUND</span>
-      <h1>你似乎翻到了一頁不存在的故事。</h1>
+      <h1>你似乎翻到了<wbr>一頁不存在的故事。</h1>
       <div class="actions">
         <a class="btn" href="./">回到首頁</a>
         <a class="btn ghost" href="./#draw">那就抽一個咒語吧</a>
@@ -4248,7 +4250,7 @@
 <div class="nudge" id="nudge" role="status"><span>用得開心嗎？想要什麼新咒語，</span><a href="https://docs.google.com/forms/d/e/1FAIpQLSeCM-JC5M2bLHIBaQpkWS6924nHlA_H_S5h4HKzfOp8E_5fxw/viewform" target="_blank" rel="noopener">留張紙條告訴我 ✉</a><button type="button" aria-label="關閉" id="nudge-x">×</button></div>
 
 <!-- 程式在 assets/site.js；?v= 後面的版本號由 scripts/build_seo.py 自動更新 -->
-<script src="assets/site.js?v=5d20671c59" defer></script>
+<script src="assets/site.js?v=755ed0cdcf" defer></script>
 
 <!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"9ad11b4dc9bb4b59812cd5f4b4985067"}'></script>
