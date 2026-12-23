@@ -452,21 +452,22 @@ def stories_seo():
             {"@type": "ListItem", "position": 2, "name": "角色故事", "item": url}]}]}
     nos = ('<!-- SEO:NOSCRIPT:START --><noscript><div class="wrap"><h1>角色故事館</h1>%s</div></noscript><!-- SEO:NOSCRIPT:END -->'
            % "".join(lis))
-    page = set_story_head(page, ld)
+    # 第一本刊物的封面是這一頁最大的圖，程式跑完才會放進畫面：先請瀏覽器抓起來
+    page = set_story_head(page, ld, '<link rel="preload" as="image" href="images/qichuan-cover.webp" fetchpriority="high">\n')
     page = re.sub(r'<!-- SEO:NOSCRIPT:START -->.*?<!-- SEO:NOSCRIPT:END -->', "", page, flags=re.S)
     page, k2 = re.subn(r'(<main class="wrap" id="app"></main>)', lambda m: m.group(1) + nos, page, count=1)
     assert k2 == 1, "stories.html 的 <main id=app> 找不到"
     write("stories.html", page)
     return page, chars, vols
 
-def set_story_head(page, ld):
+def set_story_head(page, ld, early=''):
     head = ('<!-- SEO:HEAD:START -->\n'
             '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">\n'
             '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
             '<meta property="og:image:alt" content="岔頁 OFF PAGE">\n<meta name="theme-color" content="#F7F3EC">\n'
             '<link rel="alternate" type="text/plain" href="%sllms.txt" title="llms.txt">\n'
-            '<script type="application/ld+json">%s</script>\n<!-- SEO:HEAD:END -->'
-            % (BASE, json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")))
+            '%s<script type="application/ld+json">%s</script>\n<!-- SEO:HEAD:END -->'
+            % (BASE, early, json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")))
     page = re.sub(r'\n?<!-- SEO:HEAD:START -->.*?<!-- SEO:HEAD:END -->', "", page, flags=re.S)
     page, k1 = re.subn(r'(<meta name="twitter:card" content="[^"]*">)', lambda m: m.group(1) + "\n" + head, page, count=1)
     assert k1 == 1, "stories.html 的 twitter:card 找不到"
