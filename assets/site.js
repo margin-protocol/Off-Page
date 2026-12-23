@@ -97,7 +97,10 @@
     if (items.length <= N || !btn) return;
     items.slice(N).forEach(li=>li.hidden = true);
     btn.hidden = false;
-    btn.addEventListener('click', ()=>{ items.forEach(li=>li.hidden = false); btn.hidden = true; });
+    btn.addEventListener('click', ()=>{   // 一次攤開八十幾筆，手機要等 0.3 秒：先攤開 12 筆，其餘每一格接著補 12 筆
+      btn.hidden = true; const rest = items.slice(N);
+      (function more(){ rest.splice(0, 12).forEach(li=>li.hidden = false); if (rest.length) requestAnimationFrame(()=>setTimeout(more)); })();
+    });
   })();
 
 
