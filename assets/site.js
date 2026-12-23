@@ -14,7 +14,8 @@
   /* ---------- toast & copy ---------- */
   let tt;
   function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('show'),1800); }
-  function copyText(text, okMsg){
+  function copyText(text, okMsg, done){   // done：真的複製成功才會執行
+    const good = ()=>{ toast(okMsg); if(done) done(); };
     const fallback = () => {
       // iOS Safari 不吃唯讀 textarea 的 select()：先暫時改成可編輯，用 Range＋setSelectionRange 選取
       const prev=document.activeElement;
@@ -29,10 +30,10 @@
       let ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
       sel.removeAllRanges(); ta.remove();
       if(prev && prev.focus) prev.focus({preventScroll:true});
-      toast(ok ? okMsg : '複製沒有成功，請手動選取文字');
+      if(ok) good(); else toast('複製沒有成功，請手動選取文字');
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(()=>toast(okMsg), fallback);
+      navigator.clipboard.writeText(text).then(good, fallback);
     } else fallback();
   }
 
@@ -146,7 +147,25 @@
   }
   const tagsHtml = s => s.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('') + (s.parts?`<span class="tag">共 ${s.parts.length} 回</span>`:'');
   const partsOf = s => s.parts || [{label:'',text:s.text}];
-  const copyFirst = s => { copyText(partsOf(s)[0].text, s.parts ? '已複製第 1 回 ♡' : '已複製 ♡'); nudge(); };
+  /* 帶走過的咒語：複製成功就記在這台裝置，收藏室目錄的那一行會留下折角 */
+  const TAKEN = 'offpage-taken';
+  const taken = () => { try { return new Set(JSON.parse(localStorage.getItem(TAKEN) || '[]')); } catch(e){ return new Set(); } };
+  function take(s){
+    try { localStorage.setItem(TAKEN, JSON.stringify([...taken().add(s.id)])); } catch(e){}
+    markTaken();
+  }
+  function markTaken(){
+    const mine = taken();
+    document.querySelectorAll('#sgrid .sitem').forEach(a=>{
+      const on = mine.has(a.dataset.id), k = a.querySelector('.kinds');
+      if (on === a.classList.contains('taken')) return;
+      a.classList.toggle('taken', on);
+      if (on) k.insertAdjacentHTML('beforeend', '<em>帶走過</em>'); else k.querySelector('em').remove();
+    });
+  }
+  addEventListener('pageshow', e=>{ if(e.persisted) markTaken(); });          // 在咒語頁複製完，按上一頁回到目錄
+  addEventListener('storage', e=>{ if(e.key===TAKEN || !e.key) markTaken(); });   // 在另一個分頁複製
+  const copyFirst = s => { copyText(partsOf(s)[0].text, s.parts ? '已複製第 1 回 ♡' : '已複製 ♡', ()=>take(s)); nudge(); };
   const sampleHtml = s => s.sample ? '<span class="sample">範例</span>' : '';
   let current = null;
   function fillCard(s){
@@ -179,27 +198,38 @@
   if ($('#draw-count')) $('#draw-count').textContent = `收藏室裡目前有 ${SPELLS.length} 則咒語`;
   on('#hero-draw', 'click', ()=>{ setTimeout(draw, 350); });
 
-  /* ---------- library ---------- */
+  /* ---------- library：書的目錄 ---------- */
   const ALL_TAGS = ['戀愛日常','吃醋與曖昧','關係試探','衝突與和解','劇情事件','平行世界','隨機挑戰'];
   SPELLS.forEach(s=>s.tags.forEach(t=>{ if(!ALL_TAGS.includes(t)) ALL_TAGS.push(t); }));
-  const chosen = new Set();
   const HAS_LIB = !!$('#sgrid');
+  const PER_PAGE = 24;                 // 一個跨頁攤開 24 則（scripts/build_seo.py 也有一份）
+  const chosen = new Set();
+  let newest = false;                  // 從最新的看起
+  let libList = [], libPage = 1;       // 篩選完的清單、現在翻到第幾頁
   fill('#chips', ALL_TAGS.map(t=>{
     const n = SPELLS.filter(s=>s.tags.includes(t)).length;
     return `<button class="chip" type="button" aria-pressed="false" data-tag="${esc(t)}">${esc(t)}<span class="n">${n}</span></button>`;
   }).join(''));
+  const refilter = ()=>{ libPage = 1; renderLib(); syncLib(); };   // 條件換了就從第一頁重新翻
   on('#chips', 'click', e=>{
     const b = e.target.closest('.chip'); if(!b) return;
     const t = b.dataset.tag;
     chosen.has(t) ? chosen.delete(t) : chosen.add(t);
     b.setAttribute('aria-pressed', chosen.has(t));
-    renderLib(); syncFilterUrl();
+    refilter();
   });
-  on('#q', 'input', ()=>{ renderLib(); syncFilterUrl(); });
+  on('#q', 'input', refilter);
   on('#clear', 'click', ()=>{
     chosen.clear(); $('#q').value='';
-    document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'));
-    renderLib(); syncFilterUrl();
+    document.querySelectorAll('#chips .chip').forEach(c=>c.setAttribute('aria-pressed','false'));
+    refilter(); $('#q').focus({preventScroll:true});   // 按鈕自己會收起來，焦點交給搜尋欄
+  });
+  on('#lib-sort', 'click', ()=>{ newest = !newest; refilter(); });
+  on('#lib-more', 'click', ()=>{
+    libPage++;
+    $('#sgrid').insertAdjacentHTML('beforeend', leafHtml(libPage));
+    markTaken(); libFoot(); syncLib();
+    $('#sgrid .leaf:last-child .sitem').focus({preventScroll:true});   // 從新攤開的第一則接著看
   });
   /* 篩選條件放進網址：spells.html?tag=戀愛日常&q=雨 —— 可以分享，按上一頁回來也還在 */
   function filterQuery(){
@@ -207,42 +237,62 @@
     const p = new URLSearchParams();
     ALL_TAGS.forEach(t=>{ if(chosen.has(t)) p.append('tag', t); });
     const q = $('#q').value.trim(); if (q) p.set('q', q);
+    if (newest) p.set('sort', 'new');
     const s = p.toString(); return s ? '?' + s : '';
   }
-  function setFilters(tags, q){
+  function setFilters(tags, q, sort, page){
     if (!HAS_LIB) return;
     chosen.clear(); tags.forEach(t=>{ if(ALL_TAGS.includes(t)) chosen.add(t); });
-    $('#q').value = q || '';
+    $('#q').value = q || ''; newest = sort === 'new'; libPage = page || 1;
     document.querySelectorAll('#chips .chip').forEach(c=>c.setAttribute('aria-pressed', chosen.has(c.dataset.tag)));
     renderLib();
+    const on1 = $('#chips [aria-pressed="true"]');   // 手機的分類是橫向一排，選到的那個要看得到
+    $('#chips').scrollLeft = on1 ? on1.offsetLeft - on1.parentNode.offsetLeft - 20 : 0;
   }
   function filtersFromUrl(){
     const p = new URLSearchParams(location.search);
-    setFilters(p.getAll('tag'), p.get('q') || '');
+    setFilters(p.getAll('tag'), p.get('q'), p.get('sort'), (history.state || {}).lib);
   }
-  function syncFilterUrl(){   // 只換掉目前這一筆紀錄，不會讓「上一頁」多按好幾次
+  /* 只換掉目前這一筆紀錄，不會讓「上一頁」多按好幾次；翻到第幾頁記在 state，從咒語頁回來還在原處 */
+  function syncLib(){
     if ($('#v-spells') && $('#v-spells').hidden) return;
     const u = new URL(location.href); u.search = filterQuery();
-    if (u.href !== location.href) history.replaceState(history.state, '', u.href);
+    history.replaceState({...history.state, lib: libPage}, '', u.href);
+  }
+  const kindsOf = s => s.tags.map(esc).concat(s.parts ? `共 ${s.parts.length} 回` : []).join('・');
+  const rowHtml = s => `
+        <a class="sitem" href="spells/${esc(s.id)}.html" data-id="${esc(s.id)}">
+          <span class="pg">${no(s).slice(4)}</span>
+          <h3>${esc(s.title)}${sampleHtml(s)}</h3>
+          <p>${esc(s.intro)}</p>
+          <span class="kinds">${kindsOf(s)}</span>
+        </a>`;
+  function leafHtml(n){   // 第 n 個跨頁：左欄讀完讀右欄
+    const leaf = libList.slice((n-1)*PER_PAGE, n*PER_PAGE);
+    return `\n      <div class="leaf" style="--rows:${Math.ceil(leaf.length/2)}">${leaf.map(rowHtml).join('')}\n      </div>`;
+  }
+  function libFoot(){
+    const rest = Math.max(0, libList.length - libPage*PER_PAGE);
+    $('#lib-more').hidden = !rest;
+    $('#lib-more').innerHTML = `再翻一頁<small>還有 ${rest} 則</small>`;
   }
   function renderLib(){
     if (!HAS_LIB) return;
     const q = $('#q').value.trim().toLowerCase();
-    const list = SPELLS.filter(s=>{
+    libList = SPELLS.filter(s=>{
       const tagOk = !chosen.size || [...chosen].some(t=>s.tags.includes(t));
       const hay = [s.title, s.intro, s.note||'', ...s.tags, ...(s.keywords||[]), ...(s.parts||[]).map(p=>p.label)].join(' ').toLowerCase();
       return tagOk && (!q || hay.includes(q));
     });
+    if (newest) libList.reverse();
+    libPage = Math.min(libPage, Math.ceil(libList.length/PER_PAGE) || 1);
     $('#clear').hidden = !(chosen.size || q);
-    $('#result-n').textContent = (chosen.size || q) ? `找到 ${list.length} 則` : `共 ${list.length} 則`;
-    $('#sgrid').innerHTML = list.length ? list.map(s=>`
-      <a class="sitem" href="spells/${esc(s.id)}.html">
-        <span class="pg">${no(s)}</span>
-        <h3>${esc(s.title)}${sampleHtml(s)}</h3>
-        <p>${esc(s.intro)}</p>
-        <div class="tags">${tagsHtml(s)}</div>
-      </a>`).join('')
-      : `<div class="empty" style="grid-column:1/-1"><b>這一頁還是空白的。</b>換個關鍵字，或清除篩選再翻翻看。</div>`;
+    $('#lib-sort').textContent = newest ? '從第一則看起' : '從最新的看起';
+    $('#lib-sort').hidden = libList.length < 2;
+    $('#result-n').textContent = (chosen.size || q) ? `找到 ${libList.length} 則` : `共 ${libList.length} 則`;
+    $('#sgrid').innerHTML = libList.length ? Array.from({length: libPage}, (_, i)=>leafHtml(i+1)).join('')
+      : `<div class="empty"><b>這一頁還是空白的。</b>換個關鍵字，或清除篩選再翻翻看。</div>`;
+    markTaken(); libFoot();
   }
   renderLib();
 
@@ -282,8 +332,8 @@
     document.title = s.title + '｜小咒語｜岔頁 OFF PAGE';
   }
   document.addEventListener('click', e=>{ const b=e.target.closest('[data-copy]'); if(b){ const el=document.getElementById(b.dataset.copy); if(el) copyText(el.textContent, '已複製 ♡'); } });
-  on('#d-copy', 'click', ()=>{ if(detail){ copyText(partsOf(detail)[0].text, '已複製 ♡'); nudge(); } });
-  on('#d-parts', 'click', e=>{ const b=e.target.closest('[data-part]'); if(b && detail){ copyText(partsOf(detail)[+b.dataset.part].text, `已複製第 ${+b.dataset.part+1} 回 ♡`); nudge(); } });
+  on('#d-copy', 'click', ()=>{ if(detail){ copyText(partsOf(detail)[0].text, '已複製 ♡', ()=>take(detail)); nudge(); } });
+  on('#d-parts', 'click', e=>{ const b=e.target.closest('[data-part]'); if(b && detail){ copyText(partsOf(detail)[+b.dataset.part].text, `已複製第 ${+b.dataset.part+1} 回 ♡`, ()=>take(detail)); nudge(); } });
   on('#d-next', 'click', ()=>{ lastId = detail ? detail.id : lastId; goRandom(); });
   on('#d-share', 'click', ()=>{
     const url = detail ? spellUrl(detail.id) : location.href;
@@ -403,7 +453,7 @@
       err.hidden=true; copyText(build(), '已複製申請單 ♡ 到 Threads 私訊貼給我');
     });
     $id('o-reset').addEventListener('click', ()=>{ f.reset(); try{ localStorage.removeItem(KEY); }catch(e){} $id('o-err').hidden=true; render(); });
-    document.querySelectorAll('[data-jump]').forEach(a=>a.addEventListener('click', e=>{ e.preventDefault(); $id(a.dataset.jump).scrollIntoView({behavior:'smooth'}); }));
+    document.querySelectorAll('[data-jump]').forEach(a=>a.addEventListener('click', e=>{ e.preventDefault(); $id(a.dataset.jump).scrollIntoView({behavior: reduce.matches ? 'auto' : 'smooth'}); }));
     load(); render();
   })();
 
@@ -459,7 +509,7 @@
     if (!target.hasAttribute('tabindex') && !target.matches('a[href],button,input,select,textarea,summary')) target.setAttribute('tabindex','-1');
     target.focus({preventScroll:true});
   }
-  function show(r, smooth, moveFocus){
+  function show(r, smooth, moveFocus, keepScroll){   // keepScroll：上一頁、重新整理時，捲動位置由瀏覽器還原，這裡不要捲回最上面
     let name = r.name;
     if (name === 'spell') {
       const s = SPELLS.find(x=>x.id===r.spell);
@@ -476,7 +526,7 @@
     if (name === 'spells') filtersFromUrl();
     // 切換工具時停在小工具架，讓切換的卡片和內容開頭一起出現
     const anchor = name === 'tools' && (r.anchor === 'tool-widget' || r.anchor === 'little-days') ? 'toolbox' : r.anchor;
-    if (!scrollToAnchor(anchor, smooth)) window.scrollTo(0,0);
+    if (!scrollToAnchor(anchor, smooth) && !keepScroll) window.scrollTo(0,0);
     if (moveFocus) focusView(name, r.anchor);
   }
   function go(r){
@@ -505,7 +555,7 @@
     e.preventDefault();
     go(r);
   });
-  addEventListener('popstate', ()=> show(resolve(location.href) || {name:'lost'}, false, true));
+  addEventListener('popstate', ()=> show(resolve(location.href) || {name:'lost'}, false, true, true));
   addEventListener('hashchange', ()=>{
     const h = location.hash.slice(1);
     if (!isRouteHash(h)) { scrollToAnchor(h, true); return; }
@@ -517,6 +567,6 @@
     if (r.name === 'spell' && !ON_SPELL_PAGE && SPELLS.some(x=>x.id===r.spell)) { location.replace(spellUrl(r.spell)); return; }
     if (r.name === 'spells') filtersFromUrl();
     if (r.name !== 'lost' && r.name !== 'spell' && urlOf(r) !== location.href) history.replaceState(null, '', urlOf(r));
-    show(r);
+    show(r, false, false, true);
   })();
 })();
