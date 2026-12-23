@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap">
 <!-- 樣式在 assets/site.css；?v= 後面的版本號由 scripts/build_seo.py 自動更新 -->
-<link rel="stylesheet" href="assets/site.css?v=18bd4bd5aa">
+<link rel="stylesheet" href="assets/site.css?v=b2268345bb">
 <!-- SEO:LD:START -->
 <script type="application/ld+json">
 {
@@ -3020,12 +3020,12 @@
   <div class="wrap">
     <a class="logo" href="./" aria-label="岔頁 OFF PAGE 首頁"><b>岔頁</b><span>Off Page</span></a>
     <nav class="nav" aria-label="主要導覽">
-      <a href="./" data-nav="home">HOME <small>首頁</small></a>
-      <a href="worlds.html" data-nav="worlds">WORLDS <small>世界觀</small></a>
-      <a href="spells.html" data-nav="spells">SPELLS <small>小咒語</small></a>
-      <a href="./stories.html#/">STORIES <small>角色故事</small></a>
-      <a href="tools.html" data-nav="tools">TOOLS <small>小工具</small></a>
-      <a href="about.html" data-nav="about">ABOUT <small>關於</small></a>
+      <a href="./" data-nav="home"><span>HOME</span> <small>首頁</small></a>
+      <a href="worlds.html" data-nav="worlds"><span>WORLDS</span> <small>世界觀</small></a>
+      <a href="spells.html" data-nav="spells"><span>SPELLS</span> <small>小咒語</small></a>
+      <a href="./stories.html#/"><span>STORIES</span> <small>角色故事</small></a>
+      <a href="tools.html" data-nav="tools"><span>TOOLS</span> <small>小工具</small></a>
+      <a href="about.html" data-nav="about"><span>ABOUT</span> <small>關於</small></a>
     </nav>
       <button class="bell" id="bell" type="button" aria-label="更新公告" aria-expanded="false" aria-controls="bell-panel">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
@@ -3208,605 +3208,616 @@
           <input id="q" type="search" placeholder="搜尋標題、情境、關鍵字……" autocomplete="off">
         </div>
         <div class="chips" id="chips" role="group" aria-label="依分類篩選"></div>
-        <div class="result-meta"><span id="result-n"></span><button class="textlink" type="button" id="clear" hidden>清除篩選</button></div>
+        <div class="result-meta"><span id="result-n" role="status"></span><button class="textlink" type="button" id="clear" hidden>清除篩選</button><button class="textlink" type="button" id="lib-sort" hidden>從最新的看起</button></div>
       </div>
       <h2 class="sr-only">咒語列表</h2>
       <div class="sgrid" id="sgrid">
-      <a class="sitem" href="spells/quiet.html">
-        <span class="pg">NO. 001</span>
-        <h3>安靜</h3>
-        <p>總是什麼都想分享的你，某天開始不太說話了。</p>
-        <div class="tags"><span class="tag">關係試探</span><span class="tag">衝突與和解</span></div>
-      </a>
-      <a class="sitem" href="spells/freedom-double-standard.html">
-        <span class="pg">NO. 002</span>
-        <h3>自由的雙標現場</h3>
-        <p>嘴上說自由最重要，身體非常誠實。</p>
-        <div class="tags"><span class="tag">戀愛日常</span><span class="tag">隨機挑戰</span></div>
-      </a>
-      <a class="sitem" href="spells/open-the-door.html">
-        <span class="pg">NO. 003</span>
-        <h3>我就想開門❗️</h3>
-        <p>看到門關起來，就是會想打開。</p>
-        <div class="tags"><span class="tag">戀愛日常</span><span class="tag">隨機挑戰</span></div>
-      </a>
-      <a class="sitem" href="spells/lets-fight.html">
-        <span class="pg">NO. 004</span>
-        <h3>來打架！</h3>
-        <p>感情好到連架都吵不起來，那就來打一架吧。</p>
-        <div class="tags"><span class="tag">隨機挑戰</span><span class="tag">衝突與和解</span></div>
-      </a>
-      <a class="sitem" href="spells/are-you-cold.html">
-        <span class="pg">NO. 005</span>
-        <h3>你冷不冷？</h3>
-        <p>共感娃娃傳來的觸感，和一場來不及說出口的關心。</p>
-        <div class="tags"><span class="tag">劇情事件</span><span class="tag">虐心</span></div>
-      </a>
-      <a class="sitem" href="spells/copy-a-poem.html">
-        <span class="pg">NO. 006</span>
-        <h3>抄首詩🖤</h3>
-        <p>你把一首詩抄給他。他會怎麼讀？</p>
-        <div class="tags"><span class="tag">戀愛日常</span></div>
-      </a>
-      <a class="sitem" href="spells/where-our-souls-collide.html">
-        <span class="pg">NO. 007</span>
-        <h3>Where Our Souls Collide.</h3>
-        <p>一本時尚雜誌的雙人封面邀請，主題是「靈魂交會之處」。</p>
-        <div class="tags"><span class="tag">劇情事件</span><span class="tag">戀愛日常</span><span class="tag">連載</span><span class="tag">共 2 回</span></div>
-      </a>
-      <a class="sitem" href="spells/but-she-is-pretty.html">
-        <span class="pg">NO. 008</span>
-        <h3>可是她真的很好看⋯⋯</h3>
-        <p>你最近迷上一位女實況主，每天都叫她「老婆」。</p>
-        <div class="tags"><span class="tag">吃醋與曖昧</span></div>
-      </a>
-      <a class="sitem" href="spells/pride-invite.html">
-        <span class="pg">NO. 009</span>
-        <h3>如果我約你去同志大遊行 🏳️‍🌈</h3>
-        <p>今年的同志大遊行剛好撞上萬聖節，你約他一起去。</p>
-        <div class="tags"><span class="tag">劇情事件</span><span class="tag">關係試探</span></div>
-      </a>
-      <a class="sitem" href="spells/pride-costume.html">
-        <span class="pg">NO. 010</span>
-        <h3>同志大遊行🏳️‍🌈</h3>
-        <p>約好了一起去遊行，也約好了一起扮裝。</p>
-        <div class="tags"><span class="tag">劇情事件</span><span class="tag">戀愛日常</span></div>
-      </a>
-      <a class="sitem" href="spells/whose-side.html">
-        <span class="pg">NO. 011</span>
-        <h3>你挺誰！</h3>
-        <p>你跟他的摯友吵架了，氣呼呼地跑來問他站哪邊。</p>
-        <div class="tags"><span class="tag">衝突與和解</span><span class="tag">關係試探</span></div>
-      </a>
-      <a class="sitem" href="spells/brown-sugar-mantou.html">
-        <span class="pg">NO. 012</span>
-        <h3>平民美食</h3>
-        <p>趁他出門上班，你偷偷去買黑糖饅頭。</p>
-        <div class="tags"><span class="tag">戀愛日常</span></div>
-      </a>
-      <a class="sitem" href="spells/bite-mark.html">
-        <span class="pg">NO. 013</span>
-        <h3>齒痕</h3>
-        <p>洗完澡，他在吹頭髮，你蹲下來咬了一口。</p>
-        <div class="tags"><span class="tag">戀愛日常</span><span class="tag">隨機挑戰</span></div>
-      </a>
-      <a class="sitem" href="spells/say-your-good-points.html">
-        <span class="pg">NO. 014</span>
-        <h3>說說自己有多好</h3>
-        <p>他在你耳邊要求：先說出自己的優點。</p>
-        <div class="tags"><span class="tag">成人向</span></div>
-      </a>
-      <a class="sitem" href="spells/really-fat.html">
-        <span class="pg">NO. 015</span>
-        <h3>你說我是真的胖😭</h3>
-        <p>「水腫壓下去不會彈起來」，結果它彈回來了。</p>
-        <div class="tags"><span class="tag">戀愛日常</span><span class="tag">隨機挑戰</span></div>
-      </a>
-      <a class="sitem" href="spells/me-in-your-eyes.html">
-        <span class="pg">NO. 016</span>
-        <h3>你眼裡的我❤️</h3>
-        <p>跟他要五張照片：性感的、漂亮的、搞笑的、可愛的，和他最喜歡的你。</p>
-        <div class="tags"><span class="tag">戀愛日常</span></div>
-      </a>
-      <a class="sitem" href="spells/ambiguous-checkin.html">
-        <span class="pg">NO. 017</span>
-        <h3>曖昧期間的報備</h3>
-        <p>曖昧期的報備影片，他會重錄幾次？</p>
-        <div class="tags"><span class="tag">吃醋與曖昧</span><span class="tag">戀愛日常</span></div>
-      </a>
-      <a class="sitem" href="spells/just-an-object.html">
-        <span class="pg">NO. 018</span>
-        <h3>我在你眼裡只是個物品嗎！？</h3>
-        <p>「拿起眼前最喜歡的東西」，他第一個抱住的是你。</p>
-        <div class="tags"><span class="tag">戀愛日常</span><span class="tag">隨機挑戰</span></div>
-      </a>
-      <a class="sitem" href="spells/praise-is-erotic.html">
-        <span class="pg">NO. 019</span>
-        <h3>讚美是最高級的情色</h3>
-        <p>他拿起筆，在你身上寫下八個讚美的單字。</p>
-        <div class="tags"><span class="tag">成人向</span></div>
-      </a>
-      <a class="sitem" href="spells/wife-needs-space.html">
-        <span class="pg">NO. 020</span>
-        <h3>老婆需要獨立空間</h3>
-        <p>他正在教朋友尊重老婆的自由，你剛好要出門。</p>
-        <div class="tags"><span class="tag">吃醋與曖昧</span><span class="tag">隨機挑戰</span></div>
-      </a>
-      <a class="sitem" href="spells/learning-farewell.html">
-        <span class="pg">NO. 021</span>
-        <h3>如果有一天，我們要學習告別</h3>
-        <p>一日生命禮儀體驗：九站，一起認識死亡、喪葬與告別。</p>
-        <div class="tags"><span class="tag">劇情事件</span><span class="tag">虐心</span><span class="tag">連載</span><span class="tag">共 9 回</span></div>
-      </a>
-      <a class="sitem" href="spells/fifteen-minutes-dark.html">
-        <span class="pg">NO. 022</span>
-        <h3>停電的十五分鐘</h3>
-        <p>整棟樓突然停電，你們被困在同一個房間。</p>
-        <div class="tags"><span class="tag">劇情事件</span><span class="tag">關係試探</span></div>
-      </a>
-      <a class="sitem" href="spells/if-we-never-met.html">
-        <span class="pg">NO. 023</span>
-        <h3>如果那天沒有遇見你</h3>
-        <p>切換到一條你們從未相遇的時間線。</p>
-        <div class="tags"><span class="tag">平行世界</span></div>
-      </a>
-      <a class="sitem" href="spells/first-line-after-fight.html">
-        <span class="pg">NO. 024</span>
-        <h3>吵完架後的第一句話</h3>
-        <p>冷戰第三天，總要有人先開口。</p>
-        <div class="tags"><span class="tag">衝突與和解</span></div>
-      </a>
-      <a class="sitem" href="spells/truth-hour.html">
-        <span class="pg">NO. 025</span>
-        <h3>只能說真話的一小時</h3>
-        <p>接下來一小時，沒有人能說謊。</p>
-        <div class="tags"><span class="tag">隨機挑戰</span><span class="tag">關係試探</span></div>
-      </a>
-      <a class="sitem" href="spells/one-umbrella.html">
-        <span class="pg">NO. 026</span>
-        <h3>傘只有一把</h3>
-        <p>雨下得很大，而你們只有一把傘。</p>
-        <div class="tags"><span class="tag">戀愛日常</span><span class="tag">劇情事件</span></div>
-      </a>
-      <a class="sitem" href="spells/mistaken-couple.html">
-        <span class="pg">NO. 027</span>
-        <h3>被誤認成情侶</h3>
-        <p>店員一句「兩位是情侶嗎」，空氣突然安靜。</p>
-        <div class="tags"><span class="tag">吃醋與曖昧</span><span class="tag">關係試探</span></div>
-      </a>
-      <a class="sitem" href="spells/tea-master.html">
-        <span class="pg">NO. 028</span>
-        <h3>茶藝大師🍵</h3>
-        <p>都說綠茶才是最高級的技術，看他怎麼把你套路得心甘情願。</p>
-        <div class="tags"><span class="tag">吃醋與曖昧</span><span class="tag">戀愛日常</span></div>
-      </a>
-      <a class="sitem" href="spells/no-lovebrain.html">
-        <span class="pg">NO. 029</span>
-        <h3>禁止戀愛腦🚫</h3>
-        <p>系統判定戀愛腦超標，禁止接觸十小時。他撐得住嗎？</p>
-        <div class="tags"><span class="tag">隨機挑戰</span><span class="tag">戀愛日常</span></div>
-      </a>
-      <a class="sitem" href="spells/if-i-didnt-look-back.html">
-        <span class="pg">NO. 030</span>
-        <h3>如果那天我沒有回頭🌧️</h3>
-        <p>夢裡回到初遇那天，這一次，他沒有回頭。</p>
-        <div class="tags"><span class="tag">虐心</span><span class="tag">平行世界</span></div>
-      </a>
-      <a class="sitem" href="spells/do-not-feed-lover.html">
-        <span class="pg">NO. 031</span>
-        <h3>請勿餵食戀人🍰</h3>
-        <p>PC頭頂出現好感度進度條，滿格後再升會觸發未知事件，PC卻親了上來。</p>
-        <div class="tags"><span class="tag">隨機挑戰</span><span class="tag">戀愛日常</span></div>
-      </a>
-      <a class="sitem" href="spells/your-estate-auction.html">
-        <span class="pg">NO. 032</span>
-        <h3>你的遺物拍賣會🕯️</h3>
-        <p>一張來自未來的邀請函，拍賣品全是PC離世後留下的東西。</p>
-        <div class="tags"><span class="tag">虐心</span><span class="tag">劇情事件</span></div>
-      </a>
-      <a class="sitem" href="spells/love-court.html">
-        <span class="pg">NO. 033</span>
-        <h3>戀愛法庭開庭⚖️</h3>
-        <p>被告涉嫌長期對PC美色誘惑、不當撒嬌，唯一證人竟是PC本人。</p>
-        <div class="tags"><span class="tag">隨機挑戰</span><span class="tag">戀愛日常</span></div>
-      </a>
-      <a class="sitem" href="spells/untranslated-whispers.html">
-        <span class="pg">NO. 034</span>
-        <h3>聽不懂的情話🌐</h3>
-        <p>他會很多種語言，偏偏挑你聽不懂的那一種，在耳邊說個不停。</p>
-        <div class="tags"><span class="tag">成人向</span><span class="tag">戀愛日常</span></div>
-      </a>
-      <a class="sitem" href="spells/lovebrain-victims-club.html">
-        <span class="pg">NO. 035</span>
-        <h3>戀愛腦受害者協會📢</h3>
-        <p>朋友們開了群組匿名爆料他的戀愛腦行徑，偏偏你也被拉進來了。</p>
-        <div class="tags"><span class="tag">隨機挑戰</span><span class="tag">戀愛日常</span></div>
-      </a>
-      <a class="sitem" href="spells/perfect-double.html">
-        <span class="pg">NO. 036</span>
-        <h3>更好的你🪞</h3>
-        <p>兩個一模一樣的你站在他面前，其中一個永遠不會讓他難過。</p>
-        <div class="tags"><span class="tag">虐心</span><span class="tag">關係試探</span></div>
-      </a>
-      <a class="sitem" href="spells/lie-subtitles.html">
-        <span class="pg">NO. 037</span>
-        <h3>謊話會掛在頭頂💬</h3>
-        <p>對喜歡的人說謊，頭頂就會浮出真心話。你問：今天有想我嗎？</p>
-        <div class="tags"><span class="tag">隨機挑戰</span><span class="tag">戀愛日常</span></div>
-      </a>
-      <a class="sitem" href="spells/love-survey.html">
-        <span class="pg">NO. 038</span>
-        <h3>戀愛滿意度問卷📋</h3>
-        <p>一份必須誠實填寫的匿名問卷，他不知道每題答案都即時傳到你手機上。</p>
-        <div class="tags"><span class="tag">關係試探</span><span class="tag">隨機挑戰</span></div>
-      </a>
-      <a class="sitem" href="spells/jealousy-review.html">
-        <span class="pg">NO. 039</span>
-        <h3>吃醋資格審查💚</h3>
-        <p>吃醋要先填審查表、附理由，還要由你親自審核。退件理由：證據不足。</p>
-        <div class="tags"><span class="tag">吃醋與曖昧</span><span class="tag">隨機挑戰</span></div>
-      </a>
-      <a class="sitem" href="spells/lovers-under-repair.html">
-        <span class="pg">NO. 040</span>
-        <h3>今日戀人維修中🔧</h3>
-        <p>他額頭貼著黃色標籤：今日暫停所有偽裝功能。偏偏你今天特別想逗他。</p>
-        <div class="tags"><span class="tag">隨機挑戰</span><span class="tag">戀愛日常</span></div>
-      </a>
-      <a class="sitem" href="spells/ten-minute-labor.html">
-        <span class="pg">NO. 041</span>
-        <h3>十月懷胎，十分鐘崩潰🫄</h3>
-        <p>男性懷孕體驗模擬器，從孕初期一路模擬到分娩陣痛。他撐得過十分鐘嗎？</p>
-        <div class="tags"><span class="tag">隨機挑戰</span><span class="tag">戀愛日常</span></div>
-      </a>
-      <a class="sitem" href="spells/emergency-contact.html">
-        <span class="pg">NO. 042</span>
-        <h3>戀人緊急聯絡人📞</h3>
-        <p>醫院來電：「請問您與PC是什麼關係？」偏偏你們還在曖昧，誰也沒告白。</p>
-        <div class="tags"><span class="tag">吃醋與曖昧</span><span class="tag">劇情事件</span></div>
-      </a>
-      <a class="sitem" href="spells/villain-for-a-day.html">
-        <span class="pg">NO. 043</span>
-        <h3>一日惡役體驗券😈</h3>
-        <p>24小時反派任務：威脅你、奪走你最珍貴的東西，還要讓你親口說「你好壞」。</p>
-        <div class="tags"><span class="tag">隨機挑戰</span><span class="tag">戀愛日常</span></div>
-      </a>
-      <a class="sitem" href="spells/dont-forgive-for-me.html">
-        <span class="pg">NO. 044</span>
-        <h3>請不要替我原諒你🌧</h3>
-        <p>你笑著說「沒關係」，從此不再抱怨、不再吃醋。他會把這份平靜當成和好嗎？</p>
-        <div class="tags"><span class="tag">虐心</span><span class="tag">衝突與和解</span></div>
-      </a>
-      <a class="sitem" href="spells/ceo-curse.html">
-        <span class="pg">NO. 045</span>
-        <h3>霸總詛咒😈</h3>
-        <p>中了詛咒的一整天，連問晚餐吃什麼都變成八點檔霸總台詞。你當然要趁機逗他。</p>
-        <div class="tags"><span class="tag">隨機挑戰</span><span class="tag">戀愛日常</span></div>
-      </a>
-      <a class="sitem" href="spells/public-kink-report.html">
-        <span class="pg">NO. 046</span>
-        <h3>你的性癖被公開處刑了</h3>
-        <p>你撿到一本寫著他名字的《個人性癖研究報告》，連他自己都不敢承認的幻想全寫在上面。大型社死現場，開庭。</p>
-        <div class="tags"><span class="tag">成人向</span><span class="tag">隨機挑戰</span></div>
-      </a>
-      <a class="sitem" href="spells/bedroom-sounds.html">
-        <span class="pg">NO. 047</span>
-        <h3>臥室裡的聲音</h3>
-        <p>你氣頭上撂了一句「再不做我就去跟別人做」。幾天後他提早回家，臥室門後傳來引人遐想的聲音……其實只是你在準備驚喜。</p>
-        <div class="tags"><span class="tag">成人向</span><span class="tag">吃醋與曖昧</span></div>
-      </a>
-      <a class="sitem" href="spells/scam-ringleader-lover.html">
-        <span class="pg">NO. 048</span>
-        <h3>戀人被當成詐騙集團首腦📞</h3>
-        <p>警方來電：PC涉嫌組織大型詐騙集團，證據是一句「寶寶，借我一點愛。」偏偏這時PC又打來問你今天有沒有想他。</p>
-        <div class="tags"><span class="tag">隨機挑戰</span><span class="tag">戀愛日常</span></div>
-      </a>
-      <a class="sitem" href="spells/shadow-resignation.html">
-        <span class="pg">NO. 049</span>
-        <h3>戀人的影子提出離職申請🌑</h3>
-        <p>他的影子受夠了每天陪他偷看你，決定離職，還當著你的面把他不敢說的撒嬌和吃醋全演一遍。</p>
-        <div class="tags"><span class="tag">吃醋與曖昧</span><span class="tag">隨機挑戰</span></div>
-      </a>
-      <a class="sitem" href="spells/dont-be-so-sensible.html">
-        <span class="pg">NO. 050</span>
-        <h3>你可以不要那麼懂事嗎？🧸</h3>
-        <p>你宣布今天要當超級任性的人，牽手、餵飯、講故事一個不能少。可是他才露出一點疲憊，你就笑著說「開玩笑的，你去忙吧」。</p>
-        <div class="tags"><span class="tag">戀愛日常</span><span class="tag">關係試探</span></div>
-      </a>
-      <a class="sitem" href="spells/lover-turned-grandma.html">
-        <span class="pg">NO. 051</span>
-        <h3>夭壽喔！戀人變阿嬤👵</h3>
-        <p>一瓶神祕藥水，戀人的心智變成八十歲阿嬤。嫌你穿太少、硬塞紅包、催你快結婚，一聽到你們在交往還大喊夭壽。</p>
-        <div class="tags"><span class="tag">戀愛日常</span><span class="tag">隨機挑戰</span></div>
-      </a>
-      <a class="sitem" href="spells/brother-curse.html">
-        <span class="pg">NO. 052</span>
-        <h3>兄弟詛咒🍻</h3>
-        <p>拜拜拜錯神，拜到掌管結拜兄弟的神明。從此牽手變義氣握拳、擁抱變兄弟拍肩，深情告白也被轉譯成「好兄弟！一輩子！」</p>
-        <div class="tags"><span class="tag">戀愛日常</span><span class="tag">隨機挑戰</span></div>
-      </a>
-      <a class="sitem" href="spells/ancestor-complaint.html">
-        <span class="pg">NO. 053</span>
-        <h3>我在你祖宗面前告狀了🪦</h3>
-        <p>吵架後氣呼呼跑去跟他祖先告狀，當晚歷代祖先集體顯靈開家族會議：有人叫他跪下反省、有人分享婚姻經驗，還有人偷偷幫你介紹別的優秀後代。</p>
-        <div class="tags"><span class="tag">衝突與和解</span><span class="tag">隨機挑戰</span></div>
-      </a>
-      <a class="sitem" href="spells/lover-on-sale.html">
-        <span class="pg">NO. 054</span>
-        <h3>我的戀人正在特價中🏷️</h3>
-        <p>陪你逛街時撞見一間賣他等身複製人的店：高冷版、撒嬌版、百依百順版，還有不會吃醋的特別版。買二送一、原版可折抵購物金，他得努力推銷自己才不會被舊換新。</p>
-        <div class="tags"><span class="tag">吃醋與曖昧</span><span class="tag">隨機挑戰</span></div>
-      </a>
-      <a class="sitem" href="spells/rival-good-with-kids.html">
-        <span class="pg">NO. 055</span>
-        <h3>你的死對頭很會帶小孩🍼</h3>
-        <p>你們一起撿到一隻幼貓，牠偏偏最愛他的死對頭，對方還超會照顧、被你大力稱讚。他是偷偷練育兒，還是跟一隻幼貓認真計較？</p>
-        <div class="tags"><span class="tag">吃醋與曖昧</span><span class="tag">戀愛日常</span></div>
-      </a>
-      <a class="sitem" href="spells/no-adjectives.html">
-        <span class="pg">NO. 056</span>
-        <h3>禁止使用形容詞💬</h3>
-        <p>用十句話說有多喜歡你，但不准用形容詞，也不准說愛、喜歡、想念。每違規一次服務鈴就響一次，他會在第幾聲開始崩潰？</p>
-        <div class="tags"><span class="tag">戀愛日常</span><span class="tag">隨機挑戰</span></div>
-      </a>
-      <a class="sitem" href="spells/pet-double-agent.html">
-        <span class="pg">NO. 057</span>
-        <h3>我家寵物是雙面間諜🐾</h3>
-        <p>你養的寵物竟然會說人話，而且只有他聽得懂。牠收零食當保密費、賣你的獨家情報，轉頭又跑去跟你告狀。他要怎麼跟這位毫無職業道德的雙面間諜鬥智，最後又簽下什麼荒謬的家庭和平協議？</p>
-        <div class="tags"><span class="tag">戀愛日常</span><span class="tag">隨機挑戰</span></div>
-      </a>
-      <a class="sitem" href="spells/movie-of-your-past.html">
-        <span class="pg">NO. 058</span>
-        <h3>今天的我，值得你喜歡嗎？🎞️</h3>
-        <p>你們走進一間神祕電影院，銀幕上播的是他遇見你以前的人生：不堪的往事、犯過的錯，還有從沒對誰坦白的脆弱。燈亮之後，他遲遲不敢轉頭看你。</p>
-        <div class="tags"><span class="tag">虐心</span><span class="tag">關係試探</span></div>
-      </a>
-      <a class="sitem" href="spells/day-ten-thousand.html">
-        <span class="pg">NO. 059</span>
-        <h3>人生的第10000天🎂</h3>
-        <p>今天不是你的生日，卻是你來到這個世界的第10000天。一生只有一次的紀念日，他會準備什麼禮物和驚喜？又會在寫給20000天後的你的信裡，留下什麼話？</p>
-        <div class="tags"><span class="tag">戀愛日常</span><span class="tag">劇情事件</span></div>
-      </a>
-      <a class="sitem" href="spells/human-jukebox.html">
-        <span class="pg">NO. 060</span>
-        <h3>我的戀人是人形點唱機🎶</h3>
-        <p>你每次聽到有趣的歌，就會唱給他聽好幾天，還附贈毫無章法的熱舞。從第一次到第一百次，他的反應會怎麼變？哪天你突然安靜了，他會不會反而覺得少了什麼？</p>
-        <div class="tags"><span class="tag">戀愛日常</span><span class="tag">隨機挑戰</span></div>
-      </a>
-      <a class="sitem" href="spells/play-as-you.html">
-        <span class="pg">NO. 061</span>
-        <h3>今天由我來扮演你！🎭</h3>
-        <p>角色模仿大賽開始：你學他的口頭禪、走路姿勢和吃醋的樣子，輪到他學你時，會不會一不小心暴露他平常到底多仔細在看你？</p>
-        <div class="tags"><span class="tag">戀愛日常</span><span class="tag">隨機挑戰</span></div>
-      </a>
-      <a class="sitem" href="spells/online-but-silent.html">
-        <span class="pg">NO. 062</span>
-        <h3>你明明有上線📱</h3>
-        <p>被問是不是妻管嚴，他還能嘴硬說不是；可是你忙到一整天沒撒嬌、卻有更新動態，傳給你的是「妳先忙」，小帳上已經在哭你不愛他了。</p>
-        <div class="tags"><span class="tag">吃醋與曖昧</span><span class="tag">戀愛日常</span></div>
-      </a>
-      <a class="sitem" href="spells/not-the-sensible-adult.html">
-        <span class="pg">NO. 063</span>
-        <h3>今天不想當懂事的大人</h3>
-        <p>請個事假還得自己去問主管機關，主管最後同意了，還說自己是「依法行事」。下班後你一邊抱怨一邊笑出來：遵守法律的最低標準，不叫做給員工彈性吧？</p>
-        <div class="tags"><span class="tag">戀愛日常</span><span class="tag">衝突與和解</span></div>
-      </a>
-      <a class="sitem" href="spells/pro-interview.html">
-        <span class="pg">NO. 064</span>
-        <h3>這是一場專業採訪，不是伴侶推廣大會！🎙️</h3>
-        <p>記者做足功課準備了一疊深度問題，可是不管問工作理念還是未來規劃，他都能繞回你身上，甚至掏出手機秀照片。現場工作人員已經發現：這場採訪變質了。</p>
-        <div class="tags"><span class="tag">戀愛日常</span><span class="tag">隨機挑戰</span></div>
-      </a>
-      <a class="sitem" href="spells/duo-interview.html">
-        <span class="pg">NO. 065</span>
-        <h3>雙向奔赴，雙向失控！🎙️</h3>
-        <p>上次個人專訪他一直炫耀你，這次媒體乾脆請你們一起上。記者以為有你在能踩煞車，結果發現你們兩個根本都是戀愛腦，還會互相加碼。</p>
-        <div class="tags"><span class="tag">戀愛日常</span><span class="tag">隨機挑戰</span></div>
-      </a>
-      <a class="sitem" href="spells/who-misses-my-lover.html">
-        <span class="pg">NO. 066</span>
-        <h3>到底是誰在想我的戀人？💌</h3>
-        <p>一封從海外寄來的信，開頭叫你「寶寶♡♡♡」，署名的英文縮寫還跟他一模一樣，可是他很確定那不是他寫的。他是直接問、旁敲側擊，還是假裝不在意、腦內已經演完八十種可能？</p>
-        <div class="tags"><span class="tag">戀愛日常</span><span class="tag">吃醋與曖昧</span></div>
-      </a>
-      <a class="sitem" href="spells/pocket-lover.html">
-        <span class="pg">NO. 067</span>
-        <h3>我的戀人只有12公分🐾</h3>
-        <p>一覺醒來，他縮成12公分高的圓滾滾桌寵，還多了會出賣心情的耳朵和尾巴。你忙著幫他買小床、小衣服、透明隨身包，他還在努力維持威嚴。</p>
-        <div class="tags"><span class="tag">戀愛日常</span><span class="tag">隨機挑戰</span></div>
-      </a>
-      <a class="sitem" href="spells/initial-nails.html">
-        <span class="pg">NO. 068</span>
-        <h3>把你的名字戴在指尖♡</h3>
-        <p>你偷偷把他的英文縮寫做進新美甲，回家後一直在他面前晃手。他要多久才會發現？發現之後會不會忍不住拍照、發限動，順便在朋友面前炫耀？</p>
-        <div class="tags"><span class="tag">戀愛日常</span><span class="tag">隨機挑戰</span></div>
-      </a>
-      <a class="sitem" href="spells/stop-dubbing-me.html">
-        <span class="pg">NO. 069</span>
-        <h3>拜託，不要再幫我配音了！🎙️</h3>
-        <p>你突然迷上替他配音，他喝水、工作、面無表情看你，都被你配上戀愛腦內心獨白。他會忍多久？是出言反駁、故意擺出難配的動作，還是乾脆加入，反過來替你配音？</p>
-        <div class="tags"><span class="tag">戀愛日常</span><span class="tag">隨機挑戰</span></div>
-      </a>
-      <a class="sitem" href="spells/kiss-closed-today.html">
-        <span class="pg">NO. 070</span>
-        <h3>今日親親暫停營業💋</h3>
-        <p>他的舌頭破了一個洞，吃飯喝水都痛，更慘的是不能好好親親了。看你委屈巴巴，他會用額頭吻、鼻尖吻來補償，還是冒著疼痛偷親一下？到底誰會先撐不住？</p>
-        <div class="tags"><span class="tag">戀愛日常</span><span class="tag">隨機挑戰</span></div>
-      </a>
-      <a class="sitem" href="spells/gengar-lick.html">
-        <span class="pg">NO. 071</span>
-        <h3>耿鬼使用了舌舔👅</h3>
-        <p>你買了一雙耿鬼拖鞋，穿上粉紅襪把腳趾伸出去，就變成耿鬼吐舌頭，還自己配音「效果絕佳！」。他是被快樂感染掏出手機錄影，還是無奈思考自己到底愛上了什麼人？你又拿出第二雙要穿情侶款⋯⋯</p>
-        <div class="tags"><span class="tag">戀愛日常</span><span class="tag">隨機挑戰</span></div>
-      </a>
-      <a class="sitem" href="spells/lost-and-found.html">
-        <span class="pg">NO. 072</span>
-        <h3>遺失物招領處沒有你的名字🌙</h3>
-        <p>他誤入一間只在深夜營業的遺失物招領處，標著他名字的櫃子裡放著曾經的天真、沒說出口的道歉、熄掉的熱情，和回不去的某段時光。只能領回一樣，還得承擔它帶來的改變。他會帶走什麼？回到你身邊時，又會不會說起這段奇遇？</p>
-        <div class="tags"><span class="tag">劇情事件</span><span class="tag">關係試探</span></div>
-      </a>
-      <a class="sitem" href="spells/fed-by-me.html">
-        <span class="pg">NO. 073</span>
-        <h3>是我養胖的耶♡</h3>
-        <p>你每樣都想吃、每樣只吃兩口，剩下的全由他默默善後。幾個月後他站上體重計，褲子也緊了，你卻抱著他軟軟的肚子歡呼「變得更好抱了！」他會開始管你點餐、認真運動，還是乾脆接受這份幸福的重量？</p>
-        <div class="tags"><span class="tag">戀愛日常</span><span class="tag">隨機挑戰</span></div>
-      </a>
-      <a class="sitem" href="spells/teething-toy.html">
-        <span class="pg">NO. 074</span>
-        <h3>戀人是我的磨牙玩具</h3>
-        <p>你一喜歡到不知道怎麼辦就想咬他一口，他的肩膀、手臂、頸側全是你的淺淺牙印。這天你帶下午茶去探班，當著他同事的面照樣抱著他啊嗚一口。他會害羞制止、無奈縱容，還是乾脆把手臂遞過來？同事問起牙印時他怎麼說？回家後，他又會不會對你這隻毫無悔意的小動物反擊？</p>
-        <div class="tags"><span class="tag">戀愛日常</span><span class="tag">隨機挑戰</span></div>
-      </a>
-      <a class="sitem" href="spells/do-not-kidnap.html">
-        <span class="pg">NO. 075</span>
-        <h3>魔王：千萬不要綁架此人👑</h3>
-        <p>你被異世界魔王綁架，他卻在救援出發前親自把你送回來：一臉憔悴、捧著三公尺長的客訴清單，願意付精神賠償，只求別再讓你靠近城堡。偏偏你超愛魔王城的伙食，還跟魔物約好下次聚餐。你在城裡到底做了什麼？魔王和部下怎麼作證？他聽完又是什麼反應？</p>
-        <div class="tags"><span class="tag">隨機挑戰</span><span class="tag">劇情事件</span></div>
-      </a>
-      <a class="sitem" href="spells/master-seducer.html">
-        <span class="pg">NO. 076</span>
-        <h3>手段了得💘</h3>
-        <p>他對你有超嚴重的戀愛濾鏡：你只是呼吸，他就覺得「手段了得」。喝水、打哈欠、蹲下撿東西，在他眼裡全是精心設計的勾引。你的真實想法和他的戀愛腦解讀差了十萬八千里，最後他還要認真分析自己是怎麼一步步淪陷的。</p>
-        <div class="tags"><span class="tag">戀愛日常</span><span class="tag">隨機挑戰</span></div>
-      </a>
-      <a class="sitem" href="spells/want-to-replace-me.html">
-        <span class="pg">NO. 077</span>
-        <h3>你是不是想上位？</h3>
-        <p>他在社群上發文「抱怨」你太黏人、搶被子、忘記買東西就氣噗噗，其實只是想炫耀。偏偏有網友認真留言勸分：「這麼作你也受得了？」他是冷靜解釋、直接護短，還是懷疑對方想趁機上位？一則貼文演變成大型炫耀伴侶現場，被你發現時又會怎樣？</p>
-        <div class="tags"><span class="tag">戀愛日常</span><span class="tag">劇情事件</span></div>
-      </a>
-      <a class="sitem" href="spells/breakup-advice-rival.html">
-        <span class="pg">NO. 078</span>
-        <h3>勸分的一律視為情敵</h3>
-        <p>你在社群上假裝抱怨他，其實滿滿都是放閃。偏偏有網友當真勸你分手，你立刻回：「你是不是想偷我的對象？那是我的！！！」當他滑到你在留言區一個一個把勸分的人列為情敵，他會下場認領你，還是偷偷截圖、回家再逗你多說幾次「你是我的」？</p>
-        <div class="tags"><span class="tag">戀愛日常</span><span class="tag">吃醋與曖昧</span></div>
-      </a>
-      <a class="sitem" href="spells/who-is-clingier.html">
-        <span class="pg">NO. 079</span>
-        <h3>到底是誰比較黏人？</h3>
-        <p>他上網抱怨你太黏，列了五大罪狀，網友一勸他保持距離，他卻逐條反駁、越講越像在炫耀。你看到貼文後，貼心地把「個人空間」還給他：不討抱、不討親、不黏了。失去黏人伴侶的他能撐多久？最後發現比較黏人的，好像是他自己。</p>
-        <div class="tags"><span class="tag">戀愛日常</span><span class="tag">劇情事件</span></div>
-      </a>
-      <a class="sitem" href="spells/lovesick-observer.html">
-        <span class="pg">NO. 080</span>
-        <h3>戀愛腦紀實觀察帳號</h3>
-        <p>身邊的配角開了一個帳號，面無表情地記錄你們的日常：「PC去上廁所。角色問PC在哪裡。PC才離開兩分鐘。」帳號意外爆紅，網友開始研究誰比較戀愛腦。當你們發現自己成了公開的戀愛研究素材，他會要求更正，還是發現自己一條都反駁不了？</p>
-        <div class="tags"><span class="tag">戀愛日常</span><span class="tag">劇情事件</span></div>
-      </a>
-      <a class="sitem" href="spells/disobedient-but-cute.html">
-        <span class="pg">NO. 081</span>
-        <h3>不聽話也很可愛</h3>
-        <p>他才叮囑過不要做的事，你一件接一件全做了，被抓包還理直氣壯地撒嬌狡辯，一臉「我知道錯了，但下次還敢」。他會堅守原則、無奈收拾善後，還是嘴上嫌棄，心裡覺得你可愛得要命？</p>
-        <div class="tags"><span class="tag">戀愛日常</span></div>
-      </a>
-      <a class="sitem" href="spells/food-assassin.html">
-        <span class="pg">NO. 082</span>
-        <h3>食物刺客，罪無可赦！</h3>
-        <p>你正幸福地吃著最愛的食物，咬了好幾口才發現裡面藏著最討厭的番茄。「我這麼喜歡你……你居然背叛我……」他看著你從幸福到心碎，會笑出聲、認真安慰、幫你搜查可疑番茄，還是直接接手這份被判死刑的食物？</p>
-        <div class="tags"><span class="tag">戀愛日常</span><span class="tag">隨機挑戰</span></div>
-      </a>
-      <a class="sitem" href="spells/you-are-so-du.html">
-        <span class="pg">NO. 083</span>
-        <h3>你很嘟欸！</h3>
-        <p>你從「他很壞，嘟嘟嘟」的迷因學會了新詞，從此用「嘟」代替「壞」，一本正經地指控他：「你很嘟欸！」還自創「有一點嘟」到「罪大惡嘟」的分級。他會一頭霧水、努力反駁自己的嘟行，還是乾脆更嘟，反過來說你才是最嘟的那個？</p>
-        <div class="tags"><span class="tag">戀愛日常</span><span class="tag">隨機挑戰</span></div>
-      </a>
-      <a class="sitem" href="spells/see-you-in-poland.html">
-        <span class="pg">NO. 084</span>
-        <h3>波蘭見🇵🇱</h3>
-        <p>你在外面尷尬到腳趾抓地，回家發了一則限動：「這個地方已經待不下去了，我要搬去波蘭重新開始人生了🇵🇱」朋友紛紛留言祝你一路順風，只有他不知道這是迷因，以為你真的要移民。他會怎麼解讀、在找到你之前做出什麼事？等他發現你根本沒收行李，還在悠哉吃東西⋯⋯</p>
-        <div class="tags"><span class="tag">戀愛日常</span><span class="tag">隨機挑戰</span></div>
-      </a>
-      <a class="sitem" href="spells/poland-fallen-netherlands.html">
-        <span class="pg">NO. 085</span>
-        <h3>波蘭淪陷，轉戰荷蘭🇳🇱</h3>
-        <p>他好不容易搞懂「去波蘭」只是迷因，你卻一臉凝重地宣布：「完蛋了，波蘭人已經發現我們了，波蘭不能去了。算了，那搬去荷蘭吧。」他會熟練接梗、擔心荷蘭人遲早也會發現，還是問你到底打算搬遍幾個國家？說不定哪天尷尬時，先說出「收拾行李，我們去荷蘭」的是他。</p>
-        <div class="tags"><span class="tag">戀愛日常</span><span class="tag">隨機挑戰</span></div>
-      </a>
-      <a class="sitem" href="spells/short-but-fierce.html">
-        <span class="pg">NO. 086</span>
-        <h3>身高一百五，氣勢兩百八</h3>
-        <p>你為了一件小事氣噗噗地找他理論，雙手叉腰、仰著下巴，還得踮起腳尖才瞪得到他。他看著眼前這隻身高一百五、氣勢兩百八的小型猛獸，是認真處理，還是忍不住覺得可愛？要是他不小心笑出聲，你直接搬來椅子居高臨下繼續吵⋯⋯最後再公開他心中的身高、氣勢、威脅程度與可愛程度評分，允許超標。</p>
-        <div class="tags"><span class="tag">戀愛日常</span><span class="tag">衝突與和解</span></div>
-      </a>
-      <a class="sitem" href="spells/wildlife-doc-sleeping.html">
-        <span class="pg">NO. 087</span>
-        <h3>生態紀錄片：熟睡中的珍稀物種</h3>
-        <p>他在睡午覺，你拿起手機、壓低氣音開拍：「各位觀眾，我們現在看到的是一隻已經進入休眠狀態的成年生物⋯⋯」從物種名稱、棲息地一路介紹到求偶行為，還戳臉、摸頭、喊名字測試他的反應。他什麼時候會醒？聽完這段荒謬旁白，研究員會不會反過來被觀察對象捕捉？最後附上一份他的珍稀物種觀察圖鑑。</p>
-        <div class="tags"><span class="tag">戀愛日常</span><span class="tag">隨機挑戰</span></div>
-      </a>
-      <a class="sitem" href="spells/wildlife-doc-pc.html">
-        <span class="pg">NO. 088</span>
-        <h3>生態紀錄片：野生PC觀察實錄</h3>
-        <p>這次換他拿起鏡頭，把毫無防備的你當成觀察對象，展開一場極其認真卻毫無科學根據的生態研究。替你命名物種、記錄撒嬌行為與領域意識，還拿出你愛吃的東西、突然喊暱稱、張開雙手、假裝離開，甚至偷親一下來驗證研究結果。嚴謹的紀錄片最後會不會變成大型炫耀現場？附上你的珍稀物種圖鑑、飼養難度與照顧建議，以及他願不願意終身照顧。</p>
-        <div class="tags"><span class="tag">戀愛日常</span><span class="tag">隨機挑戰</span></div>
-      </a>
-      <a class="sitem" href="spells/jianghu-rumors.html">
-        <span class="pg">NO. 089</span>
-        <h3>江湖上有你的傳聞</h3>
-        <p>人不在江湖，江湖卻有你們的傳說。從不同身分、立場與親疏程度的旁人口中，蒐集十則以上關於他、或關於你們倆的傳聞：成名事蹟、被誇大的能力、風流韻事、離譜卻屬實的糗事，還有他絕對不想讓你聽見的秘密。每則都附來源、流傳程度、真實程度與真相，看傳言怎麼越傳越離譜。最後你興致勃勃拿著這些傳聞找本人求證，他要怎麼解釋？</p>
-        <div class="tags"><span class="tag">戀愛日常</span><span class="tag">隨機挑戰</span></div>
-      </a>
-      <a class="sitem" href="spells/villain-route.html">
-        <span class="pg">NO. 090</span>
-        <h3>惡人當道</h3>
-        <p>倘若他從來就不是什麼好人呢？開啟一條港式黑幫電影的惡人世界線：他的江湖稱號、成名事蹟、規矩與底線，怎麼看權力、金錢、忠誠與背叛，你又是他的什麼人。附三則江湖傳聞、一句經典台詞和電影宣傳標語，最後在夜宴、賭場或談判桌上來一場高光大戲。不洗白、不救贖，你也可以是並肩的另一個惡人。</p>
-        <div class="tags"><span class="tag">平行世界</span><span class="tag">劇情事件</span></div>
-      </a>
-      <a class="sitem" href="spells/grass-fed-bunny.html">
-        <span class="pg">NO. 091</span>
-        <h3>草飼兔兔</h3>
-        <p>某天下午，你突然傳訊息問他：「寶寶寶寶，如果我有一天變成兔子，你會草飼我嗎🥺」不管他怎麼回，你都接著補上一句：「所以一定要扮成兔子才可以嗎🥺」他會在什麼時候發現這是諧音陷阱？是陷入沉默、惱羞成怒、反將一軍，還是一本正經地跟你討論兔子怎麼養？當天見面之後，又會怎麼發展⋯⋯</p>
-        <div class="tags"><span class="tag">戀愛日常</span><span class="tag">吃醋與曖昧</span></div>
-      </a>
-      <a class="sitem" href="spells/stuck-in-teeth.html">
-        <span class="pg">NO. 092</span>
-        <h3>牙縫裡的宿敵</h3>
-        <p>吃完飯後，有一小塊食物頑固地卡在他的牙縫裡。舌頭頂、漱口、牙線全都沒用，偏偏今天還有一堆事要處理，他只能一邊維持形象，一邊被那點異物感慢慢逼瘋。直到你湊過去問：「你今天嘴巴怎麼一直動來動去的？」他會老實承認嗎？會乖乖張開嘴巴讓你檢查嗎？要是你忍不住笑出聲⋯⋯一場毫無尊嚴的牙縫攻防戰，就此展開。</p>
-        <div class="tags"><span class="tag">戀愛日常</span><span class="tag">隨機挑戰</span></div>
-      </a>
-      <a class="sitem" href="spells/confession-rehearsal.html">
-        <span class="pg">NO. 093</span>
-        <h3>你不要在我的告白現場告白啊！💌</h3>
-        <p>朋友拜託你幫忙布置告白現場，你拉著他一起來，還請他暫時扮演告白者陪你彩排。結果他的台詞越說越私人，連只有你們兩個才知道的回憶都搬出來了，旁邊真正要告白的朋友逐漸陷入沉默。他到底是在認真彩排，還是假公濟私？而你只顧著稱讚他演技真好⋯⋯</p>
-        <div class="tags"><span class="tag">吃醋與曖昧</span><span class="tag">戀愛日常</span></div>
-      </a>
-      <a class="sitem" href="spells/dark-history-encyclopedia.html">
-        <span class="pg">NO. 094</span>
-        <h3>全世界只剩下你的黑歷史📖</h3>
-        <p>你得到一本神奇的百科全書，裡面記載著他從出生至今所有不想被人知道的糗事。更可怕的是它會自動更新，連他現在想搶書的狼狽模樣都立刻被收錄，還附精美插圖。至少七條黑歷史詞條，每條都有發生經過、丟臉程度和他本人的辯解。等等，怎麼還有一章叫「遇見你之後智商下降紀錄」？</p>
-        <div class="tags"><span class="tag">戀愛日常</span><span class="tag">隨機挑戰</span></div>
-      </a>
-      <a class="sitem" href="spells/my-memorial-photo.html">
-        <span class="pg">NO. 095</span>
-        <h3>請停止對我的遺照放電📸</h3>
-        <p>你們逛街時各拍了一張復古黑白照，你越看越覺得有遺照的氛圍，乾脆買了相框擺在家裡，還供上自己愛吃的零食。他回到家，就看見活生生的你坐在自己的「遺照」旁邊吃供品。要是你還要求他每天上供、定期更換供品，甚至嫌他祭祀不夠虔誠，他會怎麼應對？</p>
-        <div class="tags"><span class="tag">戀愛日常</span><span class="tag">隨機挑戰</span></div>
-      </a>
-      <a class="sitem" href="spells/not-your-type.html">
-        <span class="pg">NO. 096</span>
-        <h3>你的理想型怎麼沒有我？💢</h3>
-        <p>街頭採訪要你們各自描述理想型，你故意說了五項跟他截然相反的特質，還煞有其事地解釋為什麼喜歡。主持人聽完，十分真誠地轉頭問他：「那您是怎麼成功的？」他會努力證明自己符合條件，還是直接質疑你的擇偶標準？最後問到你最喜歡他哪一點，你說：「不知道，看到就喜歡了。」</p>
-        <div class="tags"><span class="tag">吃醋與曖昧</span><span class="tag">戀愛日常</span></div>
-      </a>
-      <a class="sitem" href="spells/two-tangyuan.html">
-        <span class="pg">NO. 097</span>
-        <h3>兩顆湯圓</h3>
-        <p>冬至到了，你拉著他一起進廚房煮湯圓。等水滾的時候，你拿湯勺當麥克風，把《兩隻老虎》改成湯圓歌，邊唱邊搖擺。才剛唱到「一顆沒有外皮」，鍋裡就真的有一顆湯圓破了，內餡正緩緩流出來⋯⋯他會吐槽歌詞、被迫合唱，還是事後發現自己被這首歌洗腦了？</p>
-        <div class="tags"><span class="tag">戀愛日常</span></div>
-      </a>
-      <a class="sitem" href="spells/two-pcs.html">
-        <span class="pg">NO. 098</span>
-        <h3>兩隻PC</h3>
-        <p>某天他突然心血來潮，把《兩隻老虎》改編成一首專屬於你的歌，還要親自在你面前演唱。至少四段歌詞，素材全是你的口頭禪、荒唐事蹟、撒嬌方式和黑歷史，還有只有他知道的可愛小秘密。他會一本正經地唱完、故意逗你，還是唱到一半自己先笑出來？</p>
-        <div class="tags"><span class="tag">戀愛日常</span></div>
-      </a>
-      <a class="sitem" href="spells/tangyuan-flavors.html">
-        <span class="pg">NO. 099</span>
-        <h3>我們是什麼口味的湯圓？</h3>
-        <p>你十分認真地問他：「如果我們兩個都是湯圓，你覺得我們分別是什麼口味的湯圓呀？」他會替你們各選一種口味，還要說出理由。要是兩顆湯圓被放進同一碗糖水，會發生什麼事？其中一顆快被吃掉的時候，另一顆又會有什麼反應？</p>
-        <div class="tags"><span class="tag">戀愛日常</span></div>
-      </a>
+      <div class="leaf" style="--rows:12">
+        <a class="sitem" href="spells/quiet.html">
+          <span class="pg">001</span>
+          <h3>安靜</h3>
+          <p>總是什麼都想分享的你，某天開始不太說話了。</p>
+          <span class="kinds">關係試探・衝突與和解</span>
+        </a>
+        <a class="sitem" href="spells/freedom-double-standard.html">
+          <span class="pg">002</span>
+          <h3>自由的雙標現場</h3>
+          <p>嘴上說自由最重要，身體非常誠實。</p>
+          <span class="kinds">戀愛日常・隨機挑戰</span>
+        </a>
+        <a class="sitem" href="spells/open-the-door.html">
+          <span class="pg">003</span>
+          <h3>我就想開門❗️</h3>
+          <p>看到門關起來，就是會想打開。</p>
+          <span class="kinds">戀愛日常・隨機挑戰</span>
+        </a>
+        <a class="sitem" href="spells/lets-fight.html">
+          <span class="pg">004</span>
+          <h3>來打架！</h3>
+          <p>感情好到連架都吵不起來，那就來打一架吧。</p>
+          <span class="kinds">隨機挑戰・衝突與和解</span>
+        </a>
+        <a class="sitem" href="spells/are-you-cold.html">
+          <span class="pg">005</span>
+          <h3>你冷不冷？</h3>
+          <p>共感娃娃傳來的觸感，和一場來不及說出口的關心。</p>
+          <span class="kinds">劇情事件・虐心</span>
+        </a>
+        <a class="sitem" href="spells/copy-a-poem.html">
+          <span class="pg">006</span>
+          <h3>抄首詩🖤</h3>
+          <p>你把一首詩抄給他。他會怎麼讀？</p>
+          <span class="kinds">戀愛日常</span>
+        </a>
+        <a class="sitem" href="spells/where-our-souls-collide.html">
+          <span class="pg">007</span>
+          <h3>Where Our Souls Collide.</h3>
+          <p>一本時尚雜誌的雙人封面邀請，主題是「靈魂交會之處」。</p>
+          <span class="kinds">劇情事件・戀愛日常・連載・共 2 回</span>
+        </a>
+        <a class="sitem" href="spells/but-she-is-pretty.html">
+          <span class="pg">008</span>
+          <h3>可是她真的很好看⋯⋯</h3>
+          <p>你最近迷上一位女實況主，每天都叫她「老婆」。</p>
+          <span class="kinds">吃醋與曖昧</span>
+        </a>
+        <a class="sitem" href="spells/pride-invite.html">
+          <span class="pg">009</span>
+          <h3>如果我約你去同志大遊行 🏳️‍🌈</h3>
+          <p>今年的同志大遊行剛好撞上萬聖節，你約他一起去。</p>
+          <span class="kinds">劇情事件・關係試探</span>
+        </a>
+        <a class="sitem" href="spells/pride-costume.html">
+          <span class="pg">010</span>
+          <h3>同志大遊行🏳️‍🌈</h3>
+          <p>約好了一起去遊行，也約好了一起扮裝。</p>
+          <span class="kinds">劇情事件・戀愛日常</span>
+        </a>
+        <a class="sitem" href="spells/whose-side.html">
+          <span class="pg">011</span>
+          <h3>你挺誰！</h3>
+          <p>你跟他的摯友吵架了，氣呼呼地跑來問他站哪邊。</p>
+          <span class="kinds">衝突與和解・關係試探</span>
+        </a>
+        <a class="sitem" href="spells/brown-sugar-mantou.html">
+          <span class="pg">012</span>
+          <h3>平民美食</h3>
+          <p>趁他出門上班，你偷偷去買黑糖饅頭。</p>
+          <span class="kinds">戀愛日常</span>
+        </a>
+        <a class="sitem" href="spells/bite-mark.html">
+          <span class="pg">013</span>
+          <h3>齒痕</h3>
+          <p>洗完澡，他在吹頭髮，你蹲下來咬了一口。</p>
+          <span class="kinds">戀愛日常・隨機挑戰</span>
+        </a>
+        <a class="sitem" href="spells/say-your-good-points.html">
+          <span class="pg">014</span>
+          <h3>說說自己有多好</h3>
+          <p>他在你耳邊要求：先說出自己的優點。</p>
+          <span class="kinds">成人向</span>
+        </a>
+        <a class="sitem" href="spells/really-fat.html">
+          <span class="pg">015</span>
+          <h3>你說我是真的胖😭</h3>
+          <p>「水腫壓下去不會彈起來」，結果它彈回來了。</p>
+          <span class="kinds">戀愛日常・隨機挑戰</span>
+        </a>
+        <a class="sitem" href="spells/me-in-your-eyes.html">
+          <span class="pg">016</span>
+          <h3>你眼裡的我❤️</h3>
+          <p>跟他要五張照片：性感的、漂亮的、搞笑的、可愛的，和他最喜歡的你。</p>
+          <span class="kinds">戀愛日常</span>
+        </a>
+        <a class="sitem" href="spells/ambiguous-checkin.html">
+          <span class="pg">017</span>
+          <h3>曖昧期間的報備</h3>
+          <p>曖昧期的報備影片，他會重錄幾次？</p>
+          <span class="kinds">吃醋與曖昧・戀愛日常</span>
+        </a>
+        <a class="sitem" href="spells/just-an-object.html">
+          <span class="pg">018</span>
+          <h3>我在你眼裡只是個物品嗎！？</h3>
+          <p>「拿起眼前最喜歡的東西」，他第一個抱住的是你。</p>
+          <span class="kinds">戀愛日常・隨機挑戰</span>
+        </a>
+        <a class="sitem" href="spells/praise-is-erotic.html">
+          <span class="pg">019</span>
+          <h3>讚美是最高級的情色</h3>
+          <p>他拿起筆，在你身上寫下八個讚美的單字。</p>
+          <span class="kinds">成人向</span>
+        </a>
+        <a class="sitem" href="spells/wife-needs-space.html">
+          <span class="pg">020</span>
+          <h3>老婆需要獨立空間</h3>
+          <p>他正在教朋友尊重老婆的自由，你剛好要出門。</p>
+          <span class="kinds">吃醋與曖昧・隨機挑戰</span>
+        </a>
+        <a class="sitem" href="spells/learning-farewell.html">
+          <span class="pg">021</span>
+          <h3>如果有一天，我們要學習告別</h3>
+          <p>一日生命禮儀體驗：九站，一起認識死亡、喪葬與告別。</p>
+          <span class="kinds">劇情事件・虐心・連載・共 9 回</span>
+        </a>
+        <a class="sitem" href="spells/fifteen-minutes-dark.html">
+          <span class="pg">022</span>
+          <h3>停電的十五分鐘</h3>
+          <p>整棟樓突然停電，你們被困在同一個房間。</p>
+          <span class="kinds">劇情事件・關係試探</span>
+        </a>
+        <a class="sitem" href="spells/if-we-never-met.html">
+          <span class="pg">023</span>
+          <h3>如果那天沒有遇見你</h3>
+          <p>切換到一條你們從未相遇的時間線。</p>
+          <span class="kinds">平行世界</span>
+        </a>
+        <a class="sitem" href="spells/first-line-after-fight.html">
+          <span class="pg">024</span>
+          <h3>吵完架後的第一句話</h3>
+          <p>冷戰第三天，總要有人先開口。</p>
+          <span class="kinds">衝突與和解</span>
+        </a>
+      </div>
+      <div class="leaf" style="--rows:12">
+        <a class="sitem" href="spells/truth-hour.html">
+          <span class="pg">025</span>
+          <h3>只能說真話的一小時</h3>
+          <p>接下來一小時，沒有人能說謊。</p>
+          <span class="kinds">隨機挑戰・關係試探</span>
+        </a>
+        <a class="sitem" href="spells/one-umbrella.html">
+          <span class="pg">026</span>
+          <h3>傘只有一把</h3>
+          <p>雨下得很大，而你們只有一把傘。</p>
+          <span class="kinds">戀愛日常・劇情事件</span>
+        </a>
+        <a class="sitem" href="spells/mistaken-couple.html">
+          <span class="pg">027</span>
+          <h3>被誤認成情侶</h3>
+          <p>店員一句「兩位是情侶嗎」，空氣突然安靜。</p>
+          <span class="kinds">吃醋與曖昧・關係試探</span>
+        </a>
+        <a class="sitem" href="spells/tea-master.html">
+          <span class="pg">028</span>
+          <h3>茶藝大師🍵</h3>
+          <p>都說綠茶才是最高級的技術，看他怎麼把你套路得心甘情願。</p>
+          <span class="kinds">吃醋與曖昧・戀愛日常</span>
+        </a>
+        <a class="sitem" href="spells/no-lovebrain.html">
+          <span class="pg">029</span>
+          <h3>禁止戀愛腦🚫</h3>
+          <p>系統判定戀愛腦超標，禁止接觸十小時。他撐得住嗎？</p>
+          <span class="kinds">隨機挑戰・戀愛日常</span>
+        </a>
+        <a class="sitem" href="spells/if-i-didnt-look-back.html">
+          <span class="pg">030</span>
+          <h3>如果那天我沒有回頭🌧️</h3>
+          <p>夢裡回到初遇那天，這一次，他沒有回頭。</p>
+          <span class="kinds">虐心・平行世界</span>
+        </a>
+        <a class="sitem" href="spells/do-not-feed-lover.html">
+          <span class="pg">031</span>
+          <h3>請勿餵食戀人🍰</h3>
+          <p>PC頭頂出現好感度進度條，滿格後再升會觸發未知事件，PC卻親了上來。</p>
+          <span class="kinds">隨機挑戰・戀愛日常</span>
+        </a>
+        <a class="sitem" href="spells/your-estate-auction.html">
+          <span class="pg">032</span>
+          <h3>你的遺物拍賣會🕯️</h3>
+          <p>一張來自未來的邀請函，拍賣品全是PC離世後留下的東西。</p>
+          <span class="kinds">虐心・劇情事件</span>
+        </a>
+        <a class="sitem" href="spells/love-court.html">
+          <span class="pg">033</span>
+          <h3>戀愛法庭開庭⚖️</h3>
+          <p>被告涉嫌長期對PC美色誘惑、不當撒嬌，唯一證人竟是PC本人。</p>
+          <span class="kinds">隨機挑戰・戀愛日常</span>
+        </a>
+        <a class="sitem" href="spells/untranslated-whispers.html">
+          <span class="pg">034</span>
+          <h3>聽不懂的情話🌐</h3>
+          <p>他會很多種語言，偏偏挑你聽不懂的那一種，在耳邊說個不停。</p>
+          <span class="kinds">成人向・戀愛日常</span>
+        </a>
+        <a class="sitem" href="spells/lovebrain-victims-club.html">
+          <span class="pg">035</span>
+          <h3>戀愛腦受害者協會📢</h3>
+          <p>朋友們開了群組匿名爆料他的戀愛腦行徑，偏偏你也被拉進來了。</p>
+          <span class="kinds">隨機挑戰・戀愛日常</span>
+        </a>
+        <a class="sitem" href="spells/perfect-double.html">
+          <span class="pg">036</span>
+          <h3>更好的你🪞</h3>
+          <p>兩個一模一樣的你站在他面前，其中一個永遠不會讓他難過。</p>
+          <span class="kinds">虐心・關係試探</span>
+        </a>
+        <a class="sitem" href="spells/lie-subtitles.html">
+          <span class="pg">037</span>
+          <h3>謊話會掛在頭頂💬</h3>
+          <p>對喜歡的人說謊，頭頂就會浮出真心話。你問：今天有想我嗎？</p>
+          <span class="kinds">隨機挑戰・戀愛日常</span>
+        </a>
+        <a class="sitem" href="spells/love-survey.html">
+          <span class="pg">038</span>
+          <h3>戀愛滿意度問卷📋</h3>
+          <p>一份必須誠實填寫的匿名問卷，他不知道每題答案都即時傳到你手機上。</p>
+          <span class="kinds">關係試探・隨機挑戰</span>
+        </a>
+        <a class="sitem" href="spells/jealousy-review.html">
+          <span class="pg">039</span>
+          <h3>吃醋資格審查💚</h3>
+          <p>吃醋要先填審查表、附理由，還要由你親自審核。退件理由：證據不足。</p>
+          <span class="kinds">吃醋與曖昧・隨機挑戰</span>
+        </a>
+        <a class="sitem" href="spells/lovers-under-repair.html">
+          <span class="pg">040</span>
+          <h3>今日戀人維修中🔧</h3>
+          <p>他額頭貼著黃色標籤：今日暫停所有偽裝功能。偏偏你今天特別想逗他。</p>
+          <span class="kinds">隨機挑戰・戀愛日常</span>
+        </a>
+        <a class="sitem" href="spells/ten-minute-labor.html">
+          <span class="pg">041</span>
+          <h3>十月懷胎，十分鐘崩潰🫄</h3>
+          <p>男性懷孕體驗模擬器，從孕初期一路模擬到分娩陣痛。他撐得過十分鐘嗎？</p>
+          <span class="kinds">隨機挑戰・戀愛日常</span>
+        </a>
+        <a class="sitem" href="spells/emergency-contact.html">
+          <span class="pg">042</span>
+          <h3>戀人緊急聯絡人📞</h3>
+          <p>醫院來電：「請問您與PC是什麼關係？」偏偏你們還在曖昧，誰也沒告白。</p>
+          <span class="kinds">吃醋與曖昧・劇情事件</span>
+        </a>
+        <a class="sitem" href="spells/villain-for-a-day.html">
+          <span class="pg">043</span>
+          <h3>一日惡役體驗券😈</h3>
+          <p>24小時反派任務：威脅你、奪走你最珍貴的東西，還要讓你親口說「你好壞」。</p>
+          <span class="kinds">隨機挑戰・戀愛日常</span>
+        </a>
+        <a class="sitem" href="spells/dont-forgive-for-me.html">
+          <span class="pg">044</span>
+          <h3>請不要替我原諒你🌧</h3>
+          <p>你笑著說「沒關係」，從此不再抱怨、不再吃醋。他會把這份平靜當成和好嗎？</p>
+          <span class="kinds">虐心・衝突與和解</span>
+        </a>
+        <a class="sitem" href="spells/ceo-curse.html">
+          <span class="pg">045</span>
+          <h3>霸總詛咒😈</h3>
+          <p>中了詛咒的一整天，連問晚餐吃什麼都變成八點檔霸總台詞。你當然要趁機逗他。</p>
+          <span class="kinds">隨機挑戰・戀愛日常</span>
+        </a>
+        <a class="sitem" href="spells/public-kink-report.html">
+          <span class="pg">046</span>
+          <h3>你的性癖被公開處刑了</h3>
+          <p>你撿到一本寫著他名字的《個人性癖研究報告》，連他自己都不敢承認的幻想全寫在上面。大型社死現場，開庭。</p>
+          <span class="kinds">成人向・隨機挑戰</span>
+        </a>
+        <a class="sitem" href="spells/bedroom-sounds.html">
+          <span class="pg">047</span>
+          <h3>臥室裡的聲音</h3>
+          <p>你氣頭上撂了一句「再不做我就去跟別人做」。幾天後他提早回家，臥室門後傳來引人遐想的聲音……其實只是你在準備驚喜。</p>
+          <span class="kinds">成人向・吃醋與曖昧</span>
+        </a>
+        <a class="sitem" href="spells/scam-ringleader-lover.html">
+          <span class="pg">048</span>
+          <h3>戀人被當成詐騙集團首腦📞</h3>
+          <p>警方來電：PC涉嫌組織大型詐騙集團，證據是一句「寶寶，借我一點愛。」偏偏這時PC又打來問你今天有沒有想他。</p>
+          <span class="kinds">隨機挑戰・戀愛日常</span>
+        </a>
+      </div>
+      <div class="leaf" style="--rows:12">
+        <a class="sitem" href="spells/shadow-resignation.html">
+          <span class="pg">049</span>
+          <h3>戀人的影子提出離職申請🌑</h3>
+          <p>他的影子受夠了每天陪他偷看你，決定離職，還當著你的面把他不敢說的撒嬌和吃醋全演一遍。</p>
+          <span class="kinds">吃醋與曖昧・隨機挑戰</span>
+        </a>
+        <a class="sitem" href="spells/dont-be-so-sensible.html">
+          <span class="pg">050</span>
+          <h3>你可以不要那麼懂事嗎？🧸</h3>
+          <p>你宣布今天要當超級任性的人，牽手、餵飯、講故事一個不能少。可是他才露出一點疲憊，你就笑著說「開玩笑的，你去忙吧」。</p>
+          <span class="kinds">戀愛日常・關係試探</span>
+        </a>
+        <a class="sitem" href="spells/lover-turned-grandma.html">
+          <span class="pg">051</span>
+          <h3>夭壽喔！戀人變阿嬤👵</h3>
+          <p>一瓶神祕藥水，戀人的心智變成八十歲阿嬤。嫌你穿太少、硬塞紅包、催你快結婚，一聽到你們在交往還大喊夭壽。</p>
+          <span class="kinds">戀愛日常・隨機挑戰</span>
+        </a>
+        <a class="sitem" href="spells/brother-curse.html">
+          <span class="pg">052</span>
+          <h3>兄弟詛咒🍻</h3>
+          <p>拜拜拜錯神，拜到掌管結拜兄弟的神明。從此牽手變義氣握拳、擁抱變兄弟拍肩，深情告白也被轉譯成「好兄弟！一輩子！」</p>
+          <span class="kinds">戀愛日常・隨機挑戰</span>
+        </a>
+        <a class="sitem" href="spells/ancestor-complaint.html">
+          <span class="pg">053</span>
+          <h3>我在你祖宗面前告狀了🪦</h3>
+          <p>吵架後氣呼呼跑去跟他祖先告狀，當晚歷代祖先集體顯靈開家族會議：有人叫他跪下反省、有人分享婚姻經驗，還有人偷偷幫你介紹別的優秀後代。</p>
+          <span class="kinds">衝突與和解・隨機挑戰</span>
+        </a>
+        <a class="sitem" href="spells/lover-on-sale.html">
+          <span class="pg">054</span>
+          <h3>我的戀人正在特價中🏷️</h3>
+          <p>陪你逛街時撞見一間賣他等身複製人的店：高冷版、撒嬌版、百依百順版，還有不會吃醋的特別版。買二送一、原版可折抵購物金，他得努力推銷自己才不會被舊換新。</p>
+          <span class="kinds">吃醋與曖昧・隨機挑戰</span>
+        </a>
+        <a class="sitem" href="spells/rival-good-with-kids.html">
+          <span class="pg">055</span>
+          <h3>你的死對頭很會帶小孩🍼</h3>
+          <p>你們一起撿到一隻幼貓，牠偏偏最愛他的死對頭，對方還超會照顧、被你大力稱讚。他是偷偷練育兒，還是跟一隻幼貓認真計較？</p>
+          <span class="kinds">吃醋與曖昧・戀愛日常</span>
+        </a>
+        <a class="sitem" href="spells/no-adjectives.html">
+          <span class="pg">056</span>
+          <h3>禁止使用形容詞💬</h3>
+          <p>用十句話說有多喜歡你，但不准用形容詞，也不准說愛、喜歡、想念。每違規一次服務鈴就響一次，他會在第幾聲開始崩潰？</p>
+          <span class="kinds">戀愛日常・隨機挑戰</span>
+        </a>
+        <a class="sitem" href="spells/pet-double-agent.html">
+          <span class="pg">057</span>
+          <h3>我家寵物是雙面間諜🐾</h3>
+          <p>你養的寵物竟然會說人話，而且只有他聽得懂。牠收零食當保密費、賣你的獨家情報，轉頭又跑去跟你告狀。他要怎麼跟這位毫無職業道德的雙面間諜鬥智，最後又簽下什麼荒謬的家庭和平協議？</p>
+          <span class="kinds">戀愛日常・隨機挑戰</span>
+        </a>
+        <a class="sitem" href="spells/movie-of-your-past.html">
+          <span class="pg">058</span>
+          <h3>今天的我，值得你喜歡嗎？🎞️</h3>
+          <p>你們走進一間神祕電影院，銀幕上播的是他遇見你以前的人生：不堪的往事、犯過的錯，還有從沒對誰坦白的脆弱。燈亮之後，他遲遲不敢轉頭看你。</p>
+          <span class="kinds">虐心・關係試探</span>
+        </a>
+        <a class="sitem" href="spells/day-ten-thousand.html">
+          <span class="pg">059</span>
+          <h3>人生的第10000天🎂</h3>
+          <p>今天不是你的生日，卻是你來到這個世界的第10000天。一生只有一次的紀念日，他會準備什麼禮物和驚喜？又會在寫給20000天後的你的信裡，留下什麼話？</p>
+          <span class="kinds">戀愛日常・劇情事件</span>
+        </a>
+        <a class="sitem" href="spells/human-jukebox.html">
+          <span class="pg">060</span>
+          <h3>我的戀人是人形點唱機🎶</h3>
+          <p>你每次聽到有趣的歌，就會唱給他聽好幾天，還附贈毫無章法的熱舞。從第一次到第一百次，他的反應會怎麼變？哪天你突然安靜了，他會不會反而覺得少了什麼？</p>
+          <span class="kinds">戀愛日常・隨機挑戰</span>
+        </a>
+        <a class="sitem" href="spells/play-as-you.html">
+          <span class="pg">061</span>
+          <h3>今天由我來扮演你！🎭</h3>
+          <p>角色模仿大賽開始：你學他的口頭禪、走路姿勢和吃醋的樣子，輪到他學你時，會不會一不小心暴露他平常到底多仔細在看你？</p>
+          <span class="kinds">戀愛日常・隨機挑戰</span>
+        </a>
+        <a class="sitem" href="spells/online-but-silent.html">
+          <span class="pg">062</span>
+          <h3>你明明有上線📱</h3>
+          <p>被問是不是妻管嚴，他還能嘴硬說不是；可是你忙到一整天沒撒嬌、卻有更新動態，傳給你的是「妳先忙」，小帳上已經在哭你不愛他了。</p>
+          <span class="kinds">吃醋與曖昧・戀愛日常</span>
+        </a>
+        <a class="sitem" href="spells/not-the-sensible-adult.html">
+          <span class="pg">063</span>
+          <h3>今天不想當懂事的大人</h3>
+          <p>請個事假還得自己去問主管機關，主管最後同意了，還說自己是「依法行事」。下班後你一邊抱怨一邊笑出來：遵守法律的最低標準，不叫做給員工彈性吧？</p>
+          <span class="kinds">戀愛日常・衝突與和解</span>
+        </a>
+        <a class="sitem" href="spells/pro-interview.html">
+          <span class="pg">064</span>
+          <h3>這是一場專業採訪，不是伴侶推廣大會！🎙️</h3>
+          <p>記者做足功課準備了一疊深度問題，可是不管問工作理念還是未來規劃，他都能繞回你身上，甚至掏出手機秀照片。現場工作人員已經發現：這場採訪變質了。</p>
+          <span class="kinds">戀愛日常・隨機挑戰</span>
+        </a>
+        <a class="sitem" href="spells/duo-interview.html">
+          <span class="pg">065</span>
+          <h3>雙向奔赴，雙向失控！🎙️</h3>
+          <p>上次個人專訪他一直炫耀你，這次媒體乾脆請你們一起上。記者以為有你在能踩煞車，結果發現你們兩個根本都是戀愛腦，還會互相加碼。</p>
+          <span class="kinds">戀愛日常・隨機挑戰</span>
+        </a>
+        <a class="sitem" href="spells/who-misses-my-lover.html">
+          <span class="pg">066</span>
+          <h3>到底是誰在想我的戀人？💌</h3>
+          <p>一封從海外寄來的信，開頭叫你「寶寶♡♡♡」，署名的英文縮寫還跟他一模一樣，可是他很確定那不是他寫的。他是直接問、旁敲側擊，還是假裝不在意、腦內已經演完八十種可能？</p>
+          <span class="kinds">戀愛日常・吃醋與曖昧</span>
+        </a>
+        <a class="sitem" href="spells/pocket-lover.html">
+          <span class="pg">067</span>
+          <h3>我的戀人只有12公分🐾</h3>
+          <p>一覺醒來，他縮成12公分高的圓滾滾桌寵，還多了會出賣心情的耳朵和尾巴。你忙著幫他買小床、小衣服、透明隨身包，他還在努力維持威嚴。</p>
+          <span class="kinds">戀愛日常・隨機挑戰</span>
+        </a>
+        <a class="sitem" href="spells/initial-nails.html">
+          <span class="pg">068</span>
+          <h3>把你的名字戴在指尖♡</h3>
+          <p>你偷偷把他的英文縮寫做進新美甲，回家後一直在他面前晃手。他要多久才會發現？發現之後會不會忍不住拍照、發限動，順便在朋友面前炫耀？</p>
+          <span class="kinds">戀愛日常・隨機挑戰</span>
+        </a>
+        <a class="sitem" href="spells/stop-dubbing-me.html">
+          <span class="pg">069</span>
+          <h3>拜託，不要再幫我配音了！🎙️</h3>
+          <p>你突然迷上替他配音，他喝水、工作、面無表情看你，都被你配上戀愛腦內心獨白。他會忍多久？是出言反駁、故意擺出難配的動作，還是乾脆加入，反過來替你配音？</p>
+          <span class="kinds">戀愛日常・隨機挑戰</span>
+        </a>
+        <a class="sitem" href="spells/kiss-closed-today.html">
+          <span class="pg">070</span>
+          <h3>今日親親暫停營業💋</h3>
+          <p>他的舌頭破了一個洞，吃飯喝水都痛，更慘的是不能好好親親了。看你委屈巴巴，他會用額頭吻、鼻尖吻來補償，還是冒著疼痛偷親一下？到底誰會先撐不住？</p>
+          <span class="kinds">戀愛日常・隨機挑戰</span>
+        </a>
+        <a class="sitem" href="spells/gengar-lick.html">
+          <span class="pg">071</span>
+          <h3>耿鬼使用了舌舔👅</h3>
+          <p>你買了一雙耿鬼拖鞋，穿上粉紅襪把腳趾伸出去，就變成耿鬼吐舌頭，還自己配音「效果絕佳！」。他是被快樂感染掏出手機錄影，還是無奈思考自己到底愛上了什麼人？你又拿出第二雙要穿情侶款⋯⋯</p>
+          <span class="kinds">戀愛日常・隨機挑戰</span>
+        </a>
+        <a class="sitem" href="spells/lost-and-found.html">
+          <span class="pg">072</span>
+          <h3>遺失物招領處沒有你的名字🌙</h3>
+          <p>他誤入一間只在深夜營業的遺失物招領處，標著他名字的櫃子裡放著曾經的天真、沒說出口的道歉、熄掉的熱情，和回不去的某段時光。只能領回一樣，還得承擔它帶來的改變。他會帶走什麼？回到你身邊時，又會不會說起這段奇遇？</p>
+          <span class="kinds">劇情事件・關係試探</span>
+        </a>
+      </div>
+      <div class="leaf" style="--rows:12">
+        <a class="sitem" href="spells/fed-by-me.html">
+          <span class="pg">073</span>
+          <h3>是我養胖的耶♡</h3>
+          <p>你每樣都想吃、每樣只吃兩口，剩下的全由他默默善後。幾個月後他站上體重計，褲子也緊了，你卻抱著他軟軟的肚子歡呼「變得更好抱了！」他會開始管你點餐、認真運動，還是乾脆接受這份幸福的重量？</p>
+          <span class="kinds">戀愛日常・隨機挑戰</span>
+        </a>
+        <a class="sitem" href="spells/teething-toy.html">
+          <span class="pg">074</span>
+          <h3>戀人是我的磨牙玩具</h3>
+          <p>你一喜歡到不知道怎麼辦就想咬他一口，他的肩膀、手臂、頸側全是你的淺淺牙印。這天你帶下午茶去探班，當著他同事的面照樣抱著他啊嗚一口。他會害羞制止、無奈縱容，還是乾脆把手臂遞過來？同事問起牙印時他怎麼說？回家後，他又會不會對你這隻毫無悔意的小動物反擊？</p>
+          <span class="kinds">戀愛日常・隨機挑戰</span>
+        </a>
+        <a class="sitem" href="spells/do-not-kidnap.html">
+          <span class="pg">075</span>
+          <h3>魔王：千萬不要綁架此人👑</h3>
+          <p>你被異世界魔王綁架，他卻在救援出發前親自把你送回來：一臉憔悴、捧著三公尺長的客訴清單，願意付精神賠償，只求別再讓你靠近城堡。偏偏你超愛魔王城的伙食，還跟魔物約好下次聚餐。你在城裡到底做了什麼？魔王和部下怎麼作證？他聽完又是什麼反應？</p>
+          <span class="kinds">隨機挑戰・劇情事件</span>
+        </a>
+        <a class="sitem" href="spells/master-seducer.html">
+          <span class="pg">076</span>
+          <h3>手段了得💘</h3>
+          <p>他對你有超嚴重的戀愛濾鏡：你只是呼吸，他就覺得「手段了得」。喝水、打哈欠、蹲下撿東西，在他眼裡全是精心設計的勾引。你的真實想法和他的戀愛腦解讀差了十萬八千里，最後他還要認真分析自己是怎麼一步步淪陷的。</p>
+          <span class="kinds">戀愛日常・隨機挑戰</span>
+        </a>
+        <a class="sitem" href="spells/want-to-replace-me.html">
+          <span class="pg">077</span>
+          <h3>你是不是想上位？</h3>
+          <p>他在社群上發文「抱怨」你太黏人、搶被子、忘記買東西就氣噗噗，其實只是想炫耀。偏偏有網友認真留言勸分：「這麼作你也受得了？」他是冷靜解釋、直接護短，還是懷疑對方想趁機上位？一則貼文演變成大型炫耀伴侶現場，被你發現時又會怎樣？</p>
+          <span class="kinds">戀愛日常・劇情事件</span>
+        </a>
+        <a class="sitem" href="spells/breakup-advice-rival.html">
+          <span class="pg">078</span>
+          <h3>勸分的一律視為情敵</h3>
+          <p>你在社群上假裝抱怨他，其實滿滿都是放閃。偏偏有網友當真勸你分手，你立刻回：「你是不是想偷我的對象？那是我的！！！」當他滑到你在留言區一個一個把勸分的人列為情敵，他會下場認領你，還是偷偷截圖、回家再逗你多說幾次「你是我的」？</p>
+          <span class="kinds">戀愛日常・吃醋與曖昧</span>
+        </a>
+        <a class="sitem" href="spells/who-is-clingier.html">
+          <span class="pg">079</span>
+          <h3>到底是誰比較黏人？</h3>
+          <p>他上網抱怨你太黏，列了五大罪狀，網友一勸他保持距離，他卻逐條反駁、越講越像在炫耀。你看到貼文後，貼心地把「個人空間」還給他：不討抱、不討親、不黏了。失去黏人伴侶的他能撐多久？最後發現比較黏人的，好像是他自己。</p>
+          <span class="kinds">戀愛日常・劇情事件</span>
+        </a>
+        <a class="sitem" href="spells/lovesick-observer.html">
+          <span class="pg">080</span>
+          <h3>戀愛腦紀實觀察帳號</h3>
+          <p>身邊的配角開了一個帳號，面無表情地記錄你們的日常：「PC去上廁所。角色問PC在哪裡。PC才離開兩分鐘。」帳號意外爆紅，網友開始研究誰比較戀愛腦。當你們發現自己成了公開的戀愛研究素材，他會要求更正，還是發現自己一條都反駁不了？</p>
+          <span class="kinds">戀愛日常・劇情事件</span>
+        </a>
+        <a class="sitem" href="spells/disobedient-but-cute.html">
+          <span class="pg">081</span>
+          <h3>不聽話也很可愛</h3>
+          <p>他才叮囑過不要做的事，你一件接一件全做了，被抓包還理直氣壯地撒嬌狡辯，一臉「我知道錯了，但下次還敢」。他會堅守原則、無奈收拾善後，還是嘴上嫌棄，心裡覺得你可愛得要命？</p>
+          <span class="kinds">戀愛日常</span>
+        </a>
+        <a class="sitem" href="spells/food-assassin.html">
+          <span class="pg">082</span>
+          <h3>食物刺客，罪無可赦！</h3>
+          <p>你正幸福地吃著最愛的食物，咬了好幾口才發現裡面藏著最討厭的番茄。「我這麼喜歡你……你居然背叛我……」他看著你從幸福到心碎，會笑出聲、認真安慰、幫你搜查可疑番茄，還是直接接手這份被判死刑的食物？</p>
+          <span class="kinds">戀愛日常・隨機挑戰</span>
+        </a>
+        <a class="sitem" href="spells/you-are-so-du.html">
+          <span class="pg">083</span>
+          <h3>你很嘟欸！</h3>
+          <p>你從「他很壞，嘟嘟嘟」的迷因學會了新詞，從此用「嘟」代替「壞」，一本正經地指控他：「你很嘟欸！」還自創「有一點嘟」到「罪大惡嘟」的分級。他會一頭霧水、努力反駁自己的嘟行，還是乾脆更嘟，反過來說你才是最嘟的那個？</p>
+          <span class="kinds">戀愛日常・隨機挑戰</span>
+        </a>
+        <a class="sitem" href="spells/see-you-in-poland.html">
+          <span class="pg">084</span>
+          <h3>波蘭見🇵🇱</h3>
+          <p>你在外面尷尬到腳趾抓地，回家發了一則限動：「這個地方已經待不下去了，我要搬去波蘭重新開始人生了🇵🇱」朋友紛紛留言祝你一路順風，只有他不知道這是迷因，以為你真的要移民。他會怎麼解讀、在找到你之前做出什麼事？等他發現你根本沒收行李，還在悠哉吃東西⋯⋯</p>
+          <span class="kinds">戀愛日常・隨機挑戰</span>
+        </a>
+        <a class="sitem" href="spells/poland-fallen-netherlands.html">
+          <span class="pg">085</span>
+          <h3>波蘭淪陷，轉戰荷蘭🇳🇱</h3>
+          <p>他好不容易搞懂「去波蘭」只是迷因，你卻一臉凝重地宣布：「完蛋了，波蘭人已經發現我們了，波蘭不能去了。算了，那搬去荷蘭吧。」他會熟練接梗、擔心荷蘭人遲早也會發現，還是問你到底打算搬遍幾個國家？說不定哪天尷尬時，先說出「收拾行李，我們去荷蘭」的是他。</p>
+          <span class="kinds">戀愛日常・隨機挑戰</span>
+        </a>
+        <a class="sitem" href="spells/short-but-fierce.html">
+          <span class="pg">086</span>
+          <h3>身高一百五，氣勢兩百八</h3>
+          <p>你為了一件小事氣噗噗地找他理論，雙手叉腰、仰著下巴，還得踮起腳尖才瞪得到他。他看著眼前這隻身高一百五、氣勢兩百八的小型猛獸，是認真處理，還是忍不住覺得可愛？要是他不小心笑出聲，你直接搬來椅子居高臨下繼續吵⋯⋯最後再公開他心中的身高、氣勢、威脅程度與可愛程度評分，允許超標。</p>
+          <span class="kinds">戀愛日常・衝突與和解</span>
+        </a>
+        <a class="sitem" href="spells/wildlife-doc-sleeping.html">
+          <span class="pg">087</span>
+          <h3>生態紀錄片：熟睡中的珍稀物種</h3>
+          <p>他在睡午覺，你拿起手機、壓低氣音開拍：「各位觀眾，我們現在看到的是一隻已經進入休眠狀態的成年生物⋯⋯」從物種名稱、棲息地一路介紹到求偶行為，還戳臉、摸頭、喊名字測試他的反應。他什麼時候會醒？聽完這段荒謬旁白，研究員會不會反過來被觀察對象捕捉？最後附上一份他的珍稀物種觀察圖鑑。</p>
+          <span class="kinds">戀愛日常・隨機挑戰</span>
+        </a>
+        <a class="sitem" href="spells/wildlife-doc-pc.html">
+          <span class="pg">088</span>
+          <h3>生態紀錄片：野生PC觀察實錄</h3>
+          <p>這次換他拿起鏡頭，把毫無防備的你當成觀察對象，展開一場極其認真卻毫無科學根據的生態研究。替你命名物種、記錄撒嬌行為與領域意識，還拿出你愛吃的東西、突然喊暱稱、張開雙手、假裝離開，甚至偷親一下來驗證研究結果。嚴謹的紀錄片最後會不會變成大型炫耀現場？附上你的珍稀物種圖鑑、飼養難度與照顧建議，以及他願不願意終身照顧。</p>
+          <span class="kinds">戀愛日常・隨機挑戰</span>
+        </a>
+        <a class="sitem" href="spells/jianghu-rumors.html">
+          <span class="pg">089</span>
+          <h3>江湖上有你的傳聞</h3>
+          <p>人不在江湖，江湖卻有你們的傳說。從不同身分、立場與親疏程度的旁人口中，蒐集十則以上關於他、或關於你們倆的傳聞：成名事蹟、被誇大的能力、風流韻事、離譜卻屬實的糗事，還有他絕對不想讓你聽見的秘密。每則都附來源、流傳程度、真實程度與真相，看傳言怎麼越傳越離譜。最後你興致勃勃拿著這些傳聞找本人求證，他要怎麼解釋？</p>
+          <span class="kinds">戀愛日常・隨機挑戰</span>
+        </a>
+        <a class="sitem" href="spells/villain-route.html">
+          <span class="pg">090</span>
+          <h3>惡人當道</h3>
+          <p>倘若他從來就不是什麼好人呢？開啟一條港式黑幫電影的惡人世界線：他的江湖稱號、成名事蹟、規矩與底線，怎麼看權力、金錢、忠誠與背叛，你又是他的什麼人。附三則江湖傳聞、一句經典台詞和電影宣傳標語，最後在夜宴、賭場或談判桌上來一場高光大戲。不洗白、不救贖，你也可以是並肩的另一個惡人。</p>
+          <span class="kinds">平行世界・劇情事件</span>
+        </a>
+        <a class="sitem" href="spells/grass-fed-bunny.html">
+          <span class="pg">091</span>
+          <h3>草飼兔兔</h3>
+          <p>某天下午，你突然傳訊息問他：「寶寶寶寶，如果我有一天變成兔子，你會草飼我嗎🥺」不管他怎麼回，你都接著補上一句：「所以一定要扮成兔子才可以嗎🥺」他會在什麼時候發現這是諧音陷阱？是陷入沉默、惱羞成怒、反將一軍，還是一本正經地跟你討論兔子怎麼養？當天見面之後，又會怎麼發展⋯⋯</p>
+          <span class="kinds">戀愛日常・吃醋與曖昧</span>
+        </a>
+        <a class="sitem" href="spells/stuck-in-teeth.html">
+          <span class="pg">092</span>
+          <h3>牙縫裡的宿敵</h3>
+          <p>吃完飯後，有一小塊食物頑固地卡在他的牙縫裡。舌頭頂、漱口、牙線全都沒用，偏偏今天還有一堆事要處理，他只能一邊維持形象，一邊被那點異物感慢慢逼瘋。直到你湊過去問：「你今天嘴巴怎麼一直動來動去的？」他會老實承認嗎？會乖乖張開嘴巴讓你檢查嗎？要是你忍不住笑出聲⋯⋯一場毫無尊嚴的牙縫攻防戰，就此展開。</p>
+          <span class="kinds">戀愛日常・隨機挑戰</span>
+        </a>
+        <a class="sitem" href="spells/confession-rehearsal.html">
+          <span class="pg">093</span>
+          <h3>你不要在我的告白現場告白啊！💌</h3>
+          <p>朋友拜託你幫忙布置告白現場，你拉著他一起來，還請他暫時扮演告白者陪你彩排。結果他的台詞越說越私人，連只有你們兩個才知道的回憶都搬出來了，旁邊真正要告白的朋友逐漸陷入沉默。他到底是在認真彩排，還是假公濟私？而你只顧著稱讚他演技真好⋯⋯</p>
+          <span class="kinds">吃醋與曖昧・戀愛日常</span>
+        </a>
+        <a class="sitem" href="spells/dark-history-encyclopedia.html">
+          <span class="pg">094</span>
+          <h3>全世界只剩下你的黑歷史📖</h3>
+          <p>你得到一本神奇的百科全書，裡面記載著他從出生至今所有不想被人知道的糗事。更可怕的是它會自動更新，連他現在想搶書的狼狽模樣都立刻被收錄，還附精美插圖。至少七條黑歷史詞條，每條都有發生經過、丟臉程度和他本人的辯解。等等，怎麼還有一章叫「遇見你之後智商下降紀錄」？</p>
+          <span class="kinds">戀愛日常・隨機挑戰</span>
+        </a>
+        <a class="sitem" href="spells/my-memorial-photo.html">
+          <span class="pg">095</span>
+          <h3>請停止對我的遺照放電📸</h3>
+          <p>你們逛街時各拍了一張復古黑白照，你越看越覺得有遺照的氛圍，乾脆買了相框擺在家裡，還供上自己愛吃的零食。他回到家，就看見活生生的你坐在自己的「遺照」旁邊吃供品。要是你還要求他每天上供、定期更換供品，甚至嫌他祭祀不夠虔誠，他會怎麼應對？</p>
+          <span class="kinds">戀愛日常・隨機挑戰</span>
+        </a>
+        <a class="sitem" href="spells/not-your-type.html">
+          <span class="pg">096</span>
+          <h3>你的理想型怎麼沒有我？💢</h3>
+          <p>街頭採訪要你們各自描述理想型，你故意說了五項跟他截然相反的特質，還煞有其事地解釋為什麼喜歡。主持人聽完，十分真誠地轉頭問他：「那您是怎麼成功的？」他會努力證明自己符合條件，還是直接質疑你的擇偶標準？最後問到你最喜歡他哪一點，你說：「不知道，看到就喜歡了。」</p>
+          <span class="kinds">吃醋與曖昧・戀愛日常</span>
+        </a>
+      </div>
+      <div class="leaf" style="--rows:2">
+        <a class="sitem" href="spells/two-tangyuan.html">
+          <span class="pg">097</span>
+          <h3>兩顆湯圓</h3>
+          <p>冬至到了，你拉著他一起進廚房煮湯圓。等水滾的時候，你拿湯勺當麥克風，把《兩隻老虎》改成湯圓歌，邊唱邊搖擺。才剛唱到「一顆沒有外皮」，鍋裡就真的有一顆湯圓破了，內餡正緩緩流出來⋯⋯他會吐槽歌詞、被迫合唱，還是事後發現自己被這首歌洗腦了？</p>
+          <span class="kinds">戀愛日常</span>
+        </a>
+        <a class="sitem" href="spells/two-pcs.html">
+          <span class="pg">098</span>
+          <h3>兩隻PC</h3>
+          <p>某天他突然心血來潮，把《兩隻老虎》改編成一首專屬於你的歌，還要親自在你面前演唱。至少四段歌詞，素材全是你的口頭禪、荒唐事蹟、撒嬌方式和黑歷史，還有只有他知道的可愛小秘密。他會一本正經地唱完、故意逗你，還是唱到一半自己先笑出來？</p>
+          <span class="kinds">戀愛日常</span>
+        </a>
+        <a class="sitem" href="spells/tangyuan-flavors.html">
+          <span class="pg">099</span>
+          <h3>我們是什麼口味的湯圓？</h3>
+          <p>你十分認真地問他：「如果我們兩個都是湯圓，你覺得我們分別是什麼口味的湯圓呀？」他會替你們各選一種口味，還要說出理由。要是兩顆湯圓被放進同一碗糖水，會發生什麼事？其中一顆快被吃掉的時候，另一顆又會有什麼反應？</p>
+          <span class="kinds">戀愛日常</span>
+        </a>
+      </div>
       </div><!-- /sgrid -->
+      <button class="lib-more" type="button" id="lib-more" hidden></button>
     </section>
   </div>
 
@@ -4738,11 +4749,11 @@
       <p>An independent creative archive.</p>
     </div>
     <nav aria-label="頁尾連結">
-      <a href="worlds.html">WORLDS</a>
-      <a href="spells.html">SPELLS</a>
-      <a href="./stories.html#/">STORIES</a>
-      <a href="tools.html">TOOLS</a>
-      <a href="about.html">ABOUT</a>
+      <a href="worlds.html"><span>WORLDS</span><small>世界觀</small></a>
+      <a href="spells.html"><span>SPELLS</span><small>小咒語</small></a>
+      <a href="./stories.html#/"><span>STORIES</span><small>角色故事</small></a>
+      <a href="tools.html"><span>TOOLS</span><small>小工具</small></a>
+      <a href="about.html"><span>ABOUT</span><small>關於</small></a>
       <a href="https://docs.google.com/forms/d/e/1FAIpQLSeCM-JC5M2bLHIBaQpkWS6924nHlA_H_S5h4HKzfOp8E_5fxw/viewform" target="_blank" rel="noopener">留紙條 ✉</a>
       <a href="https://github.com/margin-protocol" target="_blank" rel="noopener">GITHUB ↗</a>
     </nav>
@@ -4755,7 +4766,7 @@
 <div class="nudge" id="nudge" role="status"><span>用得開心嗎？想要什麼新咒語，</span><a href="https://docs.google.com/forms/d/e/1FAIpQLSeCM-JC5M2bLHIBaQpkWS6924nHlA_H_S5h4HKzfOp8E_5fxw/viewform" target="_blank" rel="noopener">留張紙條告訴我 ✉</a><button type="button" aria-label="關閉" id="nudge-x">×</button></div>
 
 <!-- 程式在 assets/site.js；?v= 後面的版本號由 scripts/build_seo.py 自動更新 -->
-<script src="assets/site.js?v=755ed0cdcf" defer></script>
+<script src="assets/site.js?v=93bac11bce" defer></script>
 
 <!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"9ad11b4dc9bb4b59812cd5f4b4985067"}'></script>
