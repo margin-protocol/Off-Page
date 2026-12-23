@@ -207,17 +207,24 @@ def tags_html(s):
 def sample_html(s):
     return '<span class="sample">範例</span>' if s.get("sample") else ""
 
+# 收藏室的目錄：一行一則，一個跨頁 24 則（桌機左欄讀完讀右欄）。跟 assets/site.js 的 rowHtml、leafHtml 是同一套標記，兩邊要一起改。
+PER_PAGE = 24
 SITEM = """
-      <a class="sitem" href="spells/%s.html">
-        <span class="pg">%s</span>
-        <h3>%s%s</h3>
-        <p>%s</p>
-        <div class="tags">%s</div>
-      </a>"""
+        <a class="sitem" href="spells/%s.html">
+          <span class="pg">%s</span>
+          <h3>%s%s</h3>
+          <p>%s</p>
+          <span class="kinds">%s</span>
+        </a>"""
+
+def kinds(s):
+    return "・".join([jsesc(t) for t in s["tags"]] + (["共 %d 回" % len(s["parts"])] if s.get("parts") else []))
 
 def sgrid_html():
-    return "".join(SITEM % (jsesc(s["id"]), no(s), jsesc(s["title"]), sample_html(s), jsesc(s["intro"]), tags_html(s))
-                   for s in spells)
+    leaves = [spells[i:i + PER_PAGE] for i in range(0, len(spells), PER_PAGE)]
+    return "".join('\n      <div class="leaf" style="--rows:%d">%s\n      </div>' % ((len(leaf) + 1) // 2, "".join(
+        SITEM % (jsesc(s["id"]), no(s)[4:], jsesc(s["title"]), sample_html(s), jsesc(s["intro"]), kinds(s)) for s in leaf))
+        for leaf in leaves)
 
 def faq_section(group, sid, title, lead):
     items = [(q, a) for g, q, a in FAQ if g == group]
