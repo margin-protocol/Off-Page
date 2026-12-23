@@ -339,8 +339,10 @@
 
   /* ---------- 戀人入住申請單 ---------- */
   (function(){
-    const f = document.getElementById('of'); if (!f) return;
     const KEY = 'offpage-residency-draft';
+    // 草稿裡有聯絡方式和生日：30 天沒再動，下次打開岔頁任何一頁就刪掉，不一直留在別人的瀏覽器裡
+    try{ const d = JSON.parse(localStorage.getItem(KEY)||'null'); if (d && d.at && Date.now()-d.at > 30*864e5) localStorage.removeItem(KEY); }catch(e){}
+    const f = document.getElementById('of'); if (!f) return;
     const $id = id => document.getElementById(id);
     const v = id => ($id(id) && $id(id).value || '').trim();
     const fields = [...f.querySelectorAll('input:not([type=checkbox]),textarea,select')];
@@ -384,10 +386,10 @@
         `預估金額：${price()}（以確認後報價為準）`,
       ].filter(Boolean).join('\n\n');
     }
-    function save(){ const d={}; fields.forEach(el=>d[el.id]=el.value); boxes.forEach(b=>d['ck:'+(b.id||b.value)]=b.checked);
+    function save(){ const d={at:Date.now()}; fields.forEach(el=>d[el.id]=el.value); boxes.forEach(b=>d['ck:'+(b.id||b.value)]=b.checked);
       try{ localStorage.setItem(KEY, JSON.stringify(d)); }catch(e){} }
-    function load(){ let d=null; try{ d=JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){} if(!d) return;
-      fields.forEach(el=>{ if(d[el.id]!=null) el.value=d[el.id]; }); boxes.forEach(b=>{ const k='ck:'+(b.id||b.value); if(k in d) b.checked=d[k]; }); }
+    function load(){ let d=null; try{ d=JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){} if(!d || typeof d!=='object') return;
+      fields.forEach(el=>{ if(d[el.id]!=null) el.value=d[el.id]; }); boxes.forEach(b=>{ const k='ck:'+(b.id||b.value); if(k in d) b.checked=d[k]; }); if (!d.at) save(); }
     function render(){ syncCond(); $id('o-total').textContent = price(); $id('o-preview').textContent = build(); }
     f.addEventListener('input', ()=>{ render(); save(); });
     f.addEventListener('change', ()=>{ render(); save(); });
