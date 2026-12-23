@@ -33,8 +33,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap">
 <!-- 共用樣式 assets/site.css＋這一頁專用的 assets/frame.css；?v= 由 scripts/build_seo.py 自動更新 -->
-<link rel="stylesheet" href="assets/site.css?v=e639181cc2">
-<link rel="stylesheet" href="assets/frame.css?v=32360e2cea">
+<link rel="stylesheet" href="assets/site.css?v=18bd4bd5aa">
+<link rel="stylesheet" href="assets/frame.css?v=89f7bd4dec">
 <!-- 流量分析 GA4：評估 ID 在 margin-protocol.github.io 的 ga.js -->
 <script async src="https://margin-protocol.github.io/ga.js"></script>
 </head>
@@ -88,19 +88,19 @@
     <div class="fs-decks" id="fs-decks" role="radiogroup" aria-label="主題牌組"></div>
     <div class="fs-opts">
       <div class="fs-seg" role="radiogroup" aria-label="抽卡張數">
-        <button type="button" data-level="simple">簡易・6 張</button>
-        <button type="button" data-level="advanced">進階・12 張</button>
+        <button type="button" role="radio" aria-checked="false" data-level="simple">簡易・6 張</button>
+        <button type="button" role="radio" aria-checked="false" data-level="advanced">進階・12 張</button>
       </div>
       <div class="fs-seg" role="radiogroup" aria-label="翻牌方式">
-        <button type="button" data-quick="0">翻牌儀式</button>
-        <button type="button" data-quick="1">快速抽卡</button>
+        <button type="button" role="radio" aria-checked="false" data-quick="0">翻牌儀式</button>
+        <button type="button" role="radio" aria-checked="false" data-quick="1">快速抽卡</button>
       </div>
     </div>
     <div class="fs-origin" id="fs-origin" hidden>
       <div><small>ORIGIN / 種族 AU</small><b></b><span></span></div>
       <div class="fs-seg" role="radiogroup" aria-label="種族 AU">
-        <button type="button" data-origin="0">不使用</button>
-        <button type="button" data-origin="1">每位角色抽一張</button>
+        <button type="button" role="radio" aria-checked="false" data-origin="0">不使用</button>
+        <button type="button" role="radio" aria-checked="false" data-origin="1">每位角色抽一張</button>
       </div>
     </div>
   </section>
@@ -134,8 +134,8 @@
           </select>
         </label>
         <div class="fs-seg" role="radiogroup" aria-label="指令語言">
-          <button type="button" data-lang="zh">中文</button>
-          <button type="button" data-lang="en">English</button>
+          <button type="button" role="radio" aria-checked="false" data-lang="zh">中文</button>
+          <button type="button" role="radio" aria-checked="false" data-lang="en">English</button>
         </div>
       </div>
     </div>

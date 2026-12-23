@@ -45,15 +45,15 @@
 
 /* 牌組 */
 .fs-decks{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
-.fs-deck{position:relative;text-align:left;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--rule);padding:12px 14px 12px 20px;cursor:pointer;border-radius:2px;transition:border-color .2s,transform .2s}
+.fs-deck{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--rule);padding:12px 14px 12px 20px;cursor:pointer;border-radius:2px;transition:border-color .2s,transform .2s}
 .fs-deck::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--deck,#ccc)}
 .fs-deck b{display:block;font-size:17px}
-.fs-deck small{display:block;font-size:11px;letter-spacing:.16em;color:var(--violet)}
+.fs-deck small{display:block;font-size:12px;letter-spacing:.12em;color:var(--violet)}
 .fs-deck span{display:block;font-size:13px;color:#57525d;margin-top:2px}
 .fs-deck:hover{border-color:var(--berry);transform:translateY(-2px)}
 .fs-deck[aria-checked="true"]{border-color:var(--berry);box-shadow:inset 0 -3px 0 var(--berry)}
 .fs-deck:disabled{cursor:default;opacity:.5;transform:none;border-color:var(--rule)}
-.fs-deck .soon{position:absolute;right:10px;top:10px;font-size:11px;color:var(--violet);letter-spacing:.1em}
+.fs-deck .soon{position:absolute;right:10px;top:10px;font-size:12px;color:var(--violet);letter-spacing:.1em}
 .fs-opts{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}
 .fs-head-row .fs-opts{margin-top:0}
 .fs-seg{display:inline-flex;border:1px solid var(--rule);background:var(--paper);border-radius:2px}
@@ -65,7 +65,7 @@
 
 /* 種族 AU 開關 */
 .fs-origin{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding:12px 16px;background:var(--paper);border:1px dashed var(--gold)}
-.fs-origin small{display:block;font-size:11px;letter-spacing:.16em;color:var(--violet)}
+.fs-origin small{display:block;font-size:12px;letter-spacing:.12em;color:var(--violet)}
 .fs-origin b{font-size:17px;margin-right:10px}
 .fs-origin span{font-size:14px;color:#57525d}
 .fs-card.origin .name{font-size:22px}
@@ -75,7 +75,7 @@
 .fs-pins{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:0 0 14px;padding:12px 16px;background:var(--paper);border:1px dashed var(--rule);border-radius:6px}
 .fs-pins[hidden]{display:none}
 .fs-pins-t{font-size:13px;letter-spacing:.12em;color:var(--berry)}
-.fs-pins-t small{margin-left:6px;font-size:11px;color:var(--violet);letter-spacing:.06em}
+.fs-pins-t small{margin-left:6px;font-size:12px;color:var(--violet);letter-spacing:.06em}
 .fs-pins label{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--violet)}
 .fs-pins select{font:inherit;font-size:14px;color:var(--ink);background:var(--cream);border:1px solid var(--rule);border-radius:2px;padding:4px 8px;max-width:16em}
 .fs-pins select,.fs-ratio select{-webkit-appearance:none;appearance:none;font:inherit;font-size:14px;line-height:1.4;color:var(--berry);letter-spacing:.04em;background-color:#FBF4F6;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23772F49' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:10px 6px;border:1px solid var(--mist);border-radius:999px;padding:6px 32px 6px 14px;cursor:pointer;text-overflow:ellipsis;transition:border-color .2s,background-color .2s,box-shadow .2s}
@@ -92,7 +92,7 @@
 .fs-face,.fs-back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:8px}
 .fs-face{position:relative;min-height:200px;height:100%;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--rule);padding:16px 18px 12px 24px;box-shadow:0 16px 30px -28px rgba(119,47,73,.6)}
 .fs-face::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;border-radius:8px 0 0 8px;background:var(--deck,var(--mist))}
-.fs-face .cat{display:flex;justify-content:space-between;gap:8px;font-size:11px;letter-spacing:.18em;color:var(--violet)}
+.fs-face .cat{display:flex;justify-content:space-between;gap:8px;font-size:12px;letter-spacing:.14em;color:var(--violet)}
 .fs-face .cat i{font-style:normal;letter-spacing:.06em}
 .fs-face .zh{font-size:13px;color:var(--violet);margin-top:1px}
 .fs-face .name{margin:8px 0 2px;font-family:var(--serif-tc);font-size:24px;font-weight:700;color:var(--berry);line-height:1.3}
@@ -145,7 +145,7 @@
   .fs-card,.fs-face{min-height:132px}
   .fs-face{padding:11px 10px 6px 16px}
   .fs-face::before{width:5px}
-  .fs-face .cat{font-size:9px;letter-spacing:.12em}
+  .fs-face .cat{letter-spacing:.06em}
   .fs-face .cat i{display:none}
   .fs-face .zh{font-size:12px}
   .fs-face .name{font-size:18px;margin-top:4px}
@@ -153,8 +153,9 @@
   .fs-face .name+.txt{font-size:13px}
   .fs-face .acts{gap:0}
   .fs-face .acts button{font-size:12px;padding:3px 6px}
-  .fs-face .given{font-size:11px}
-  .fs-back svg{width:30px}
+  .fs-face .given{font-size:12px}
+  .fs-back .top,.fs-back .code{letter-spacing:.14em}
+  .fs-back svg{width:24px}
   .fs-card.sit,.fs-card.sit .fs-face{min-height:120px}
   .fs-card.sit .name{font-size:22px}
   .fs-card.sit .txt{font-size:15px}
@@ -169,4 +170,14 @@
   .fs-decks{grid-template-columns:1fr 1fr}
   .fs-hero h1 span{letter-spacing:.3em}
 }
+@media (max-width:360px){.fs-deck small{letter-spacing:.04em}.fs-back .top,.fs-back .code{letter-spacing:.06em}}
 @media (prefers-reduced-motion:reduce){.fs-card{transition:none}.fs-card.deal{animation:none}.fs-card.secret.revealed .fs-face{animation:none}.fs-deck:hover{transform:none}}
+
+/* 手指操作的裝置：小按鈕撐到 44px；輸入框字級 16px，iPhone 點進去才不會自動放大畫面 */
+@media (pointer:coarse){
+  .fs-person input,.fs-person textarea,.fs-ratio select,.fs-pins select{font-size:16px;min-height:44px}
+  .fs-seg button,.fs-chips button{min-height:44px}
+  .fs-person .del{min-width:44px;min-height:44px;margin-block:-8px}
+  .fs-person summary{padding-block:8px}
+  .fs-crumb{padding-block:9px;margin:-9px 0 13px}
+}
