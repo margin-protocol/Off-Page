@@ -1,11 +1,11 @@
 # 改了 index.html（新增咒語、作品、公告、常見問題）、assets/site.css 或 assets/site.js 推上來之後，
-# 自動重新產生各分頁、每則小咒語的頁面、sitemap.xml 和 llms.txt。
+# 自動重新產生各分頁、每則小咒語的頁面、字型檔、sitemap.xml 和 llms.txt。
 name: 自動更新分頁與小咒語頁面
 
 on:
   push:
     branches: [main]
-    paths: ['index.html', 'stories.html', 'frame.html', 'assets/site.css', 'assets/site.js', 'assets/frame.css', 'assets/frame.js', 'assets/frame/**', 'scripts/build_seo.py', 'scripts/frame_decks.py']
+    paths: ['index.html', 'stories.html', 'frame.html', 'assets/site.css', 'assets/site.js', 'assets/frame.css', 'assets/frame.js', 'assets/frame/**', 'scripts/build_seo.py', 'scripts/build_fonts.py', 'scripts/frame_decks.py']
   workflow_dispatch:
 
 permissions:
@@ -26,6 +26,9 @@ jobs:
 
       - name: 檢查偶然成像的卡片資料
         run: python3 scripts/frame_decks.py check
+
+      - name: 裝裁字型的工具（裝不起來也沒關係，頁面照樣產生，新的字先由 Google Fonts 補）
+        run: python3 -m pip install --quiet --break-system-packages fonttools==4.69.1 brotli==1.2.1 || true
 
       - name: 產生頁面
         run: python3 scripts/build_seo.py
