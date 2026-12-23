@@ -59,7 +59,7 @@
       ['deck','level','lang','ratio'].forEach(k => { if (typeof d[k] === 'string') S[k] = d[k]; });
       S.quick = !!d.quick; S.origin = !!d.origin;
       if (d.pins && typeof d.pins === 'object') Object.keys(d.pins).forEach(k => { if (typeof d.pins[k] === 'string') S.pins[k] = d.pins[k]; });
-      if (d.hand && Array.isArray(d.hand.slots)) S.hand = d.hand;
+      if (d.hand && Array.isArray(d.hand.slots) && d.hand.cards && typeof d.hand.cards === 'object') S.hand = d.hand;
     }catch(e){}
   }
   const pick = arr => arr[Math.floor(Math.random()*arr.length)];
