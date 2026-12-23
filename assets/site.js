@@ -415,7 +415,7 @@
     const key = inPanel ? inPanel.dataset.tool : (anchor ? null : panels[0].dataset.tool);
     if (!key) return;
     panels.forEach(p => { p.hidden = p.dataset.tool !== key; });
-    document.querySelectorAll('.shelf a[data-tool]').forEach(a => a.setAttribute('aria-selected', a.dataset.tool === key ? 'true' : 'false'));
+    document.querySelectorAll('.shelf a[data-tool]').forEach(a => a.dataset.tool === key ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
   }
 
   /* ---------- router：每一頁都有自己的網址（舊的 #tools、#spell-xxx 連結也照樣能用） ---------- */
