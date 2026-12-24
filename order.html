@@ -25,11 +25,13 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="岔頁 OFF PAGE">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap">
+<!-- FONTS -->
+<link rel="preload" href="assets/fonts/core-400.d4da6774.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css?v=6c284305d7">
+<!-- /FONTS -->
+<script defer src="/font-fallback.js" data-fonts="LXGW+WenKai+TC:wght@400;700"></script>
 <!-- 樣式在 assets/site.css；?v= 後面的版本號由 scripts/build_seo.py 自動更新 -->
-<link rel="stylesheet" href="assets/site.css?v=b2268345bb">
+<link rel="stylesheet" href="assets/site.css?v=fb0d50978f">
 <!-- SEO:LD:START -->
 <script type="application/ld+json">
 {
@@ -2537,9 +2539,10 @@
 
   <!-- ===== HOME ===== -->
   <div class="view" id="v-home" data-view="home" hidden>
-    <div class="wrap"><div class="annc" id="notice" role="status" hidden>
-      <a id="notice-link" href="./"><span class="nt-tag">NEW <time id="notice-date"></time></span><span class="nt-ttl" id="notice-title"></span><span class="nt-go">看看 →</span></a>
+    <div class="wrap"><div class="annc" id="notice" role="status" data-id="2026-12-22|新咒語：我們是什麼口味的湯圓？">
+      <a id="notice-link" href="spells/tangyuan-flavors.html"><span class="nt-tag">NEW <time id="notice-date">12.22</time></span><span class="nt-ttl" id="notice-title">新咒語：我們是什麼口味的湯圓？</span><span class="nt-go">看看 →</span></a>
       <button type="button" id="notice-close" aria-label="關閉這則公告">×</button>
+      <script>try{const n=document.getElementById('notice');n.hidden=localStorage.getItem('offpage-notice-closed')===n.dataset.id}catch(e){}</script>
     </div></div>
     <section class="wrap hero">
       <div class="hero-mark">
@@ -2853,7 +2856,7 @@
           <span class="kinds">衝突與和解</span>
         </a>
       </div>
-      <div class="leaf" style="--rows:12">
+      <div class="leaf" data-rest style="--rows:12">
         <a class="sitem" href="spells/truth-hour.html">
           <span class="pg">025</span>
           <h3>只能說真話的一小時</h3>
@@ -2999,7 +3002,7 @@
           <span class="kinds">隨機挑戰・戀愛日常</span>
         </a>
       </div>
-      <div class="leaf" style="--rows:12">
+      <div class="leaf" data-rest style="--rows:12">
         <a class="sitem" href="spells/shadow-resignation.html">
           <span class="pg">049</span>
           <h3>戀人的影子提出離職申請🌑</h3>
@@ -3145,7 +3148,7 @@
           <span class="kinds">劇情事件・關係試探</span>
         </a>
       </div>
-      <div class="leaf" style="--rows:12">
+      <div class="leaf" data-rest style="--rows:12">
         <a class="sitem" href="spells/fed-by-me.html">
           <span class="pg">073</span>
           <h3>是我養胖的耶♡</h3>
@@ -3291,7 +3294,7 @@
           <span class="kinds">吃醋與曖昧・戀愛日常</span>
         </a>
       </div>
-      <div class="leaf" style="--rows:2">
+      <div class="leaf" data-rest style="--rows:2">
         <a class="sitem" href="spells/two-tangyuan.html">
           <span class="pg">097</span>
           <h3>兩顆湯圓</h3>
@@ -3368,7 +3371,7 @@
         <div class="film">
           <div class="demo">
             <div class="widget" aria-live="polite">
-              <img width="353" height="420" id="w-img" src="assets/wen/normal.webp" alt="聞止水">
+              <img width="353" height="420" id="w-img" src="assets/wen/normal.webp" alt="聞止水" loading="lazy">
               <div>
                 <div class="nm">聞止水</div>
                 <div class="ln" id="w-line">嗯。</div>
@@ -4261,7 +4264,7 @@
 <div class="nudge" id="nudge" role="status"><span>用得開心嗎？想要什麼新咒語，</span><a href="https://docs.google.com/forms/d/e/1FAIpQLSeCM-JC5M2bLHIBaQpkWS6924nHlA_H_S5h4HKzfOp8E_5fxw/viewform" target="_blank" rel="noopener">留張紙條告訴我 ✉</a><button type="button" aria-label="關閉" id="nudge-x">×</button></div>
 
 <!-- 程式在 assets/site.js；?v= 後面的版本號由 scripts/build_seo.py 自動更新 -->
-<script src="assets/site.js?v=93bac11bce" defer></script>
+<script src="assets/site.js?v=f09038f04c" defer></script>
 
 <!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"9ad11b4dc9bb4b59812cd5f4b4985067"}'></script>
