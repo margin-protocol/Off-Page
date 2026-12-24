@@ -20,6 +20,11 @@
 .fs-mode{display:inline-flex;gap:10px;align-items:baseline;margin-bottom:14px;padding:6px 14px;background:var(--mist);color:var(--berry-deep);font-size:15px;border-radius:2px}
 .fs-mode b{letter-spacing:.12em}
 .fs-cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+/* 人物檔案由程式畫出來（第一次來是兩位）：位置先留好，下面的按鈕不會先出現又被推走 */
+@media (scripting:enabled){
+  .fs-mode:empty{visibility:hidden}.fs-mode:empty::before{content:"\200b"}
+  .fs-cast:empty::before,.fs-cast:empty::after{content:"";min-height:308.7px}
+}
 .fs-person{background:var(--paper);border:1px solid var(--rule);padding:16px 18px 14px;position:relative}
 .fs-person .who{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .fs-person .tag{display:grid;place-items:center;width:30px;height:30px;background:var(--berry);color:var(--paper);font-weight:700;border-radius:50%;flex:none}

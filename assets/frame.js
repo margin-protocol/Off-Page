@@ -76,6 +76,14 @@
     const d = deckOf(code), addons = addonDecks().map(x => x.code);
     return ['ALL'].concat(d && d.mix ? META.files.filter(f => f !== 'ALL' && !addons.includes(f)) : [code]).concat(S.origin ? addons : []).filter(f => META.files.includes(f));
   }
+  // 這副牌要用的字先在背景抓好，翻牌時才不會先閃過別的字型：排一行看不見的字，瀏覽器就會去下載缺的字型檔
+  function warmFont(weight, lines){
+    const el = document.createElement('span');
+    el.setAttribute('aria-hidden', 'true');
+    el.style.cssText = 'position:absolute;top:0;left:0;width:0;height:0;overflow:hidden;visibility:hidden;font-size:1px;font-weight:' + weight;
+    el.textContent = [...new Set(lines.join(''))].join('');
+    document.body.append(el); el.offsetWidth; el.remove();
+  }
   async function ensureDeck(code){
     const d = deckOf(code);
     const addons = addonDecks().map(x => x.code);
@@ -84,6 +92,8 @@
       const list = await getJSON('cards-' + f + '.json');
       loaded.add(f);
       list.forEach(c => { c.modes=c.modes||[]; c.tags=c.tags||[]; c.all=c.all||[]; c.any=c.any||[]; c.ex=c.ex||[]; CARDS.push(c); BYID[c.id]=c; });
+      warmFont(700, list.map(c => c.name || c.text));
+      warmFont(400, list.map(c => (c.name ? c.text : '') + (c.prompt || '')));
     }));
   }
 

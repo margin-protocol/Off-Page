@@ -18,6 +18,7 @@ index.html 仍是唯一的內容原稿（首頁＋所有資料）；樣式和程
   4. 每則公開的小咒語產生一頁：spells/<id>.html（只放這一則咒語和共用的頁首頁尾，不再複製整個網站）
   4b. stories.html 補上結構化資料和 noscript 故事目錄（故事照舊直接改 stories.html）
   4c. 每篇角色故事產生一頁：stories/<角色 id>-<第幾篇>.html（舊的 stories.html#/volume/… 連結會自動轉過去）
+  4d. 新的字補進字型檔（scripts/build_fonts.py；沒裝 fonttools 就先跳過，推上 GitHub 之後會補）
   5. 產生 sitemap.xml 和 llms.txt
      日期用「這個檔案最後一次真的有變動」的 git 提交日期：內容沒變就沿用，不會每跑一次就變成今天
 
@@ -48,15 +49,21 @@ def git_date(rel):
     return out.strip() if out and out.strip() else None
 
 LASTMOD = {}   # 產生出來的檔案 → 內容最後一次變動的日期
+# 每一頁的字型區塊是 build_fonts.py 寫的（每頁不一樣），重新產生頁面時原樣留著，也不算內容有變
+FONTS = re.compile(r"<!-- FONTS -->.*?<!-- /FONTS -->", re.S)
+OLD_FONTS = {p.relative_to(ROOT).as_posix(): m.group(0) for d in (".", "spells", "stories") for p in (ROOT / d).glob("*.html")
+             for m in [FONTS.search(p.read_text(encoding="utf-8"))] if m}
 
 def lastmod_for(rel, text, normalize=lambda t: t):
     """新內容跟上一次提交的一樣，就沿用那次提交的日期；有變（或還沒提交過）才算今天。"""
     old = git("show", "HEAD:" + rel)
-    if old is not None and normalize(old) == normalize(text):
+    if old is not None and normalize(FONTS.sub("", old)) == normalize(FONTS.sub("", text)):
         return git_date(rel) or TODAY
     return TODAY
 
 def write(rel, text, normalize=lambda t: t):
+    if rel in OLD_FONTS:
+        text = FONTS.sub(lambda m: OLD_FONTS[rel], text, count=1)
     LASTMOD[rel] = lastmod_for(rel, text, normalize)
     path = ROOT / rel
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -208,6 +215,7 @@ def sample_html(s):
     return '<span class="sample">範例</span>' if s.get("sample") else ""
 
 # 收藏室的目錄：一行一則，一個跨頁 24 則（桌機左欄讀完讀右欄）。跟 assets/site.js 的 rowHtml、leafHtml 是同一套標記，兩邊要一起改。
+# 第二個跨頁開始標 data-rest：程式一開就會把它們收起來、按「再翻一頁」才攤開，所以 site.css 先藏好，瀏覽器才不會為了等一下就不見的字先下載字型。
 PER_PAGE = 24
 SITEM = """
         <a class="sitem" href="spells/%s.html">
@@ -222,9 +230,9 @@ def kinds(s):
 
 def sgrid_html():
     leaves = [spells[i:i + PER_PAGE] for i in range(0, len(spells), PER_PAGE)]
-    return "".join('\n      <div class="leaf" style="--rows:%d">%s\n      </div>' % ((len(leaf) + 1) // 2, "".join(
+    return "".join('\n      <div class="leaf"%s style="--rows:%d">%s\n      </div>' % (" data-rest" if i else "", (len(leaf) + 1) // 2, "".join(
         SITEM % (jsesc(s["id"]), no(s)[4:], jsesc(s["title"]), sample_html(s), jsesc(s["intro"]), kinds(s)) for s in leaf))
-        for leaf in leaves)
+        for i, leaf in enumerate(leaves))
 
 def faq_section(group, sid, title, lead):
     items = [(q, a) for g, q, a in FAQ if g == group]
@@ -269,6 +277,16 @@ out = put(out, "FAQ-SITE", faq_section("site", "h-faq-site", "常見問題", "�
 out, n = re.subn(r'<div class="sgrid" id="sgrid">.*?</div><!-- /sgrid -->|<div class="sgrid" id="sgrid"></div>',
                  lambda m: '<div class="sgrid" id="sgrid">' + sgrid_html() + '\n      </div><!-- /sgrid -->', out, count=1, flags=re.S)
 assert n == 1, "sgrid"
+# 首頁最上面的公告橫幅：先寫進 HTML，畫面不會等程式跑完才往下推；訪客關掉過的那一則，在畫面出現前就收起來
+top = max(data("updates"), key=lambda u: u["date"])
+away = ' target="_blank" rel="noopener"' if re.match(r"https?:", top.get("link") or "") else ""
+notice = '''<div class="annc" id="notice" role="status" data-id="%s">
+      <a id="notice-link" href="%s"%s><span class="nt-tag">NEW <time id="notice-date">%s</time></span><span class="nt-ttl" id="notice-title">%s</span><span class="nt-go">看看 →</span></a>
+      <button type="button" id="notice-close" aria-label="關閉這則公告">×</button>
+      <script>try{const n=document.getElementById('notice');n.hidden=localStorage.getItem('offpage-notice-closed')===n.dataset.id}catch(e){}</script>
+    </div>''' % (esc(top["date"] + "|" + top["title"]), esc(top.get("link") or "./"), away, top["date"][5:].replace("-", "."), esc(top["title"]))
+out, n = re.subn(r'<div class="annc" id="notice".*?</div>', lambda m: notice, out, count=1, flags=re.S)
+assert n == 1, "notice"
 # ---------- 共用的樣式與程式：網址加上內容版本號 ?v=… ----------
 def asset_version(name):
     return hashlib.sha256((ROOT / "assets" / name).read_bytes()).hexdigest()[:10]
@@ -434,21 +452,22 @@ def stories_seo():
             {"@type": "ListItem", "position": 2, "name": "角色故事", "item": url}]}]}
     nos = ('<!-- SEO:NOSCRIPT:START --><noscript><div class="wrap"><h1>角色故事館</h1>%s</div></noscript><!-- SEO:NOSCRIPT:END -->'
            % "".join(lis))
-    page = set_story_head(page, ld)
+    # 第一本刊物的封面是這一頁最大的圖，程式跑完才會放進畫面：先請瀏覽器抓起來
+    page = set_story_head(page, ld, '<link rel="preload" as="image" href="images/qichuan-cover.webp" fetchpriority="high">\n')
     page = re.sub(r'<!-- SEO:NOSCRIPT:START -->.*?<!-- SEO:NOSCRIPT:END -->', "", page, flags=re.S)
     page, k2 = re.subn(r'(<main class="wrap" id="app"></main>)', lambda m: m.group(1) + nos, page, count=1)
     assert k2 == 1, "stories.html 的 <main id=app> 找不到"
     write("stories.html", page)
     return page, chars, vols
 
-def set_story_head(page, ld):
+def set_story_head(page, ld, early=''):
     head = ('<!-- SEO:HEAD:START -->\n'
             '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">\n'
             '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
             '<meta property="og:image:alt" content="岔頁 OFF PAGE">\n<meta name="theme-color" content="#F7F3EC">\n'
             '<link rel="alternate" type="text/plain" href="%sllms.txt" title="llms.txt">\n'
-            '<script type="application/ld+json">%s</script>\n<!-- SEO:HEAD:END -->'
-            % (BASE, json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")))
+            '%s<script type="application/ld+json">%s</script>\n<!-- SEO:HEAD:END -->'
+            % (BASE, early, json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")))
     page = re.sub(r'\n?<!-- SEO:HEAD:START -->.*?<!-- SEO:HEAD:END -->', "", page, flags=re.S)
     page, k1 = re.subn(r'(<meta name="twitter:card" content="[^"]*">)', lambda m: m.group(1) + "\n" + head, page, count=1)
     assert k1 == 1, "stories.html 的 twitter:card 找不到"
@@ -610,6 +629,13 @@ def frame_page():
         assert n == 1, "frame.html 裡要有一個連到 assets/%s 的標籤" % name
     write("frame.html", page)
 frame_page()
+
+# ---------- 字型：新的字補進字型檔 ----------
+try:
+    import build_fonts
+    build_fonts.main()
+except Exception as e:   # 字型檔晚一點補也沒關係：沒收到的字由 /font-fallback.js 去 Google Fonts 補，頁面先上線
+    print("字型檔這次沒有更新（%s: %s）" % (type(e).__name__, e))
 
 # ---------- sitemap.xml ----------
 urls = [(BASE + PAGES[k][0], LASTMOD.get(PAGES[k][0] or "index.html", TODAY)) for k in PAGES] + \

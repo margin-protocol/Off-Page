@@ -97,7 +97,10 @@
     if (items.length <= N || !btn) return;
     items.slice(N).forEach(li=>li.hidden = true);
     btn.hidden = false;
-    btn.addEventListener('click', ()=>{ items.forEach(li=>li.hidden = false); btn.hidden = true; });
+    btn.addEventListener('click', ()=>{   // 一次攤開八十幾筆，手機要等 0.3 秒：先攤開 12 筆，其餘每一格接著補 12 筆
+      btn.hidden = true; const rest = items.slice(N);
+      (function more(){ rest.splice(0, 12).forEach(li=>li.hidden = false); if (rest.length) requestAnimationFrame(()=>setTimeout(more)); })();
+    });
   })();
 
 
@@ -111,15 +114,15 @@
     const ext = u => /^https?:/.test(u.link||'');
     const attrs = u => `href="${esc(u.link||'./')}"${ext(u)?' target="_blank" rel="noopener"':''}`;
 
-    // 橫幅：打叉後記住這一則；發新公告就會再出現
+    // 橫幅：打叉後記住這一則；發新公告就會再出現。內容 build_seo.py 已經先寫在 HTML 裡，畫面才不會等程式跑完又往下推
     const box = $('#notice');
-    if (box && get('offpage-notice-closed') !== uid(top)) {
+    if (box) {
       const a = $('#notice-link');
       a.href = top.link || './';
       if (ext(top)) { a.target='_blank'; a.rel='noopener'; }
       $('#notice-date').textContent = fmtDate(top.date).slice(5);
       $('#notice-title').textContent = top.title;
-      box.hidden = false;
+      box.hidden = get('offpage-notice-closed') === uid(top);
     }
     on('#notice-close', 'click', ()=>{ box.hidden = true; set('offpage-notice-closed', uid(top)); });
 
