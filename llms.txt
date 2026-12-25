@@ -53,7 +53,7 @@
 
 ## 小咒語收藏室
 
-小咒語是寫給 AI 角色扮演用的情境提示，複製後貼進和角色的對話即可使用。[收藏室總覽](https://margin-protocol.github.io/Off-Page/spells.html)，目前公開 104 則，每則都有自己的頁面：
+小咒語是寫給 AI 角色扮演用的情境提示，複製後貼進和角色的對話即可使用。[收藏室總覽](https://margin-protocol.github.io/Off-Page/spells.html)，目前公開 105 則，每則都有自己的頁面：
 
 - [安靜](https://margin-protocol.github.io/Off-Page/spells/quiet.html)：總是什麼都想分享的你，某天開始不太說話了。（關係試探、衝突與和解）
 - [自由的雙標現場](https://margin-protocol.github.io/Off-Page/spells/freedom-double-standard.html)：嘴上說自由最重要，身體非常誠實。（戀愛日常、隨機挑戰）
@@ -159,6 +159,7 @@
 - [我的育兒理念是自由，實際執行交給伴侶](https://margin-protocol.github.io/Off-Page/spells/free-range-parenting.html)：你們有一個三歲的孩子，而你立志當個超級開明的家長：早上爬不起來，就說相信他可以自己去上學；他想出國，你也只提醒他到了記得報平安。至於可不可行、安不安全，全部交給他處理。他會慢慢被你同化，還是成為這個家最後一道理智防線？（戀愛日常、隨機挑戰）
 - [老婆寶可夢對戰](https://margin-protocol.github.io/Off-Page/spells/wife-pokemon-battle.html)：他在網路上認識了一位同樣熱愛伴侶的網友，兩個人嘴上都說沒在比，卻總在對方放閃後默默發出自家伴侶的照片。終於帶著伴侶聚餐那天，你興奮地站起來宣布：「來吧！老婆寶可夢對戰！」圖鑑、技能、三回合對決都準備好了，他這位訓練家會怎麼應戰？（戀愛日常、隨機挑戰）
 - [隔壁桌分手，關我什麼事](https://margin-protocol.github.io/Off-Page/spells/next-table-breakup.html)：你們在外面吃飯，隔壁桌剛好在談分手，而且每一條分手理由都像在說他。你越聽越認真，還一邊點頭一邊看他，他的飯也越吃越不安穩。等隔壁桌終於分手成功，你轉頭說：「我們也來談談吧」。他會怎麼面對這場從天而降的戀愛危機？（戀愛日常、隨機挑戰）
+- [寄給小時候的你，一份聖誕快樂🎄](https://margin-protocol.github.io/Off-Page/spells/christmas-for-little-you.html)：聖誕節這天，你得到一次回到他小時候的機會，可以陪他過完一整天，卻不能說出自己是誰。午夜鐘聲響起以前，你留下一份禮物和一張卡片。多年後，長大的他從舊物裡翻出那張泛黃的卡片，終於認出當年的陌生人就是你。（劇情事件、戀愛日常）
 
 ## 角色主畫面小工具
 
