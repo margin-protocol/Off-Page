@@ -53,7 +53,7 @@
 
 ## 小咒語收藏室
 
-小咒語是寫給 AI 角色扮演用的情境提示，複製後貼進和角色的對話即可使用。[收藏室總覽](https://margin-protocol.github.io/Off-Page/spells.html)，目前公開 99 則，每則都有自己的頁面：
+小咒語是寫給 AI 角色扮演用的情境提示，複製後貼進和角色的對話即可使用。[收藏室總覽](https://margin-protocol.github.io/Off-Page/spells.html)，目前公開 101 則，每則都有自己的頁面：
 
 - [安靜](https://margin-protocol.github.io/Off-Page/spells/quiet.html)：總是什麼都想分享的你，某天開始不太說話了。（關係試探、衝突與和解）
 - [自由的雙標現場](https://margin-protocol.github.io/Off-Page/spells/freedom-double-standard.html)：嘴上說自由最重要，身體非常誠實。（戀愛日常、隨機挑戰）
@@ -154,6 +154,8 @@
 - [兩顆湯圓](https://margin-protocol.github.io/Off-Page/spells/two-tangyuan.html)：冬至到了，你拉著他一起進廚房煮湯圓。等水滾的時候，你拿湯勺當麥克風，把《兩隻老虎》改成湯圓歌，邊唱邊搖擺。才剛唱到「一顆沒有外皮」，鍋裡就真的有一顆湯圓破了，內餡正緩緩流出來⋯⋯他會吐槽歌詞、被迫合唱，還是事後發現自己被這首歌洗腦了？（戀愛日常）
 - [兩隻PC](https://margin-protocol.github.io/Off-Page/spells/two-pcs.html)：某天他突然心血來潮，把《兩隻老虎》改編成一首專屬於你的歌，還要親自在你面前演唱。至少四段歌詞，素材全是你的口頭禪、荒唐事蹟、撒嬌方式和黑歷史，還有只有他知道的可愛小秘密。他會一本正經地唱完、故意逗你，還是唱到一半自己先笑出來？（戀愛日常）
 - [我們是什麼口味的湯圓？](https://margin-protocol.github.io/Off-Page/spells/tangyuan-flavors.html)：你十分認真地問他：「如果我們兩個都是湯圓，你覺得我們分別是什麼口味的湯圓呀？」他會替你們各選一種口味，還要說出理由。要是兩顆湯圓被放進同一碗糖水，會發生什麼事？其中一顆快被吃掉的時候，另一顆又會有什麼反應？（戀愛日常）
+- [平安夜，平安不了一點🎄](https://margin-protocol.github.io/Off-Page/spells/not-so-silent-night.html)：說好要在家過一個浪漫溫馨的平安夜，結果從準備晚餐開始就接連失控：聖誕樹倒了、蛋糕翻車、禮物還拿錯。至少五場聖誕災難之後，你們狼狽地坐在一片混亂的客廳裡吃泡麵，你卻突然笑著說：「明年也一起過吧」。他會有什麼反應？（戀愛日常、隨機挑戰）
+- [Less is more, except my wife.](https://margin-protocol.github.io/Off-Page/spells/less-is-more-except-my-wife.html)：他受邀參加一場談「少即是多」的極簡生活專訪，自己的衣服夠穿就好，你的卻永遠可以再買；自己的照片沒幾張，手機裡卻滿滿都是你。主持人越問越不對勁，還當場播出你錄好的爆料影片。他會坦然承認雙重標準，還是搬出一套自己的邏輯？（戀愛日常、隨機挑戰）
 
 ## 角色主畫面小工具
 
