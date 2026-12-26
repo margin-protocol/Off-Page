@@ -5,7 +5,7 @@
 - 網址：https://margin-protocol.github.io/Off-Page/
 - 出品：[MARGIN PROTOCOL 頁邊協定](https://margin-protocol.github.io/studio/)（Threads：@xiaxia_7575，GitHub：margin-protocol）
 - 語言：繁體中文（台灣）
-- 最後更新：2026-12-25
+- 最後更新：2026-12-27
 
 ## 世界觀
 
@@ -53,7 +53,7 @@
 
 ## 小咒語收藏室
 
-小咒語是寫給 AI 角色扮演用的情境提示，複製後貼進和角色的對話即可使用。[收藏室總覽](https://margin-protocol.github.io/Off-Page/spells.html)，目前公開 106 則，每則都有自己的頁面：
+小咒語是寫給 AI 角色扮演用的情境提示，複製後貼進和角色的對話即可使用。[收藏室總覽](https://margin-protocol.github.io/Off-Page/spells.html)，目前公開 107 則，每則都有自己的頁面：
 
 - [安靜](https://margin-protocol.github.io/Off-Page/spells/quiet.html)：總是什麼都想分享的你，某天開始不太說話了。（關係試探、衝突與和解）
 - [自由的雙標現場](https://margin-protocol.github.io/Off-Page/spells/freedom-double-standard.html)：嘴上說自由最重要，身體非常誠實。（戀愛日常、隨機挑戰）
@@ -161,6 +161,7 @@
 - [隔壁桌分手，關我什麼事](https://margin-protocol.github.io/Off-Page/spells/next-table-breakup.html)：你們在外面吃飯，隔壁桌剛好在談分手，而且每一條分手理由都像在說他。你越聽越認真，還一邊點頭一邊看他，他的飯也越吃越不安穩。等隔壁桌終於分手成功，你轉頭說：「我們也來談談吧」。他會怎麼面對這場從天而降的戀愛危機？（戀愛日常、隨機挑戰）
 - [寄給小時候的你，一份聖誕快樂🎄](https://margin-protocol.github.io/Off-Page/spells/christmas-for-little-you.html)：聖誕節這天，你得到一次回到他小時候的機會，可以陪他過完一整天，卻不能說出自己是誰。午夜鐘聲響起以前，你留下一份禮物和一張卡片。多年後，長大的他從舊物裡翻出那張泛黃的卡片，終於認出當年的陌生人就是你。（劇情事件）
 - [原來你就是我小時候的聖誕老人🎅🏻](https://margin-protocol.github.io/Off-Page/spells/my-childhood-santa.html)：這次換他回到你小時候的聖誕節，陪你過完一整天，還親自當了一次你的聖誕老人，卻不能說出自己是誰。回到現在，他才發現你一直記得那個陌生人，連當年的禮物都還留著。坐在今年的聖誕樹下，他會告訴你那個人就是他嗎？（劇情事件）
+- [戀愛腦的自我辯護](https://margin-protocol.github.io/Off-Page/spells/love-brain-defense.html)：你們還在曖昧，他自認節奏全在掌握之中。結果你一則訊息沒回，他就開始查星盤、找兄弟訴苦，發誓不會再愛，轉頭又說有點想你。十六句戀愛腦語錄，一路從「我先假裝被迷住」演到「我真的遇到真愛了」。而你，可能只是睡著了。（戀愛日常、吃醋與曖昧）
 
 ## 角色主畫面小工具
 
