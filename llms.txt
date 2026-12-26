@@ -53,7 +53,7 @@
 
 ## 小咒語收藏室
 
-小咒語是寫給 AI 角色扮演用的情境提示，複製後貼進和角色的對話即可使用。[收藏室總覽](https://margin-protocol.github.io/Off-Page/spells.html)，目前公開 107 則，每則都有自己的頁面：
+小咒語是寫給 AI 角色扮演用的情境提示，複製後貼進和角色的對話即可使用。[收藏室總覽](https://margin-protocol.github.io/Off-Page/spells.html)，目前公開 108 則，每則都有自己的頁面：
 
 - [安靜](https://margin-protocol.github.io/Off-Page/spells/quiet.html)：總是什麼都想分享的你，某天開始不太說話了。（關係試探、衝突與和解）
 - [自由的雙標現場](https://margin-protocol.github.io/Off-Page/spells/freedom-double-standard.html)：嘴上說自由最重要，身體非常誠實。（戀愛日常、隨機挑戰）
@@ -162,6 +162,7 @@
 - [寄給小時候的你，一份聖誕快樂🎄](https://margin-protocol.github.io/Off-Page/spells/christmas-for-little-you.html)：聖誕節這天，你得到一次回到他小時候的機會，可以陪他過完一整天，卻不能說出自己是誰。午夜鐘聲響起以前，你留下一份禮物和一張卡片。多年後，長大的他從舊物裡翻出那張泛黃的卡片，終於認出當年的陌生人就是你。（劇情事件）
 - [原來你就是我小時候的聖誕老人🎅🏻](https://margin-protocol.github.io/Off-Page/spells/my-childhood-santa.html)：這次換他回到你小時候的聖誕節，陪你過完一整天，還親自當了一次你的聖誕老人，卻不能說出自己是誰。回到現在，他才發現你一直記得那個陌生人，連當年的禮物都還留著。坐在今年的聖誕樹下，他會告訴你那個人就是他嗎？（劇情事件）
 - [戀愛腦的自我辯護](https://margin-protocol.github.io/Off-Page/spells/love-brain-defense.html)：你們還在曖昧，他自認節奏全在掌握之中。結果你一則訊息沒回，他就開始查星盤、找兄弟訴苦，發誓不會再愛，轉頭又說有點想你。十六句戀愛腦語錄，一路從「我先假裝被迷住」演到「我真的遇到真愛了」。而你，可能只是睡著了。（戀愛日常、吃醋與曖昧）
+- [原來你這麼會唱歌](https://margin-protocol.github.io/Off-Page/spells/hidden-singer.html)：平常你只會隨口哼幾句，歌詞還是自己亂編的，他聽久了也沒放在心上。直到那天和他的親友一起去唱歌，你拿起麥克風，整個包廂都安靜了。唱到情歌時你剛好看向他，親友還在旁邊搶著點歌，他還能裝作沒事嗎？（戀愛日常、劇情事件）
 
 ## 角色主畫面小工具
 
