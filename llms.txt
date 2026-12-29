@@ -5,7 +5,7 @@
 - 網址：https://margin-protocol.github.io/Off-Page/
 - 出品：[MARGIN PROTOCOL 頁邊協定](https://margin-protocol.github.io/studio/)（Threads：@xiaxia_7575，GitHub：margin-protocol）
 - 語言：繁體中文（台灣）
-- 最後更新：2026-12-28
+- 最後更新：2026-12-29
 
 ## 世界觀
 
@@ -53,7 +53,7 @@
 
 ## 小咒語收藏室
 
-小咒語是寫給 AI 角色扮演用的情境提示，複製後貼進和角色的對話即可使用。[收藏室總覽](https://margin-protocol.github.io/Off-Page/spells.html)，目前公開 110 則，每則都有自己的頁面：
+小咒語是寫給 AI 角色扮演用的情境提示，複製後貼進和角色的對話即可使用。[收藏室總覽](https://margin-protocol.github.io/Off-Page/spells.html)，目前公開 111 則，每則都有自己的頁面：
 
 - [安靜](https://margin-protocol.github.io/Off-Page/spells/quiet.html)：總是什麼都想分享的你，某天開始不太說話了。（關係試探、衝突與和解）
 - [自由的雙標現場](https://margin-protocol.github.io/Off-Page/spells/freedom-double-standard.html)：嘴上說自由最重要，身體非常誠實。（戀愛日常、隨機挑戰）
@@ -165,6 +165,7 @@
 - [原來你這麼會唱歌](https://margin-protocol.github.io/Off-Page/spells/hidden-singer.html)：平常你只會隨口哼幾句，歌詞還是自己亂編的，他聽久了也沒放在心上。直到那天和他的親友一起去唱歌，你拿起麥克風，整個包廂都安靜了。唱到情歌時你剛好看向他，親友還在旁邊搶著點歌，他還能裝作沒事嗎？（戀愛日常、劇情事件）
 - [今天想被你寵一下](https://margin-protocol.github.io/Off-Page/spells/want-to-be-spoiled.html)：今天沒發生什麼大事，他也沒有心情不好，就只是想被你寵一下。他繞著你打轉，暗示給了一個又一個，你卻完全沒看懂，還想到別的地方去。等你終於發現他的小心思，把他抱過來好好哄、好好誇，他會是什麼反應？（戀愛日常）
 - [兇手竟是我自己](https://margin-protocol.github.io/Off-Page/spells/culprit-is-me.html)：朋友聚會上你喝醉了，當著所有人的面把他撲倒在沙發上親下去，還大聲告白。隔天醒來你忘得一乾二淨，只聽說昨晚有人被撲倒強吻，立刻興沖沖跑去問他是誰。看著眼前這個吃瓜吃得正開心的兇手，他要怎麼告訴你真相？（戀愛日常、劇情事件）
+- [這個群組禁止放閃📵](https://margin-protocol.github.io/Off-Page/spells/no-pda-group-chat.html)：你、他，還有一群太熟的共同好友，全都在同一個聊天群組裡。你們倆的情侶暱稱肉麻到每天被吐槽，卻誰也沒有改掉。直到某天，話題突然轉到前任和理想型，他會怎麼回？六段以上的群組日常，看朋友們一邊互相吐槽，一邊被你們閃到。（戀愛日常、隨機挑戰）
 
 ## 角色主畫面小工具
 
